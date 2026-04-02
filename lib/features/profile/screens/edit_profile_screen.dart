@@ -120,7 +120,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       text: widget.profile.username ?? '',
     );
 
-    _selectedGender = widget.profile.gender;
+    _selectedGender = _normalizeGender(widget.profile.gender);
 
     _selectedBirthday = widget.profile.birthday;
 
@@ -158,10 +158,35 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
+  /// Normalises a raw gender string (e.g. from DB free-text) to match the
+  /// dropdown option labels, or returns null if there is no close match.
+  String? _normalizeGender(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return null;
+    final lower = raw.toLowerCase().trim();
+    for (final option in _genderOptions) {
+      if (option.toLowerCase() == lower) return option;
+    }
+    // Partial-match fallback for common aliases
+    if (lower == 'nonbinary' || lower == 'non binary') return 'Non-binary';
+    if (lower.startsWith('prefer')) return 'Prefer not to say';
+    return null; // unrecognised → show hint (no crash)
+  }
+
   Future<void> _saveProfile() async {
     if (_firstNameController.text.trim().isEmpty ||
         _lastNameController.text.trim().isEmpty) {
       _showError('First name and last name are required');
+      return;
+    }
+
+    final username = _usernameController.text.trim();
+    if (username.isNotEmpty && username.length < 3) {
+      _showError('Username must be at least 3 characters');
+      return;
+    }
+    if (username.isNotEmpty &&
+        !RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9._]*$').hasMatch(username)) {
+      _showError('Username can only contain letters, numbers, periods, and underscores');
       return;
     }
 
@@ -198,7 +223,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             _usernameController.text.trim().isEmpty
                 ? null
                 : _usernameController.text.trim(),
-        'birthday': _selectedBirthday?.toIso8601String(),
+        'birthday': _selectedBirthday != null
+            ? '${_selectedBirthday!.year.toString().padLeft(4, '0')}-${_selectedBirthday!.month.toString().padLeft(2, '0')}-${_selectedBirthday!.day.toString().padLeft(2, '0')}'
+            : null,
         'cities': cities,
         'emojis': emojis,
         'updated_at': DateTime.now().toUtc().toIso8601String(),
@@ -280,7 +307,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       },
     );
 
-    if (picked != null) {
+    if (picked != null && mounted) {
       setState(() {
         _selectedBirthday = picked;
       });

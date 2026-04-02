@@ -37,30 +37,32 @@ class ProfileModel {
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
     return ProfileModel(
-      id: (json['user_id'] as String?) ?? (json['id'] as String),
+      id: (json['user_id'] as String?) ?? (json['id'] as String?) ?? '',
       firstName: json['first_name'] as String?,
       lastName: json['last_name'] as String?,
       username: json['username'] as String?,
       occupation: json['occupation'] as String?,
       gender: json['gender'] as String?,
-      birthday:
-          json['birthday'] != null ? DateTime.parse(json['birthday']) : null,
+      birthday: _parseDate(json['birthday']),
       bio: json['bio'] as String?,
       phone: json['phone'] as String?,
       email: json['email'] as String?,
-      cities: json['cities'] != null ? List<String>.from(json['cities']) : null,
-      emojis: json['emojis'] != null ? List<String>.from(json['emojis']) : null,
-      friends: json['friends'] as int?,
-      reports: json['reports'] as int?,
-      createdAt:
-          json['created_at'] != null
-              ? DateTime.parse(json['created_at'])
-              : null,
-      updatedAt:
-          json['updated_at'] != null
-              ? DateTime.parse(json['updated_at'])
-              : null,
+      cities: json['cities'] != null ? List<String>.from(json['cities'] as List) : null,
+      emojis: json['emojis'] != null ? List<String>.from(json['emojis'] as List) : null,
+      friends: (json['friends'] as num?)?.toInt(),
+      reports: (json['reports'] as num?)?.toInt(),
+      createdAt: _parseDate(json['created_at']),
+      updatedAt: _parseDate(json['updated_at']),
     );
+  }
+
+  static DateTime? _parseDate(dynamic value) {
+    if (value == null) return null;
+    try {
+      return DateTime.parse(value.toString());
+    } catch (_) {
+      return null;
+    }
   }
 
   Map<String, dynamic> toJson() {

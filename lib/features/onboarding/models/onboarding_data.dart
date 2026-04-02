@@ -39,10 +39,11 @@ class OnboardingData {
   String get formattedBio {
     List<String> bioParts = [];
 
-    // Add cities with emojis
+    // Add cities with emojis (guard against mismatched list lengths)
     for (int i = 0; i < cities.length; i++) {
       if (cities[i].isNotEmpty) {
-        bioParts.add('${emojis[i]} ${cities[i]}');
+        final emoji = i < emojis.length ? emojis[i] : '📍';
+        bioParts.add('$emoji ${cities[i]}');
       }
     }
 

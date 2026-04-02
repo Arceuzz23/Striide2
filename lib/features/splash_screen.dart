@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:striide_flutter/core/core.dart';
@@ -32,14 +34,19 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     // Validate the session is still recognised by the server.
-    // A stale/orphaned JWT (e.g. after a project reset) will fail here.
+    // Only sign out on explicit auth rejection (401/403). Network errors
+    // are transient and must NOT cause a logout.
     try {
       await Supabase.instance.client.auth.getUser();
     } catch (e) {
-      AppLogger.error('Session validation failed – signing out: $e');
-      await Supabase.instance.client.auth.signOut();
-      if (mounted) context.go('/auth');
-      return;
+      if (_isAuthRejection(e)) {
+        AppLogger.error('Session rejected by server – signing out: $e');
+        await Supabase.instance.client.auth.signOut();
+        if (mounted) context.go('/auth');
+        return;
+      }
+      // Network / timeout error – proceed with the cached session.
+      AppLogger.warning('getUser failed (network?) – continuing with cached session: $e');
     }
 
     // Active, confirmed session — check whether the user has completed onboarding
@@ -70,6 +77,20 @@ class _SplashScreenState extends State<SplashScreen> {
       AppLogger.error('Splash profile check failed: $e');
       if (mounted) context.go('/auth');
     }
+  }
+
+  /// Returns true only when the server explicitly rejects the token
+  /// (HTTP 401 / 403 / "user_not_found"). Network failures must NOT sign out.
+  bool _isAuthRejection(Object e) {
+    if (e is AuthApiException) {
+      final code = e.statusCode;
+      return code == '401' || code == '403' ||
+          (e.code != null && e.code!.contains('user_not_found'));
+    }
+    // AuthRetryableFetchException = network error → not a rejection
+    if (e is AuthRetryableFetchException) return false;
+    if (e is SocketException) return false;
+    return false;
   }
 
   @override

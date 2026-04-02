@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:striide_flutter/core/utils/logger.dart';
 import 'package:striide_flutter/features/onboarding/models/onboarding_data.dart';
@@ -10,16 +12,36 @@ class StaleSessionException implements Exception {
   String toString() => message;
 }
 
+/// Returns true only when the Supabase auth server explicitly rejects the JWT
+/// (HTTP 401 / 403). Network errors must NOT be treated as stale sessions.
+bool _isAuthRejection(Object e) {
+  if (e is AuthApiException) {
+    final code = e.statusCode;
+    return code == '401' || code == '403' ||
+        (e.code != null && e.code!.contains('user_not_found'));
+  }
+  if (e is AuthRetryableFetchException) return false;
+  if (e is SocketException) return false;
+  return false;
+}
+
 class OnboardingService {
   static final _supabase = Supabase.instance.client;
 
   /// Validates the session against the server before performing DB operations.
+  /// Only signs out (and throws [StaleSessionException]) on an explicit server
+  /// rejection. Network failures are ignored so a temporary loss of connectivity
+  /// does not log the user out.
   static Future<void> _assertValidSession() async {
     try {
       await _supabase.auth.getUser();
-    } catch (_) {
-      await _supabase.auth.signOut();
-      throw StaleSessionException();
+    } catch (e) {
+      if (_isAuthRejection(e)) {
+        await _supabase.auth.signOut();
+        throw StaleSessionException();
+      }
+      // Network / timeout — proceed; the DB call below will fail gracefully.
+      AppLogger.warning('getUser failed (network?) – skipping session check: $e');
     }
   }
 
@@ -92,9 +114,20 @@ class OnboardingService {
       if (error.code == '23503') {
         // FK violation — the authenticated user no longer exists in auth.users.
         // This happens with stale cached sessions after a project reset.
+        // Only act if we can confirm connectivity (to avoid false logouts).
         AppLogger.error('FK violation: user does not exist in auth.users – treating as stale session');
-        await _supabase.auth.signOut();
-        throw StaleSessionException();
+        try {
+          await _supabase.auth.getUser();
+          // getUser succeeded but FK still failed — genuinely stale.
+          await _supabase.auth.signOut();
+          throw StaleSessionException();
+        } on StaleSessionException {
+          rethrow;
+        } catch (_) {
+          // Network error — do not sign out, just surface a regular failure.
+          AppLogger.error('Cannot confirm stale session (network error) – not signing out');
+        }
+        return false;
       }
 
       switch (error.code) {

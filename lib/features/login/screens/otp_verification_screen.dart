@@ -5,6 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:striide_flutter/core/core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+bool _isNetworkError(Object e) =>
+    e is AuthRetryableFetchException ||
+    e.toString().contains('SocketException') ||
+    e.toString().contains('Failed host lookup');
+
 class OTPVerificationScreen extends StatefulWidget {
   final String email;
 
@@ -465,20 +470,19 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
     } catch (e) {
       AppLogger.error('OTP verification failed: $e');
       if (mounted) {
-        String errorMessage = 'Invalid code. Please try again.';
+        String errorMessage;
+        final s = e.toString().toLowerCase();
 
-        // Check for specific error types to provide better messages
-        if (e.toString().contains('network') ||
-            e.toString().contains('connection')) {
-          errorMessage = 'Network error. Check your connection.';
-        } else if (e.toString().contains('expired')) {
+        if (_isNetworkError(e)) {
+          errorMessage = 'No internet connection. Please check your network.';
+        } else if (s.contains('expired')) {
           errorMessage = 'Code expired. Request a new one.';
-        } else if (e.toString().contains('invalid') ||
-            e.toString().contains('wrong')) {
-          errorMessage = 'Invalid code. Please check and try again.';
-        } else if (e.toString().contains('rate') ||
-            e.toString().contains('too many')) {
+        } else if (s.contains('rate') || s.contains('too many')) {
           errorMessage = 'Too many attempts. Please wait before trying again.';
+        } else if (s.contains('invalid') || s.contains('wrong')) {
+          errorMessage = 'Invalid code. Please check and try again.';
+        } else {
+          errorMessage = 'Invalid code. Please try again.';
         }
 
         ScaffoldMessenger.of(context).showSnackBar(
@@ -529,16 +533,15 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
     } catch (e) {
       AppLogger.error('Resend OTP failed: $e');
       if (mounted) {
-        // Show user-friendly error message instead of technical details
-        String errorMessage = "Unable to send code. Please try again.";
+        String errorMessage;
+        final s = e.toString().toLowerCase();
 
-        // Check for specific error types to provide better messages
-        if (e.toString().contains('network') ||
-            e.toString().contains('connection')) {
-          errorMessage = "Network error. Check your connection.";
-        } else if (e.toString().contains('rate') ||
-            e.toString().contains('too many')) {
-          errorMessage = "Too many attempts. Please wait before trying again.";
+        if (_isNetworkError(e)) {
+          errorMessage = 'No internet connection. Please check your network.';
+        } else if (s.contains('rate') || s.contains('too many')) {
+          errorMessage = 'Too many attempts. Please wait before trying again.';
+        } else {
+          errorMessage = 'Unable to send code. Please try again.';
         }
 
         ScaffoldMessenger.of(context).showSnackBar(

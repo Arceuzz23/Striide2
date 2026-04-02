@@ -4,6 +4,12 @@ import 'package:striide_flutter/core/core.dart';
 import 'package:striide_flutter/providers/auth_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+// Shared helper – true for any network-level failure from Supabase.
+bool _isNetworkError(Object e) =>
+    e is AuthRetryableFetchException ||
+    e.toString().contains('SocketException') ||
+    e.toString().contains('Failed host lookup');
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -270,19 +276,24 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) {
         context.go('/otp-verification', extra: email);
       }
-    } on AuthException catch (e) {
-      AppLogger.error('Send OTP failed: ${e.message}');
+    } catch (e) {
+      AppLogger.error('Send OTP failed: $e');
       if (mounted) {
-        String errorMessage = 'Unable to send code. Please try again.';
+        String errorMessage;
 
-        if (e.message.contains('network') || e.message.contains('connection')) {
-          errorMessage = 'Network error. Check your connection.';
-        } else if (e.message.contains('invalid') &&
-            e.message.contains('email')) {
-          errorMessage = 'Please enter a valid email address.';
-        } else if (e.message.contains('rate') ||
-            e.message.contains('too many')) {
-          errorMessage = 'Too many attempts. Please wait before trying again.';
+        if (_isNetworkError(e)) {
+          errorMessage = 'No internet connection. Please check your network and try again.';
+        } else if (e is AuthException) {
+          final msg = e.message.toLowerCase();
+          if (msg.contains('invalid') && msg.contains('email')) {
+            errorMessage = 'Please enter a valid email address.';
+          } else if (msg.contains('rate') || msg.contains('too many')) {
+            errorMessage = 'Too many attempts. Please wait before trying again.';
+          } else {
+            errorMessage = 'Unable to send code. Please try again.';
+          }
+        } else {
+          errorMessage = 'Unable to send code. Please try again.';
         }
 
         ScaffoldMessenger.of(context).showSnackBar(
