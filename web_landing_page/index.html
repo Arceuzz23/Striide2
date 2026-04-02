@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join me on Striide!</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+            font-weight: 600;
+        }
+        p {
+            margin: 0 0 30px 0;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        .button {
+            display: inline-block;
+            background: #00A886;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 168, 134, 0.3);
+        }
+        .button.secondary {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .loading {
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏃‍♂️</div>
+        <h1>Join me on Striide!</h1>
+        <p>You've been invited to connect on Striide. Tap the button below to get started!</p>
+        
+        <div id="buttons">
+            <a href="#" id="openApp" class="button">Open Striide App</a>
+            <br>
+            <a href="https://play.google.com/store" id="playStore" class="button secondary">Get it on Google Play</a>
+            <a href="https://apps.apple.com/app" id="appStore" class="button secondary">Download on App Store</a>
+        </div>
+        
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            Opening Striide...
+        </div>
+    </div>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const inviterId = urlParams.get('inviter_id');
+        const token = urlParams.get('token');
+        
+        // Deep link URL
+        const deepLink = `striide://friend-invite?inviter_id=${inviterId}&token=${token}`;
+        
+        // App store URLs (replace with actual URLs when available)
+        const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.striide.app';
+        const appStoreUrl = 'https://apps.apple.com/app/striide/id123456789';
+        
+        // Update store links
+        document.getElementById('playStore').href = playStoreUrl;
+        document.getElementById('appStore').href = appStoreUrl;
+        
+        // Handle app opening
+        document.getElementById('openApp').addEventListener('click', function(e) {
+            e.preventDefault();
+            openApp();
+        });
+        
+        function openApp() {
+            const loadingDiv = document.getElementById('loading');
+            const buttonsDiv = document.getElementById('buttons');
+            
+            // Show loading
+            loadingDiv.style.display = 'block';
+            buttonsDiv.style.opacity = '0.5';
+            
+            // Try to open the app
+            window.location.href = deepLink;
+            
+            // Fallback after 2 seconds
+            setTimeout(function() {
+                loadingDiv.style.display = 'none';
+                buttonsDiv.style.opacity = '1';
+                
+                // Show app store options
+                if (navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad')) {
+                    document.getElementById('appStore').style.display = 'inline-block';
+                    document.getElementById('playStore').style.display = 'none';
+                } else {
+                    document.getElementById('playStore').style.display = 'inline-block';
+                    document.getElementById('appStore').style.display = 'none';
+                }
+            }, 2000);
+        }
+        
+        // Auto-try to open app on page load
+        setTimeout(function() {
+            if (inviterId && token) {
+                openApp();
+            }
+        }, 1000);
+        
+        // Hide appropriate app store button based on device
+        if (navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad')) {
+            document.getElementById('playStore').style.display = 'none';
+        } else if (navigator.userAgent.includes('Android')) {
+            document.getElementById('appStore').style.display = 'none';
+        }
+    </script>
+</body>
+</html> 

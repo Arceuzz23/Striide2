@@ -1,0 +1,686 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:striide_flutter/core/utils/logger.dart';
+import 'package:striide_flutter/core/utils/ui_utils.dart';
+import 'package:striide_flutter/features/profile/models/profile_model.dart';
+import 'package:striide_flutter/features/profile/widgets/widgets.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class EditProfileScreen extends StatefulWidget {
+  final ProfileModel profile;
+
+  const EditProfileScreen({super.key, required this.profile});
+
+  @override
+  State<EditProfileScreen> createState() => _EditProfileScreenState();
+}
+
+class _EditProfileScreenState extends State<EditProfileScreen> {
+  late TextEditingController _firstNameController;
+  late TextEditingController _lastNameController;
+  late TextEditingController _occupationController;
+  late TextEditingController _phoneController;
+  late List<TextEditingController> _cityControllers;
+
+  String? _selectedGender;
+
+  DateTime? _selectedBirthday;
+  List<String> _selectedEmojis = [];
+  bool _isSaving = false;
+
+  final List<String> _genderOptions = [
+    'Male',
+    'Female',
+    'Non-binary',
+    'Prefer not to say',
+  ];
+
+  late TextEditingController _usernameController;
+
+  final List<String> _availableEmojis = [
+    '🏠',
+    '🎓',
+    '🏢',
+    '🏙️',
+    '🌆',
+    '🏘️',
+    '🏗️',
+    '🏛️',
+    '🏰',
+    '🏯',
+    '🏟️',
+    '💼',
+    '💻',
+    '📊',
+    '📈',
+    '📉',
+    '📋',
+    '📝',
+    '📞',
+    '📍',
+    '💰',
+    '🏆',
+    '🎯',
+    '🚀',
+    '⭐',
+    '💡',
+    '🔥',
+    '💎',
+    '🌟',
+    '✨',
+    '🎉',
+    '🎊',
+    '❤️',
+    '💙',
+    '💚',
+    '💛',
+    '🧡',
+    '💜',
+    '🖤',
+    '🤍',
+    '🤎',
+    '💕',
+    '🌍',
+    '🌎',
+    '🌏',
+    '🗺️',
+    '🌐',
+    '🛫',
+    '🛬',
+    '✈️',
+    '🚗',
+    '🚕',
+    '🏖',
+    '💍',
+    '👶',
+    '🧠',
+    '🌱',
+    '🫂',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeControllers();
+  }
+
+  void _initializeControllers() {
+    _firstNameController = TextEditingController(
+      text: widget.profile.firstName ?? '',
+    );
+    _lastNameController = TextEditingController(
+      text: widget.profile.lastName ?? '',
+    );
+
+    _occupationController = TextEditingController(
+      text: widget.profile.occupation ?? '',
+    );
+    _phoneController = TextEditingController(text: widget.profile.phone ?? '');
+    _usernameController = TextEditingController(
+      text: widget.profile.username ?? '',
+    );
+
+    _selectedGender = widget.profile.gender;
+
+    _selectedBirthday = widget.profile.birthday;
+
+    // Initialize city controllers
+    _cityControllers = [];
+    final cities = widget.profile.cities ?? [];
+    final emojis = widget.profile.emojis ?? [];
+
+    for (int i = 0; i < 3; i++) {
+      _cityControllers.add(
+        TextEditingController(text: i < cities.length ? cities[i] : ''),
+      );
+    }
+
+    _selectedEmojis = List.generate(
+      3,
+      (index) =>
+          index < emojis.length
+              ? emojis[index]
+              : _availableEmojis[index % _availableEmojis.length],
+    );
+  }
+
+  @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+
+    _occupationController.dispose();
+    _phoneController.dispose();
+    _usernameController.dispose();
+    for (var controller in _cityControllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _saveProfile() async {
+    if (_firstNameController.text.trim().isEmpty ||
+        _lastNameController.text.trim().isEmpty) {
+      _showError('First name and last name are required');
+      return;
+    }
+
+    setState(() {
+      _isSaving = true;
+    });
+
+    try {
+      final supabase = Supabase.instance.client;
+      final user = supabase.auth.currentUser;
+
+      if (user == null) {
+        throw Exception('User not logged in');
+      }
+
+      final cities =
+          _cityControllers.map((controller) => controller.text.trim()).toList();
+      final emojis = _selectedEmojis;
+
+      // Prepare the update data
+      final updateData = <String, dynamic>{
+        'first_name': _firstNameController.text.trim(),
+        'last_name': _lastNameController.text.trim(),
+        'occupation':
+            _occupationController.text.trim().isEmpty
+                ? null
+                : _occupationController.text.trim(),
+        'phone':
+            _phoneController.text.trim().isEmpty
+                ? null
+                : _phoneController.text.trim(),
+        'gender': _selectedGender,
+        'username':
+            _usernameController.text.trim().isEmpty
+                ? null
+                : _usernameController.text.trim(),
+        'birthday': _selectedBirthday?.toIso8601String(),
+        'cities': cities,
+        'emojis': emojis,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      };
+
+      await supabase.from('profiles').update(updateData).eq('user_id', user.id);
+
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+
+        // Show success message briefly
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Profile updated successfully!'),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 1),
+          ),
+        );
+
+        // Navigate back to profile screen with refresh flag
+        Navigator.of(context).pop(true);
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
+      AppLogger.error('Profile update error: $error');
+
+      String errorMessage = 'Could not save changes. Please try again.';
+
+      // Check for specific error types to provide better messages
+      if (error.toString().contains('network') ||
+          error.toString().contains('connection')) {
+        errorMessage = 'Network error. Check your connection.';
+      } else if (error.toString().contains('username') ||
+          error.toString().contains('duplicate')) {
+        errorMessage = 'Username already taken. Try another one.';
+      } else if (error.toString().contains('permission') ||
+          error.toString().contains('unauthorized')) {
+        errorMessage = 'Access denied. Please log in again.';
+      }
+
+      _showError(errorMessage);
+    }
+  }
+
+  void _showError(String message) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), backgroundColor: Colors.red),
+      );
+    }
+  }
+
+  Future<void> _selectDate() async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate:
+          _selectedBirthday ??
+          DateTime.now().subtract(const Duration(days: 365 * 18)),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.dark(
+              primary: Color(0xFFe3ceff),
+              onPrimary: Colors.white,
+              surface: Color(0xFF3F3F4A),
+              onSurface: Colors.white,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      setState(() {
+        _selectedBirthday = picked;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    UIUtils.init(context);
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF292732),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Custom Header
+            EditProfileHeader(
+              onBackPressed: () => Navigator.pop(context),
+              onSavePressed: _isSaving ? null : _saveProfile,
+              isSaving: _isSaving,
+            ),
+
+            // Body Content
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(UIUtils.spacing24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildSection('Basic Information', [
+                      _buildTextField(
+                        'First Name',
+                        _firstNameController,
+                        required: true,
+                      ),
+                      UIUtils.verticalSpace16,
+                      _buildTextField(
+                        'Last Name',
+                        _lastNameController,
+                        required: true,
+                      ),
+                      UIUtils.verticalSpace16,
+                      _buildTextField(
+                        'Username',
+                        _usernameController,
+                        required: true,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'^[a-zA-Z0-9._]*$'),
+                          ),
+                          LengthLimitingTextInputFormatter(30),
+                        ],
+                      ),
+                    ]),
+
+                    UIUtils.verticalSpace32,
+
+                    _buildSection('Personal Details', [
+                      _buildTextField('Occupation', _occupationController),
+                      UIUtils.verticalSpace16,
+                      _buildDropdownField(
+                        'Gender',
+                        _selectedGender,
+                        _genderOptions,
+                        (value) {
+                          setState(() {
+                            _selectedGender = value;
+                          });
+                        },
+                      ),
+                      UIUtils.verticalSpace16,
+                      _buildDateField(),
+                    ]),
+
+                    UIUtils.verticalSpace32,
+
+                    _buildSection('Locations', [_buildLocationFields()]),
+
+                    UIUtils.verticalSpace100,
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSection(String title, List<Widget> children) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            color: const Color(0xFFe3ceff),
+            fontSize: UIUtils.responsiveFontSize(18),
+            fontWeight: FontWeight.w600,
+            fontFamily: 'Montserrat',
+          ),
+        ),
+        UIUtils.verticalSpace16,
+        ...children,
+      ],
+    );
+  }
+
+  Widget _buildTextField(
+    String label,
+    TextEditingController controller, {
+    bool required = false,
+    int maxLines = 1,
+    List<TextInputFormatter>? inputFormatters,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '$label${required ? ' *' : ''}',
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.8),
+            fontSize: UIUtils.responsiveFontSize(14),
+            fontFamily: 'Nunito',
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        UIUtils.verticalSpace8,
+        TextFormField(
+          controller: controller,
+          maxLines: maxLines,
+          inputFormatters: inputFormatters,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: UIUtils.responsiveFontSize(16),
+            fontFamily: 'Nunito',
+          ),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: const Color(0xFF3F3F4A),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(UIUtils.spacing12),
+              borderSide: BorderSide.none,
+            ),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: UIUtils.spacing16,
+              vertical: UIUtils.spacing12,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDropdownField(
+    String label,
+    String? value,
+    List<String> options,
+    Function(String?) onChanged,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.8),
+            fontSize: UIUtils.responsiveFontSize(14),
+            fontFamily: 'Nunito',
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        UIUtils.verticalSpace8,
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: UIUtils.spacing16),
+          decoration: BoxDecoration(
+            color: const Color(0xFF3F3F4A),
+            borderRadius: BorderRadius.circular(UIUtils.spacing12),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: value,
+              isExpanded: true,
+              dropdownColor: const Color(0xFF3F3F4A),
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: UIUtils.responsiveFontSize(16),
+                fontFamily: 'Nunito',
+              ),
+              items:
+                  options.map((String option) {
+                    return DropdownMenuItem<String>(
+                      value: option,
+                      child: Text(option),
+                    );
+                  }).toList(),
+              onChanged: onChanged,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDateField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Birthday',
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.8),
+            fontSize: UIUtils.responsiveFontSize(14),
+            fontFamily: 'Nunito',
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        UIUtils.verticalSpace8,
+        GestureDetector(
+          onTap: _selectDate,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: UIUtils.spacing16,
+              vertical: UIUtils.spacing12,
+            ),
+            decoration: BoxDecoration(
+              color: const Color(0xFF3F3F4A),
+              borderRadius: BorderRadius.circular(UIUtils.spacing12),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  _selectedBirthday != null
+                      ? '${_selectedBirthday!.day.toString().padLeft(2, '0')}/${_selectedBirthday!.month.toString().padLeft(2, '0')}/${_selectedBirthday!.year}'
+                      : 'Select birthday',
+                  style: TextStyle(
+                    color:
+                        _selectedBirthday != null
+                            ? Colors.white
+                            : Colors.white.withOpacity(0.6),
+                    fontSize: UIUtils.responsiveFontSize(16),
+                    fontFamily: 'Nunito',
+                  ),
+                ),
+                Icon(
+                  Icons.calendar_today,
+                  color: Colors.white.withOpacity(0.6),
+                  size: UIUtils.iconSizeMedium,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLocationFields() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Locations',
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.8),
+            fontSize: UIUtils.responsiveFontSize(14),
+            fontFamily: 'Nunito',
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        UIUtils.verticalSpace8,
+        ...List.generate(3, (index) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: UIUtils.spacing12),
+            child: Row(
+              children: [
+                GestureDetector(
+                  onTap: () => _showEmojiPicker(index),
+                  child: Container(
+                    width: 50 * UIUtils.widthMultiplier,
+                    height: 50 * UIUtils.widthMultiplier,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF3F3F4A),
+                      borderRadius: BorderRadius.circular(UIUtils.spacing12),
+                    ),
+                    child: Center(
+                      child: Text(
+                        _selectedEmojis[index],
+                        style: TextStyle(
+                          fontSize: UIUtils.responsiveFontSize(20),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                UIUtils.horizontalSpace12,
+                Expanded(
+                  child: TextFormField(
+                    controller: _cityControllers[index],
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: UIUtils.responsiveFontSize(16),
+                      fontFamily: 'Nunito',
+                    ),
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: const Color(0xFF3F3F4A),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(UIUtils.spacing12),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: UIUtils.spacing16,
+                        vertical: UIUtils.spacing12,
+                      ),
+                      hintText: 'City ${index + 1}',
+                      hintStyle: TextStyle(
+                        color: Colors.white.withOpacity(0.6),
+                        fontFamily: 'Nunito',
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  void _showEmojiPicker(int index) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF3F3F4A),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(UIUtils.spacing20),
+        ),
+      ),
+      builder: (context) {
+        return Container(
+          height: 300 * UIUtils.heightMultiplier,
+          padding: EdgeInsets.all(UIUtils.spacing20),
+          child: Column(
+            children: [
+              Text(
+                'Select Emoji',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: UIUtils.responsiveFontSize(18),
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Montserrat',
+                ),
+              ),
+              UIUtils.verticalSpace16,
+              Expanded(
+                child: GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 8,
+                    childAspectRatio: 1,
+                    crossAxisSpacing: UIUtils.spacing8,
+                    mainAxisSpacing: UIUtils.spacing8,
+                  ),
+                  itemCount: _availableEmojis.length,
+                  itemBuilder: (context, emojiIndex) {
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _selectedEmojis[index] = _availableEmojis[emojiIndex];
+                        });
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color:
+                              _selectedEmojis[index] ==
+                                      _availableEmojis[emojiIndex]
+                                  ? const Color(0xFFe3ceff).withOpacity(0.3)
+                                  : Colors.transparent,
+                          borderRadius: BorderRadius.circular(UIUtils.spacing8),
+                        ),
+                        child: Center(
+                          child: Text(
+                            _availableEmojis[emojiIndex],
+                            style: TextStyle(
+                              fontSize: UIUtils.responsiveFontSize(24),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

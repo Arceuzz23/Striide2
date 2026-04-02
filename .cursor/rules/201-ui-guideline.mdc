@@ -1,0 +1,150 @@
+---
+description: Flutter Material Design 3 Guidelines for UI component
+globs: **/*.dart
+---
+# Flutter Material Design 3 Guidelines for a Reading Course App
+
+These instructions are designed to ensure that every UI component adheres to Material Design 3’s principles, providing a modern, accessible, and engaging user experience for a reading course platform.
+
+---
+
+## 1. **Design Philosophy & Overview**
+
+- **Embrace Material You:**  
+  Adopt the dynamic, personalized design principles of Material Design 3. Ensure that the UI feels modern and responsive to user preferences, including dynamic theming.
+
+- **User-Centric Approach:**  
+  Prioritize readability, accessibility, and intuitive navigation to support users as they progress through courses and reading materials.
+
+- **Consistency:**  
+  Maintain a consistent visual language across all screens by reusing components, styles, and layouts. This ensures familiarity and ease of use.
+
+---
+
+## 2. **Theming & Color Palette**
+
+- **Dynamic Color Scheme:**  
+  - Use Material 3’s dynamic color capabilities to extract and apply a vibrant, personalized palette based on user or system settings.  
+  - Define primary, secondary, tertiary, and error colors in your theme data.  
+  - Implement both light and dark themes using Flutter’s `ThemeData` and `ColorScheme` classes.
+
+- **Contrast & Accessibility:**  
+  - Ensure all text and interactive elements have sufficient contrast against their backgrounds.  
+  - Regularly verify color choices against accessibility standards.
+
+- **Consistency in Color Use:**  
+  - Use semantic naming for colors (e.g., `primaryContainer`, `onPrimary`) to maintain clarity and consistency in your code.
+
+---
+
+## 3. **Typography**
+
+- **Material Typography Styles:**  
+  - Utilize Material 3’s typography system with clearly defined text styles (e.g., Display, Headline, Title, Body, Label).  
+  - Ensure text hierarchy is clear to guide users through content – from course titles to reading passages.
+
+- **Legibility & Readability:**  
+  - Choose font sizes, weights, and line heights that enhance readability for long-form content.  
+  - Consider using scalable fonts to support accessibility features like dynamic type scaling.
+
+---
+
+## 4. **Component Library & Widgets**
+
+- **AppBar & Navigation:**  
+  - Use a Material 3-styled `AppBar` that reflects a minimal, modern look.  
+  - Implement intuitive navigation (e.g., bottom navigation bar or side drawer) to help users easily browse courses and modules.
+
+- **Buttons & Interactions:**  
+  - Use updated widgets such as `ElevatedButton`, `OutlinedButton`, and `TextButton` with new shapes, elevations, and ripple effects.  
+  - Ensure that interactive elements have clear visual feedback.
+
+- **Cards & Containers:**  
+  - Display course information, reading modules, and content previews using Cards.  
+  - Maintain consistent padding, margin, and elevation settings in line with Material guidelines.
+
+- **Lists & Modular Components:**  
+  - Present lists of courses, lessons, or reading materials using Material 3 ListTiles.  
+  - Group similar content to enhance scannability and user comprehension.
+
+- **Dialogs & Snackbars:**  
+  - Use Material 3 dialogs and snackbars for transient messages or confirmations, ensuring they are non-disruptive yet clearly visible.
+
+---
+
+## 5. **Layout & Responsiveness**
+
+- **Adaptive Layouts:**  
+  - Utilize Flutter’s responsive design techniques (e.g., `LayoutBuilder`, `MediaQuery`) to ensure that the app works seamlessly on various screen sizes and orientations.
+  
+- **Grid & Flexbox:**  
+  - Leverage grid systems and flexible layouts (using `Row`, `Column`, and `Flex`) to create structured and balanced interfaces.
+  
+- **Spacing & Alignment:**  
+  - Follow Material Design spacing guidelines for padding, margins, and element alignment to maintain a clean, uncluttered interface.
+
+---
+
+## 6. **Motion & Interaction Guidelines**
+
+- **Meaningful Animations:**  
+  - Incorporate subtle animations for transitions, state changes, and user feedback. Use Material motion principles such as easing, scale, and elevation shifts.
+
+- **User Feedback:**  
+  - Provide immediate, clear feedback (e.g., ripple effects, hover states) on all interactive elements to confirm user actions.
+
+- **Consistency in Motion:**  
+  - Ensure that all animations are consistent in duration and style to avoid disjointed user experiences.
+
+---
+
+## 7. **Accessibility Considerations**
+
+- **Inclusive Design:**  
+  - Use semantic widgets and proper labeling to ensure compatibility with screen readers.  
+  - Test all UI elements for color contrast and text scalability.
+  
+- **Responsive Text & Controls:**  
+  - Ensure that text, buttons, and other interactive elements are large enough and spaced adequately for users with motor or visual impairments.
+  
+- **Guidelines Compliance:**  
+  - Follow the WCAG (Web Content Accessibility Guidelines) standards to create an accessible experience for all users.
+
+---
+
+## 8. **Specific Considerations for a Reading Course Platform**
+
+- **Content Presentation:**  
+  - Use a minimal and distraction-free layout to prioritize text readability and content engagement.
+  
+- **Course Navigation:**  
+  - Implement intuitive navigation patterns such as persistent bottom navigation or a side drawer to allow easy access to course lists, progress, and resources.
+  
+- **Progress & Feedback:**  
+  - Include clear progress indicators (e.g., progress bars, checkmarks) to show course completion and reading progression.
+  
+- **Engaging Visual Elements:**  
+  - Use Cards, banners, or highlighted sections to promote featured courses, recommendations, or important announcements without overwhelming the user.
+  
+- **Personalization:**  
+  - If applicable, integrate dynamic theming and user customization options to allow personalization of the reading experience.
+
+---
+
+## 9. **Code Practices & Consistency**
+
+- **Modular Architecture:**  
+  - Build UI components as reusable widgets to ensure consistency and ease maintenance.  
+  - Organize your code into clearly defined sections (theming, components, layout) to enhance readability and scalability.
+
+- **Naming Conventions:**  
+  - Use clear, descriptive names for widgets, classes, and variables that reflect their purpose and adhere to Flutter best practices.
+
+- **Documentation & Comments:**  
+  - Document design decisions and component functionalities within the codebase to assist future development and maintenance.
+
+- **Testing & Iteration:**  
+  - Implement unit and UI tests to validate that components adhere to Material Design 3 principles and function consistently across different devices.
+  - Use user feedback to iterate on design improvements and ensure the app remains accessible and user-friendly.
+
+---

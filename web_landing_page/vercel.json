@@ -1,0 +1,12 @@
+{
+  "routes": [
+    {
+      "src": "/friend-invite",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/invite/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+} 
