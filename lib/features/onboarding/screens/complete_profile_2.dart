@@ -52,12 +52,14 @@ class _CompleteProfile2State extends State<CompleteProfile2> {
   }
 
   void _updateData() {
-    onboardingData = onboardingData.copyWith(
-      firstName: firstNameController.text,
-      lastName: lastNameController.text,
-      username: usernameController.text,
-      bio: bioController.text,
-    );
+    setState(() {
+      onboardingData = onboardingData.copyWith(
+        firstName: firstNameController.text,
+        lastName: lastNameController.text,
+        username: usernameController.text,
+        bio: bioController.text,
+      );
+    });
   }
 
   void _showBioPopup() {
