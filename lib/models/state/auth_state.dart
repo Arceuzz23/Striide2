@@ -5,7 +5,7 @@ part 'auth_state.freezed.dart';
 part 'auth_state.g.dart';
 
 @freezed
-class AuthState with _$AuthState {
+abstract class AuthState with _$AuthState {
   const factory AuthState({
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(null) User? user,
     @Default(false) bool isLoading,

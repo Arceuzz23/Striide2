@@ -6,42 +6,48 @@ part of 'friends_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$FriendsStateImpl _$$FriendsStateImplFromJson(Map<String, dynamic> json) =>
-    _$FriendsStateImpl(
-      friends: (json['friends'] as List<dynamic>?)
+_FriendsState _$FriendsStateFromJson(Map<String, dynamic> json) =>
+    _FriendsState(
+      friends:
+          (json['friends'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
-      pendingRequests: (json['pendingRequests'] as List<dynamic>?)
+      pendingRequests:
+          (json['pendingRequests'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
-      sentRequests: (json['sentRequests'] as List<dynamic>?)
+      sentRequests:
+          (json['sentRequests'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
-      suggestions: (json['suggestions'] as List<dynamic>?)
+      suggestions:
+          (json['suggestions'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
-      mutualFriends: (json['mutualFriends'] as List<dynamic>?)
+      mutualFriends:
+          (json['mutualFriends'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
       isLoading: json['isLoading'] as bool? ?? false,
       isLoadingSuggestions: json['isLoadingSuggestions'] as bool? ?? false,
       error: json['error'] as String? ?? null,
-      lastUpdated: json['lastUpdated'] == null
-          ? null
-          : DateTime.parse(json['lastUpdated'] as String),
+      lastUpdated:
+          json['lastUpdated'] == null
+              ? null
+              : DateTime.parse(json['lastUpdated'] as String),
       relationshipCache:
           (json['relationshipCache'] as Map<String, dynamic>?)?.map(
-                (k, e) => MapEntry(k, e as String),
-              ) ??
-              const {},
+            (k, e) => MapEntry(k, e as String),
+          ) ??
+          const {},
     );
 
-Map<String, dynamic> _$$FriendsStateImplToJson(_$FriendsStateImpl instance) =>
+Map<String, dynamic> _$FriendsStateToJson(_FriendsState instance) =>
     <String, dynamic>{
       'friends': instance.friends,
       'pendingRequests': instance.pendingRequests,

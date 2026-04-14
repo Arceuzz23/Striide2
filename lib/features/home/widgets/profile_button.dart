@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,16 +16,21 @@ class ProfileButton extends ConsumerStatefulWidget {
 class _ProfileButtonState extends ConsumerState<ProfileButton>
     with WidgetsBindingObserver {
   bool _hasNewFriendRequests = false;
+  Timer? _refreshTimer;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _checkForNewRequests();
+    _refreshTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      _checkForNewRequests();
+    });
   }
 
   @override
   void dispose() {
+    _refreshTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

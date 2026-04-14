@@ -1314,11 +1314,11 @@ class _CommentItem extends StatelessWidget {
                 child: Text(
                   comment['display_name'] ?? 'Unknown User',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: const Color(0xFFe3ceff),
                     fontSize: UIUtils.responsiveFontSize(14),
                     fontWeight: FontWeight.w700,
                     decoration: TextDecoration.underline,
-                    decorationColor: Colors.white.withOpacity(0.5),
+                    decorationColor: const Color(0xFFe3ceff).withOpacity(0.7),
                   ),
                 ),
               ),
@@ -1331,7 +1331,6 @@ class _CommentItem extends StatelessWidget {
                   fontWeight: FontWeight.w400,
                 ),
               ),
-
             ],
           ),
 
@@ -1359,8 +1358,10 @@ class _CommentItem extends StatelessWidget {
                       isLikedByUser
                           ? Icons.thumb_up_alt
                           : Icons.thumb_up_alt_outlined,
-                      color: const Color(0xFF9E9E9E),
-                      size: UIUtils.spacing16,
+                      color: isLikedByUser
+                          ? const Color(0xFFFF6B35)
+                          : const Color(0xFF9E9E9E),
+                      size: UIUtils.responsiveFontSize(20),
                     ),
                     UIUtils.horizontalSpace4,
                     GestureDetector(
@@ -1371,7 +1372,7 @@ class _CommentItem extends StatelessWidget {
                           decoration: TextDecoration.underline,
                           decorationColor: const Color(0xFF9E9E9E),
                           color: const Color(0xFF9E9E9E),
-                          fontSize: UIUtils.responsiveFontSize(12),
+                          fontSize: UIUtils.responsiveFontSize(14),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -1418,7 +1419,7 @@ class _CommentItem extends StatelessWidget {
                   ),
                 ),
               ],
-              
+
               const Spacer(),
               
               Text(
@@ -1476,11 +1477,11 @@ class _ReplyItem extends StatelessWidget {
                 child: Text(
                   reply['display_name'] ?? 'Unknown User',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: const Color(0xFFe3ceff),
                     fontSize: UIUtils.responsiveFontSize(12),
                     fontWeight: FontWeight.w600,
                     decoration: TextDecoration.underline,
-                    decorationColor: Colors.white.withOpacity(0.5),
+                    decorationColor: const Color(0xFFe3ceff).withOpacity(0.7),
                   ),
                 ),
               ),

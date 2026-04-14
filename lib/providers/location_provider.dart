@@ -68,7 +68,7 @@ class LocationNotifier extends _$LocationNotifier {
 
   /// Get current location
   Future<void> getCurrentLocation() async {
-    final currentState = state.valueOrNull ?? const LocationState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
     state = AsyncValue.data(
       currentState.copyWith(isLoading: true, error: null),
     );
@@ -123,7 +123,7 @@ class LocationNotifier extends _$LocationNotifier {
 
   /// Update map position
   void updateMapPosition(mp.Position position) {
-    final currentState = state.valueOrNull ?? const LocationState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
     state = AsyncValue.data(currentState.copyWith(mapPosition: position));
   }
 
@@ -139,7 +139,7 @@ class LocationNotifier extends _$LocationNotifier {
       if (placemarks.isNotEmpty) {
         final address = _formatAddress(placemarks.first);
 
-        final currentState = state.valueOrNull ?? const LocationState();
+        final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
         state = AsyncValue.data(currentState.copyWith(currentAddress: address));
 
         AppLogger.success('Address geocoded successfully: $address');
@@ -149,7 +149,7 @@ class LocationNotifier extends _$LocationNotifier {
     } catch (error) {
       AppLogger.error('Geocoding failed: $error');
 
-      final currentState = state.valueOrNull ?? const LocationState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
       state = AsyncValue.data(
         currentState.copyWith(
           error: 'Failed to get address: ${error.toString()}',
@@ -165,7 +165,7 @@ class LocationNotifier extends _$LocationNotifier {
 
       final permission = await gl.Geolocator.requestPermission();
 
-      final currentState = state.valueOrNull ?? const LocationState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
 
       if (permission == gl.LocationPermission.denied ||
           permission == gl.LocationPermission.deniedForever) {
@@ -185,7 +185,7 @@ class LocationNotifier extends _$LocationNotifier {
     } catch (error) {
       AppLogger.error('Request permission failed: $error');
 
-      final currentState = state.valueOrNull ?? const LocationState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
       state = AsyncValue.data(currentState.copyWith(error: error.toString()));
     }
   }
@@ -195,7 +195,7 @@ class LocationNotifier extends _$LocationNotifier {
     try {
       final isEnabled = await gl.Geolocator.isLocationServiceEnabled();
 
-      final currentState = state.valueOrNull ?? const LocationState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
       state = AsyncValue.data(
         currentState.copyWith(
           isLocationServiceEnabled: isEnabled,
@@ -205,7 +205,7 @@ class LocationNotifier extends _$LocationNotifier {
     } catch (error) {
       AppLogger.error('Check service status failed: $error');
 
-      final currentState = state.valueOrNull ?? const LocationState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const LocationState();
       state = AsyncValue.data(currentState.copyWith(error: error.toString()));
     }
   }
@@ -232,7 +232,7 @@ class LocationNotifier extends _$LocationNotifier {
 
   /// Clear error state
   void clearError() {
-    final currentState = state.valueOrNull;
+    final currentState = state.whenOrNull(data: (v) => v);
     if (currentState != null) {
       state = AsyncValue.data(currentState.copyWith(error: null));
     }
@@ -241,32 +241,32 @@ class LocationNotifier extends _$LocationNotifier {
 
 // Helper providers for easier access
 @riverpod
-gl.Position? currentPosition(CurrentPositionRef ref) {
-  final locationState = ref.watch(locationNotifierProvider);
+gl.Position? currentPosition(Ref ref) {
+  final locationState = ref.watch(locationProvider);
   return locationState.whenOrNull(data: (state) => state.currentPosition);
 }
 
 @riverpod
-mp.Position? currentMapPosition(CurrentMapPositionRef ref) {
-  final locationState = ref.watch(locationNotifierProvider);
+mp.Position? currentMapPosition(Ref ref) {
+  final locationState = ref.watch(locationProvider);
   return locationState.whenOrNull(data: (state) => state.mapPosition);
 }
 
 @riverpod
-String? currentAddress(CurrentAddressRef ref) {
-  final locationState = ref.watch(locationNotifierProvider);
+String? currentAddress(Ref ref) {
+  final locationState = ref.watch(locationProvider);
   return locationState.whenOrNull(data: (state) => state.currentAddress);
 }
 
 @riverpod
-bool hasLocationPermission(HasLocationPermissionRef ref) {
-  final locationState = ref.watch(locationNotifierProvider);
+bool hasLocationPermission(Ref ref) {
+  final locationState = ref.watch(locationProvider);
   return locationState.whenOrNull(data: (state) => state.hasPermission) ??
       false;
 }
 
 @riverpod
-bool isLocationLoading(IsLocationLoadingRef ref) {
-  final locationState = ref.watch(locationNotifierProvider);
+bool isLocationLoading(Ref ref) {
+  final locationState = ref.watch(locationProvider);
   return locationState.whenOrNull(data: (state) => state.isLoading) ?? false;
 }

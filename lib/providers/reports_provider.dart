@@ -37,7 +37,7 @@ class ReportsNotifier extends _$ReportsNotifier {
 
   /// Refresh reports
   Future<void> refreshReports() async {
-    final currentState = state.valueOrNull ?? const ReportsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const ReportsState();
     state = AsyncValue.data(
       currentState.copyWith(isRefreshing: true, error: null),
     );
@@ -58,7 +58,7 @@ class ReportsNotifier extends _$ReportsNotifier {
       final updatedState = await _loadReports();
 
       // Only update if there are actually new reports
-      final currentState = state.valueOrNull;
+      final currentState = state.whenOrNull(data: (v) => v);
       if (currentState != null &&
           currentState.reports.length != updatedState.reports.length) {
         state = AsyncValue.data(updatedState);
@@ -144,7 +144,7 @@ class ReportsNotifier extends _$ReportsNotifier {
     } catch (error) {
       AppLogger.error('Report update failed: $error');
 
-      final currentState = state.valueOrNull ?? const ReportsState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const ReportsState();
       state = AsyncValue.data(currentState.copyWith(error: error.toString()));
 
       return false;
@@ -181,7 +181,7 @@ class ReportsNotifier extends _$ReportsNotifier {
     } catch (error) {
       AppLogger.error('Report deletion failed: $error');
 
-      final currentState = state.valueOrNull ?? const ReportsState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const ReportsState();
       state = AsyncValue.data(currentState.copyWith(error: error.toString()));
 
       return false;
@@ -258,7 +258,7 @@ class ReportsNotifier extends _$ReportsNotifier {
     } catch (error) {
       AppLogger.error('Voting failed: $error');
 
-      final currentState = state.valueOrNull ?? const ReportsState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const ReportsState();
       state = AsyncValue.data(currentState.copyWith(error: error.toString()));
 
       return false;
@@ -267,13 +267,13 @@ class ReportsNotifier extends _$ReportsNotifier {
 
   /// Apply filters to reports
   void applyFilters(Map<String, dynamic> filters) {
-    final currentState = state.valueOrNull ?? const ReportsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const ReportsState();
     state = AsyncValue.data(currentState.copyWith(filters: filters));
   }
 
   /// Clear error state
   void clearError() {
-    final currentState = state.valueOrNull;
+    final currentState = state.whenOrNull(data: (v) => v);
     if (currentState != null) {
       state = AsyncValue.data(currentState.copyWith(error: null));
     }
@@ -282,25 +282,25 @@ class ReportsNotifier extends _$ReportsNotifier {
 
 // Helper providers for easier access
 @riverpod
-List<Map<String, dynamic>> visibleReports(VisibleReportsRef ref) {
-  final reportsState = ref.watch(reportsNotifierProvider);
+List<Map<String, dynamic>> visibleReports(Ref ref) {
+  final reportsState = ref.watch(reportsProvider);
   return reportsState.whenOrNull(data: (state) => state.reports) ?? [];
 }
 
 @riverpod
-bool isReportsLoading(IsReportsLoadingRef ref) {
-  final reportsState = ref.watch(reportsNotifierProvider);
+bool isReportsLoading(Ref ref) {
+  final reportsState = ref.watch(reportsProvider);
   return reportsState.isLoading;
 }
 
 @riverpod
-bool isReportsRefreshing(IsReportsRefreshingRef ref) {
-  final reportsState = ref.watch(reportsNotifierProvider);
+bool isReportsRefreshing(Ref ref) {
+  final reportsState = ref.watch(reportsProvider);
   return reportsState.whenOrNull(data: (state) => state.isRefreshing) ?? false;
 }
 
 @riverpod
-String? reportsError(ReportsErrorRef ref) {
-  final reportsState = ref.watch(reportsNotifierProvider);
+String? reportsError(Ref ref) {
+  final reportsState = ref.watch(reportsProvider);
   return reportsState.whenOrNull(data: (state) => state.error);
 }

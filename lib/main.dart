@@ -86,7 +86,7 @@ class _MyAppState extends ConsumerState<MyApp> {
               // Initialize friends provider to load friend requests
               try {
                 final friendsNotifier = ref.read(
-                  friendsNotifierProvider.notifier,
+                  friendsProvider.notifier,
                 );
 
                 // Trigger initial load of friends data

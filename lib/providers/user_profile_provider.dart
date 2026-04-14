@@ -54,7 +54,7 @@ class UserProfileNotifier extends _$UserProfileNotifier {
 
   /// Update user profile
   Future<void> updateProfile(Map<String, dynamic> data) async {
-    final currentState = state.valueOrNull ?? const UserProfileState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const UserProfileState();
 
     // Set updating state
     state = AsyncValue.data(
@@ -97,7 +97,7 @@ class UserProfileNotifier extends _$UserProfileNotifier {
     final user = ref.read(currentUserProvider);
     if (user == null) return;
 
-    final currentState = state.valueOrNull ?? const UserProfileState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const UserProfileState();
     state = AsyncValue.data(
       currentState.copyWith(isLoading: true, error: null),
     );
@@ -114,7 +114,7 @@ class UserProfileNotifier extends _$UserProfileNotifier {
 
   /// Clear error state
   void clearError() {
-    final currentState = state.valueOrNull;
+    final currentState = state.whenOrNull(data: (v) => v);
     if (currentState != null) {
       state = AsyncValue.data(currentState.copyWith(error: null));
     }
@@ -128,25 +128,25 @@ class UserProfileNotifier extends _$UserProfileNotifier {
 
 // Helper providers for easier access
 @riverpod
-ProfileModel? currentUserProfile(CurrentUserProfileRef ref) {
-  final profileState = ref.watch(userProfileNotifierProvider);
+ProfileModel? currentUserProfile(Ref ref) {
+  final profileState = ref.watch(userProfileProvider);
   return profileState.whenOrNull(data: (state) => state.profile);
 }
 
 @riverpod
-bool isProfileLoading(IsProfileLoadingRef ref) {
-  final profileState = ref.watch(userProfileNotifierProvider);
+bool isProfileLoading(Ref ref) {
+  final profileState = ref.watch(userProfileProvider);
   return profileState.whenOrNull(data: (state) => state.isLoading) ?? false;
 }
 
 @riverpod
-bool isProfileUpdating(IsProfileUpdatingRef ref) {
-  final profileState = ref.watch(userProfileNotifierProvider);
+bool isProfileUpdating(Ref ref) {
+  final profileState = ref.watch(userProfileProvider);
   return profileState.whenOrNull(data: (state) => state.isUpdating) ?? false;
 }
 
 @riverpod
-String? profileError(ProfileErrorRef ref) {
-  final profileState = ref.watch(userProfileNotifierProvider);
+String? profileError(Ref ref) {
+  final profileState = ref.watch(userProfileProvider);
   return profileState.whenOrNull(data: (state) => state.error);
 }

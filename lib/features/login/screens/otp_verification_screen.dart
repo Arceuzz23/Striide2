@@ -239,6 +239,33 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
     );
   }
 
+  /// Custom formatter that allows single-digit input and detects paste of
+  /// multiple digits, routing them to [_handlePastedText].
+  TextInputFormatter _buildOtpFormatter(int index) {
+    return TextInputFormatter.withFunction((oldValue, newValue) {
+      final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+
+      if (digits.length > 1) {
+        // Paste detected — distribute digits asynchronously and keep the
+        // current field unchanged in the meantime.
+        Future.microtask(() => _handlePastedText(digits, index));
+        return oldValue;
+      }
+
+      if (digits.isEmpty) {
+        return newValue.copyWith(
+          text: '',
+          selection: const TextSelection.collapsed(offset: 0),
+        );
+      }
+
+      return newValue.copyWith(
+        text: digits,
+        selection: const TextSelection.collapsed(offset: 1),
+      );
+    });
+  }
+
   Widget _buildOTPFields() {
     // Responsive field size that maintains proper proportions
     final fieldSize = UIUtils.spacing48; // Base field size
@@ -262,10 +289,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
               onKeyEvent: (KeyEvent event) {
                 if (event is KeyDownEvent &&
                     event.logicalKey == LogicalKeyboardKey.backspace) {
-                  // Handle backspace key press
                   if (_controllers[index].text.isEmpty && index > 0) {
-                    // If current field is empty and backspace is pressed,
-                    // move to previous field and clear it
                     _controllers[index - 1].clear();
                     _focusNodes[index - 1].requestFocus();
                   }
@@ -275,7 +299,6 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                 controller: _controllers[index],
                 focusNode: _focusNodes[index],
                 keyboardType: TextInputType.number,
-                maxLength: 1,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: UIUtils.responsiveFontSize(18),
@@ -287,33 +310,14 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   counterText: "",
                   contentPadding: EdgeInsets.zero,
                 ),
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                inputFormatters: [_buildOtpFormatter(index)],
                 onChanged: (value) {
-                  // Handle paste operation - if value has multiple characters
-                  if (value.length > 1) {
-                    _handlePastedText(value, index);
-                    return;
-                  }
-
-                  // Ensure only single digit is kept
-                  if (value.length > 1) {
-                    _controllers[index].text = value.substring(
-                      value.length - 1,
-                    );
-                    _controllers[index].selection = TextSelection.fromPosition(
-                      TextPosition(offset: 1),
-                    );
-                    return;
-                  }
-
                   if (value.isNotEmpty && index < 5) {
-                    // Move to next field when digit is entered
                     _focusNodes[index + 1].requestFocus();
                   } else if (value.isEmpty && index > 0) {
-                    // When field becomes empty (after deletion), move to previous field
                     _focusNodes[index - 1].requestFocus();
                   }
-                  setState(() {}); // Rebuild to update focus state
+                  setState(() {});
                 },
               ),
             ),

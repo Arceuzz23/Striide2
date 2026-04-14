@@ -51,7 +51,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Update theme mode
   Future<void> updateTheme(ThemeMode themeMode) async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
     state = AsyncValue.data(currentState.copyWith(isLoading: true));
 
     try {
@@ -80,7 +80,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Toggle notifications
   Future<void> toggleNotifications(bool enabled) async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
 
     try {
       AppLogger.info('Toggling notifications: $enabled');
@@ -105,7 +105,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Toggle location services
   Future<void> toggleLocationServices(bool enabled) async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
 
     try {
       AppLogger.info('Toggling location services: $enabled');
@@ -130,7 +130,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Toggle analytics
   Future<void> toggleAnalytics(bool enabled) async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
 
     try {
       AppLogger.info('Toggling analytics: $enabled');
@@ -155,7 +155,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Update language
   Future<void> updateLanguage(String language) async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
     state = AsyncValue.data(currentState.copyWith(isLoading: true));
 
     try {
@@ -184,7 +184,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Toggle biometric authentication
   Future<void> toggleBiometricAuth(bool enabled) async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
 
     try {
       AppLogger.info('Toggling biometric auth: $enabled');
@@ -209,7 +209,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Reset settings to defaults
   Future<void> resetSettings() async {
-    final currentState = state.valueOrNull ?? const AppSettingsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const AppSettingsState();
     state = AsyncValue.data(currentState.copyWith(isLoading: true));
 
     try {
@@ -264,7 +264,7 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
   /// Clear error state
   void clearError() {
-    final currentState = state.valueOrNull;
+    final currentState = state.whenOrNull(data: (v) => v);
     if (currentState != null) {
       state = AsyncValue.data(currentState.copyWith(error: null));
     }
@@ -273,15 +273,15 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
 
 // Helper providers for easier access
 @riverpod
-ThemeMode currentTheme(CurrentThemeRef ref) {
-  final settingsState = ref.watch(appSettingsNotifierProvider);
+ThemeMode currentTheme(Ref ref) {
+  final settingsState = ref.watch(appSettingsProvider);
   return settingsState.whenOrNull(data: (state) => state.themeMode) ??
       ThemeMode.light;
 }
 
 @riverpod
-bool notificationsEnabled(NotificationsEnabledRef ref) {
-  final settingsState = ref.watch(appSettingsNotifierProvider);
+bool notificationsEnabled(Ref ref) {
+  final settingsState = ref.watch(appSettingsProvider);
   return settingsState.whenOrNull(
         data: (state) => state.notificationsEnabled,
       ) ??
@@ -289,8 +289,8 @@ bool notificationsEnabled(NotificationsEnabledRef ref) {
 }
 
 @riverpod
-bool locationServicesEnabled(LocationServicesEnabledRef ref) {
-  final settingsState = ref.watch(appSettingsNotifierProvider);
+bool locationServicesEnabled(Ref ref) {
+  final settingsState = ref.watch(appSettingsProvider);
   return settingsState.whenOrNull(
         data: (state) => state.locationServicesEnabled,
       ) ??
@@ -298,21 +298,21 @@ bool locationServicesEnabled(LocationServicesEnabledRef ref) {
 }
 
 @riverpod
-bool analyticsEnabled(AnalyticsEnabledRef ref) {
-  final settingsState = ref.watch(appSettingsNotifierProvider);
+bool analyticsEnabled(Ref ref) {
+  final settingsState = ref.watch(appSettingsProvider);
   return settingsState.whenOrNull(data: (state) => state.analyticsEnabled) ??
       true;
 }
 
 @riverpod
-String currentLanguage(CurrentLanguageRef ref) {
-  final settingsState = ref.watch(appSettingsNotifierProvider);
+String currentLanguage(Ref ref) {
+  final settingsState = ref.watch(appSettingsProvider);
   return settingsState.whenOrNull(data: (state) => state.language) ?? 'en';
 }
 
 @riverpod
-bool biometricAuthEnabled(BiometricAuthEnabledRef ref) {
-  final settingsState = ref.watch(appSettingsNotifierProvider);
+bool biometricAuthEnabled(Ref ref) {
+  final settingsState = ref.watch(appSettingsProvider);
   return settingsState.whenOrNull(
         data: (state) => state.biometricAuthEnabled,
       ) ??

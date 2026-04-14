@@ -5,7 +5,7 @@ part 'reports_state.freezed.dart';
 part 'reports_state.g.dart';
 
 @freezed
-class ReportsState with _$ReportsState {
+abstract class ReportsState with _$ReportsState {
   const factory ReportsState({
     @Default([]) List<Map<String, dynamic>> reports,
     @Default(false) bool isLoading,

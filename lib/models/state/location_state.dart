@@ -6,7 +6,7 @@ part 'location_state.freezed.dart';
 part 'location_state.g.dart';
 
 @freezed
-class LocationState with _$LocationState {
+abstract class LocationState with _$LocationState {
   const factory LocationState({
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(null) gl.Position? currentPosition,
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(null) mp.Position? mapPosition,

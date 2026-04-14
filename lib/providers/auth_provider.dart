@@ -7,17 +7,17 @@ part 'auth_provider.g.dart';
 
 // Simple providers for auth state
 @riverpod
-User? currentUser(CurrentUserRef ref) {
+User? currentUser(Ref ref) {
   return Supabase.instance.client.auth.currentUser;
 }
 
 @riverpod
-bool isAuthenticated(IsAuthenticatedRef ref) {
+bool isAuthenticated(Ref ref) {
   return Supabase.instance.client.auth.currentUser != null;
 }
 
 @riverpod
-Session? currentSession(CurrentSessionRef ref) {
+Session? currentSession(Ref ref) {
   return Supabase.instance.client.auth.currentSession;
 }
 

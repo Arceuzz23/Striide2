@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,2007 +9,1032 @@ part of 'friends_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-FriendsState _$FriendsStateFromJson(Map<String, dynamic> json) {
-  return _FriendsState.fromJson(json);
-}
 
 /// @nodoc
 mixin _$FriendsState {
-  List<Map<String, dynamic>> get friends => throw _privateConstructorUsedError;
-  List<Map<String, dynamic>> get pendingRequests =>
-      throw _privateConstructorUsedError;
-  List<Map<String, dynamic>> get sentRequests =>
-      throw _privateConstructorUsedError;
-  List<Map<String, dynamic>> get suggestions =>
-      throw _privateConstructorUsedError;
-  List<Map<String, dynamic>> get mutualFriends =>
-      throw _privateConstructorUsedError;
-  bool get isLoading => throw _privateConstructorUsedError;
-  bool get isLoadingSuggestions => throw _privateConstructorUsedError;
-  String? get error => throw _privateConstructorUsedError;
-  DateTime? get lastUpdated => throw _privateConstructorUsedError;
-  Map<String, String> get relationshipCache =>
-      throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $FriendsStateCopyWith<FriendsState> get copyWith =>
-      throw _privateConstructorUsedError;
+ List<Map<String, dynamic>> get friends; List<Map<String, dynamic>> get pendingRequests; List<Map<String, dynamic>> get sentRequests; List<Map<String, dynamic>> get suggestions; List<Map<String, dynamic>> get mutualFriends; bool get isLoading; bool get isLoadingSuggestions; String? get error; DateTime? get lastUpdated; Map<String, String> get relationshipCache;
+/// Create a copy of FriendsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FriendsStateCopyWith<FriendsState> get copyWith => _$FriendsStateCopyWithImpl<FriendsState>(this as FriendsState, _$identity);
+
+  /// Serializes this FriendsState to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendsState&&const DeepCollectionEquality().equals(other.friends, friends)&&const DeepCollectionEquality().equals(other.pendingRequests, pendingRequests)&&const DeepCollectionEquality().equals(other.sentRequests, sentRequests)&&const DeepCollectionEquality().equals(other.suggestions, suggestions)&&const DeepCollectionEquality().equals(other.mutualFriends, mutualFriends)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingSuggestions, isLoadingSuggestions) || other.isLoadingSuggestions == isLoadingSuggestions)&&(identical(other.error, error) || other.error == error)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&const DeepCollectionEquality().equals(other.relationshipCache, relationshipCache));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(friends),const DeepCollectionEquality().hash(pendingRequests),const DeepCollectionEquality().hash(sentRequests),const DeepCollectionEquality().hash(suggestions),const DeepCollectionEquality().hash(mutualFriends),isLoading,isLoadingSuggestions,error,lastUpdated,const DeepCollectionEquality().hash(relationshipCache));
+
+@override
+String toString() {
+  return 'FriendsState(friends: $friends, pendingRequests: $pendingRequests, sentRequests: $sentRequests, suggestions: $suggestions, mutualFriends: $mutualFriends, isLoading: $isLoading, isLoadingSuggestions: $isLoadingSuggestions, error: $error, lastUpdated: $lastUpdated, relationshipCache: $relationshipCache)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $FriendsStateCopyWith<$Res> {
-  factory $FriendsStateCopyWith(
-          FriendsState value, $Res Function(FriendsState) then) =
-      _$FriendsStateCopyWithImpl<$Res, FriendsState>;
-  @useResult
-  $Res call(
-      {List<Map<String, dynamic>> friends,
-      List<Map<String, dynamic>> pendingRequests,
-      List<Map<String, dynamic>> sentRequests,
-      List<Map<String, dynamic>> suggestions,
-      List<Map<String, dynamic>> mutualFriends,
-      bool isLoading,
-      bool isLoadingSuggestions,
-      String? error,
-      DateTime? lastUpdated,
-      Map<String, String> relationshipCache});
-}
+abstract mixin class $FriendsStateCopyWith<$Res>  {
+  factory $FriendsStateCopyWith(FriendsState value, $Res Function(FriendsState) _then) = _$FriendsStateCopyWithImpl;
+@useResult
+$Res call({
+ List<Map<String, dynamic>> friends, List<Map<String, dynamic>> pendingRequests, List<Map<String, dynamic>> sentRequests, List<Map<String, dynamic>> suggestions, List<Map<String, dynamic>> mutualFriends, bool isLoading, bool isLoadingSuggestions, String? error, DateTime? lastUpdated, Map<String, String> relationshipCache
+});
 
+
+
+
+}
 /// @nodoc
-class _$FriendsStateCopyWithImpl<$Res, $Val extends FriendsState>
+class _$FriendsStateCopyWithImpl<$Res>
     implements $FriendsStateCopyWith<$Res> {
-  _$FriendsStateCopyWithImpl(this._value, this._then);
+  _$FriendsStateCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final FriendsState _self;
+  final $Res Function(FriendsState) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? friends = null,
-    Object? pendingRequests = null,
-    Object? sentRequests = null,
-    Object? suggestions = null,
-    Object? mutualFriends = null,
-    Object? isLoading = null,
-    Object? isLoadingSuggestions = null,
-    Object? error = freezed,
-    Object? lastUpdated = freezed,
-    Object? relationshipCache = null,
-  }) {
-    return _then(_value.copyWith(
-      friends: null == friends
-          ? _value.friends
-          : friends // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      pendingRequests: null == pendingRequests
-          ? _value.pendingRequests
-          : pendingRequests // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      sentRequests: null == sentRequests
-          ? _value.sentRequests
-          : sentRequests // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      suggestions: null == suggestions
-          ? _value.suggestions
-          : suggestions // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      mutualFriends: null == mutualFriends
-          ? _value.mutualFriends
-          : mutualFriends // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLoadingSuggestions: null == isLoadingSuggestions
-          ? _value.isLoadingSuggestions
-          : isLoadingSuggestions // ignore: cast_nullable_to_non_nullable
-              as bool,
-      error: freezed == error
-          ? _value.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastUpdated: freezed == lastUpdated
-          ? _value.lastUpdated
-          : lastUpdated // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      relationshipCache: null == relationshipCache
-          ? _value.relationshipCache
-          : relationshipCache // ignore: cast_nullable_to_non_nullable
-              as Map<String, String>,
-    ) as $Val);
-  }
+/// Create a copy of FriendsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? friends = null,Object? pendingRequests = null,Object? sentRequests = null,Object? suggestions = null,Object? mutualFriends = null,Object? isLoading = null,Object? isLoadingSuggestions = null,Object? error = freezed,Object? lastUpdated = freezed,Object? relationshipCache = null,}) {
+  return _then(_self.copyWith(
+friends: null == friends ? _self.friends : friends // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,pendingRequests: null == pendingRequests ? _self.pendingRequests : pendingRequests // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,sentRequests: null == sentRequests ? _self.sentRequests : sentRequests // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,suggestions: null == suggestions ? _self.suggestions : suggestions // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,mutualFriends: null == mutualFriends ? _self.mutualFriends : mutualFriends // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingSuggestions: null == isLoadingSuggestions ? _self.isLoadingSuggestions : isLoadingSuggestions // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,lastUpdated: freezed == lastUpdated ? _self.lastUpdated : lastUpdated // ignore: cast_nullable_to_non_nullable
+as DateTime?,relationshipCache: null == relationshipCache ? _self.relationshipCache : relationshipCache // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$FriendsStateImplCopyWith<$Res>
-    implements $FriendsStateCopyWith<$Res> {
-  factory _$$FriendsStateImplCopyWith(
-          _$FriendsStateImpl value, $Res Function(_$FriendsStateImpl) then) =
-      __$$FriendsStateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {List<Map<String, dynamic>> friends,
-      List<Map<String, dynamic>> pendingRequests,
-      List<Map<String, dynamic>> sentRequests,
-      List<Map<String, dynamic>> suggestions,
-      List<Map<String, dynamic>> mutualFriends,
-      bool isLoading,
-      bool isLoadingSuggestions,
-      String? error,
-      DateTime? lastUpdated,
-      Map<String, String> relationshipCache});
 }
 
-/// @nodoc
-class __$$FriendsStateImplCopyWithImpl<$Res>
-    extends _$FriendsStateCopyWithImpl<$Res, _$FriendsStateImpl>
-    implements _$$FriendsStateImplCopyWith<$Res> {
-  __$$FriendsStateImplCopyWithImpl(
-      _$FriendsStateImpl _value, $Res Function(_$FriendsStateImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? friends = null,
-    Object? pendingRequests = null,
-    Object? sentRequests = null,
-    Object? suggestions = null,
-    Object? mutualFriends = null,
-    Object? isLoading = null,
-    Object? isLoadingSuggestions = null,
-    Object? error = freezed,
-    Object? lastUpdated = freezed,
-    Object? relationshipCache = null,
-  }) {
-    return _then(_$FriendsStateImpl(
-      friends: null == friends
-          ? _value._friends
-          : friends // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      pendingRequests: null == pendingRequests
-          ? _value._pendingRequests
-          : pendingRequests // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      sentRequests: null == sentRequests
-          ? _value._sentRequests
-          : sentRequests // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      suggestions: null == suggestions
-          ? _value._suggestions
-          : suggestions // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      mutualFriends: null == mutualFriends
-          ? _value._mutualFriends
-          : mutualFriends // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLoadingSuggestions: null == isLoadingSuggestions
-          ? _value.isLoadingSuggestions
-          : isLoadingSuggestions // ignore: cast_nullable_to_non_nullable
-              as bool,
-      error: freezed == error
-          ? _value.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastUpdated: freezed == lastUpdated
-          ? _value.lastUpdated
-          : lastUpdated // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      relationshipCache: null == relationshipCache
-          ? _value._relationshipCache
-          : relationshipCache // ignore: cast_nullable_to_non_nullable
-              as Map<String, String>,
-    ));
-  }
+/// Adds pattern-matching-related methods to [FriendsState].
+extension FriendsStatePatterns on FriendsState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _FriendsState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _FriendsState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _FriendsState value)  $default,){
+final _that = this;
+switch (_that) {
+case _FriendsState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _FriendsState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _FriendsState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Map<String, dynamic>> friends,  List<Map<String, dynamic>> pendingRequests,  List<Map<String, dynamic>> sentRequests,  List<Map<String, dynamic>> suggestions,  List<Map<String, dynamic>> mutualFriends,  bool isLoading,  bool isLoadingSuggestions,  String? error,  DateTime? lastUpdated,  Map<String, String> relationshipCache)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _FriendsState() when $default != null:
+return $default(_that.friends,_that.pendingRequests,_that.sentRequests,_that.suggestions,_that.mutualFriends,_that.isLoading,_that.isLoadingSuggestions,_that.error,_that.lastUpdated,_that.relationshipCache);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Map<String, dynamic>> friends,  List<Map<String, dynamic>> pendingRequests,  List<Map<String, dynamic>> sentRequests,  List<Map<String, dynamic>> suggestions,  List<Map<String, dynamic>> mutualFriends,  bool isLoading,  bool isLoadingSuggestions,  String? error,  DateTime? lastUpdated,  Map<String, String> relationshipCache)  $default,) {final _that = this;
+switch (_that) {
+case _FriendsState():
+return $default(_that.friends,_that.pendingRequests,_that.sentRequests,_that.suggestions,_that.mutualFriends,_that.isLoading,_that.isLoadingSuggestions,_that.error,_that.lastUpdated,_that.relationshipCache);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Map<String, dynamic>> friends,  List<Map<String, dynamic>> pendingRequests,  List<Map<String, dynamic>> sentRequests,  List<Map<String, dynamic>> suggestions,  List<Map<String, dynamic>> mutualFriends,  bool isLoading,  bool isLoadingSuggestions,  String? error,  DateTime? lastUpdated,  Map<String, String> relationshipCache)?  $default,) {final _that = this;
+switch (_that) {
+case _FriendsState() when $default != null:
+return $default(_that.friends,_that.pendingRequests,_that.sentRequests,_that.suggestions,_that.mutualFriends,_that.isLoading,_that.isLoadingSuggestions,_that.error,_that.lastUpdated,_that.relationshipCache);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$FriendsStateImpl implements _FriendsState {
-  const _$FriendsStateImpl(
-      {final List<Map<String, dynamic>> friends = const [],
-      final List<Map<String, dynamic>> pendingRequests = const [],
-      final List<Map<String, dynamic>> sentRequests = const [],
-      final List<Map<String, dynamic>> suggestions = const [],
-      final List<Map<String, dynamic>> mutualFriends = const [],
-      this.isLoading = false,
-      this.isLoadingSuggestions = false,
-      this.error = null,
-      this.lastUpdated = null,
-      final Map<String, String> relationshipCache = const {}})
-      : _friends = friends,
-        _pendingRequests = pendingRequests,
-        _sentRequests = sentRequests,
-        _suggestions = suggestions,
-        _mutualFriends = mutualFriends,
-        _relationshipCache = relationshipCache;
 
-  factory _$FriendsStateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$FriendsStateImplFromJson(json);
+class _FriendsState implements FriendsState {
+  const _FriendsState({final  List<Map<String, dynamic>> friends = const [], final  List<Map<String, dynamic>> pendingRequests = const [], final  List<Map<String, dynamic>> sentRequests = const [], final  List<Map<String, dynamic>> suggestions = const [], final  List<Map<String, dynamic>> mutualFriends = const [], this.isLoading = false, this.isLoadingSuggestions = false, this.error = null, this.lastUpdated = null, final  Map<String, String> relationshipCache = const {}}): _friends = friends,_pendingRequests = pendingRequests,_sentRequests = sentRequests,_suggestions = suggestions,_mutualFriends = mutualFriends,_relationshipCache = relationshipCache;
+  factory _FriendsState.fromJson(Map<String, dynamic> json) => _$FriendsStateFromJson(json);
 
-  final List<Map<String, dynamic>> _friends;
-  @override
-  @JsonKey()
-  List<Map<String, dynamic>> get friends {
-    if (_friends is EqualUnmodifiableListView) return _friends;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_friends);
-  }
-
-  final List<Map<String, dynamic>> _pendingRequests;
-  @override
-  @JsonKey()
-  List<Map<String, dynamic>> get pendingRequests {
-    if (_pendingRequests is EqualUnmodifiableListView) return _pendingRequests;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_pendingRequests);
-  }
-
-  final List<Map<String, dynamic>> _sentRequests;
-  @override
-  @JsonKey()
-  List<Map<String, dynamic>> get sentRequests {
-    if (_sentRequests is EqualUnmodifiableListView) return _sentRequests;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_sentRequests);
-  }
-
-  final List<Map<String, dynamic>> _suggestions;
-  @override
-  @JsonKey()
-  List<Map<String, dynamic>> get suggestions {
-    if (_suggestions is EqualUnmodifiableListView) return _suggestions;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_suggestions);
-  }
-
-  final List<Map<String, dynamic>> _mutualFriends;
-  @override
-  @JsonKey()
-  List<Map<String, dynamic>> get mutualFriends {
-    if (_mutualFriends is EqualUnmodifiableListView) return _mutualFriends;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_mutualFriends);
-  }
-
-  @override
-  @JsonKey()
-  final bool isLoading;
-  @override
-  @JsonKey()
-  final bool isLoadingSuggestions;
-  @override
-  @JsonKey()
-  final String? error;
-  @override
-  @JsonKey()
-  final DateTime? lastUpdated;
-  final Map<String, String> _relationshipCache;
-  @override
-  @JsonKey()
-  Map<String, String> get relationshipCache {
-    if (_relationshipCache is EqualUnmodifiableMapView)
-      return _relationshipCache;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_relationshipCache);
-  }
-
-  @override
-  String toString() {
-    return 'FriendsState(friends: $friends, pendingRequests: $pendingRequests, sentRequests: $sentRequests, suggestions: $suggestions, mutualFriends: $mutualFriends, isLoading: $isLoading, isLoadingSuggestions: $isLoadingSuggestions, error: $error, lastUpdated: $lastUpdated, relationshipCache: $relationshipCache)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FriendsStateImpl &&
-            const DeepCollectionEquality().equals(other._friends, _friends) &&
-            const DeepCollectionEquality()
-                .equals(other._pendingRequests, _pendingRequests) &&
-            const DeepCollectionEquality()
-                .equals(other._sentRequests, _sentRequests) &&
-            const DeepCollectionEquality()
-                .equals(other._suggestions, _suggestions) &&
-            const DeepCollectionEquality()
-                .equals(other._mutualFriends, _mutualFriends) &&
-            (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading) &&
-            (identical(other.isLoadingSuggestions, isLoadingSuggestions) ||
-                other.isLoadingSuggestions == isLoadingSuggestions) &&
-            (identical(other.error, error) || other.error == error) &&
-            (identical(other.lastUpdated, lastUpdated) ||
-                other.lastUpdated == lastUpdated) &&
-            const DeepCollectionEquality()
-                .equals(other._relationshipCache, _relationshipCache));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_friends),
-      const DeepCollectionEquality().hash(_pendingRequests),
-      const DeepCollectionEquality().hash(_sentRequests),
-      const DeepCollectionEquality().hash(_suggestions),
-      const DeepCollectionEquality().hash(_mutualFriends),
-      isLoading,
-      isLoadingSuggestions,
-      error,
-      lastUpdated,
-      const DeepCollectionEquality().hash(_relationshipCache));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FriendsStateImplCopyWith<_$FriendsStateImpl> get copyWith =>
-      __$$FriendsStateImplCopyWithImpl<_$FriendsStateImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FriendsStateImplToJson(
-      this,
-    );
-  }
+ final  List<Map<String, dynamic>> _friends;
+@override@JsonKey() List<Map<String, dynamic>> get friends {
+  if (_friends is EqualUnmodifiableListView) return _friends;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_friends);
 }
 
-abstract class _FriendsState implements FriendsState {
-  const factory _FriendsState(
-      {final List<Map<String, dynamic>> friends,
-      final List<Map<String, dynamic>> pendingRequests,
-      final List<Map<String, dynamic>> sentRequests,
-      final List<Map<String, dynamic>> suggestions,
-      final List<Map<String, dynamic>> mutualFriends,
-      final bool isLoading,
-      final bool isLoadingSuggestions,
-      final String? error,
-      final DateTime? lastUpdated,
-      final Map<String, String> relationshipCache}) = _$FriendsStateImpl;
+ final  List<Map<String, dynamic>> _pendingRequests;
+@override@JsonKey() List<Map<String, dynamic>> get pendingRequests {
+  if (_pendingRequests is EqualUnmodifiableListView) return _pendingRequests;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_pendingRequests);
+}
 
-  factory _FriendsState.fromJson(Map<String, dynamic> json) =
-      _$FriendsStateImpl.fromJson;
+ final  List<Map<String, dynamic>> _sentRequests;
+@override@JsonKey() List<Map<String, dynamic>> get sentRequests {
+  if (_sentRequests is EqualUnmodifiableListView) return _sentRequests;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_sentRequests);
+}
 
-  @override
-  List<Map<String, dynamic>> get friends;
-  @override
-  List<Map<String, dynamic>> get pendingRequests;
-  @override
-  List<Map<String, dynamic>> get sentRequests;
-  @override
-  List<Map<String, dynamic>> get suggestions;
-  @override
-  List<Map<String, dynamic>> get mutualFriends;
-  @override
-  bool get isLoading;
-  @override
-  bool get isLoadingSuggestions;
-  @override
-  String? get error;
-  @override
-  DateTime? get lastUpdated;
-  @override
-  Map<String, String> get relationshipCache;
-  @override
-  @JsonKey(ignore: true)
-  _$$FriendsStateImplCopyWith<_$FriendsStateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+ final  List<Map<String, dynamic>> _suggestions;
+@override@JsonKey() List<Map<String, dynamic>> get suggestions {
+  if (_suggestions is EqualUnmodifiableListView) return _suggestions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_suggestions);
+}
+
+ final  List<Map<String, dynamic>> _mutualFriends;
+@override@JsonKey() List<Map<String, dynamic>> get mutualFriends {
+  if (_mutualFriends is EqualUnmodifiableListView) return _mutualFriends;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_mutualFriends);
+}
+
+@override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  bool isLoadingSuggestions;
+@override@JsonKey() final  String? error;
+@override@JsonKey() final  DateTime? lastUpdated;
+ final  Map<String, String> _relationshipCache;
+@override@JsonKey() Map<String, String> get relationshipCache {
+  if (_relationshipCache is EqualUnmodifiableMapView) return _relationshipCache;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_relationshipCache);
+}
+
+
+/// Create a copy of FriendsState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FriendsStateCopyWith<_FriendsState> get copyWith => __$FriendsStateCopyWithImpl<_FriendsState>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$FriendsStateToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendsState&&const DeepCollectionEquality().equals(other._friends, _friends)&&const DeepCollectionEquality().equals(other._pendingRequests, _pendingRequests)&&const DeepCollectionEquality().equals(other._sentRequests, _sentRequests)&&const DeepCollectionEquality().equals(other._suggestions, _suggestions)&&const DeepCollectionEquality().equals(other._mutualFriends, _mutualFriends)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingSuggestions, isLoadingSuggestions) || other.isLoadingSuggestions == isLoadingSuggestions)&&(identical(other.error, error) || other.error == error)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&const DeepCollectionEquality().equals(other._relationshipCache, _relationshipCache));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_friends),const DeepCollectionEquality().hash(_pendingRequests),const DeepCollectionEquality().hash(_sentRequests),const DeepCollectionEquality().hash(_suggestions),const DeepCollectionEquality().hash(_mutualFriends),isLoading,isLoadingSuggestions,error,lastUpdated,const DeepCollectionEquality().hash(_relationshipCache));
+
+@override
+String toString() {
+  return 'FriendsState(friends: $friends, pendingRequests: $pendingRequests, sentRequests: $sentRequests, suggestions: $suggestions, mutualFriends: $mutualFriends, isLoading: $isLoading, isLoadingSuggestions: $isLoadingSuggestions, error: $error, lastUpdated: $lastUpdated, relationshipCache: $relationshipCache)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$FriendsStateCopyWith<$Res> implements $FriendsStateCopyWith<$Res> {
+  factory _$FriendsStateCopyWith(_FriendsState value, $Res Function(_FriendsState) _then) = __$FriendsStateCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Map<String, dynamic>> friends, List<Map<String, dynamic>> pendingRequests, List<Map<String, dynamic>> sentRequests, List<Map<String, dynamic>> suggestions, List<Map<String, dynamic>> mutualFriends, bool isLoading, bool isLoadingSuggestions, String? error, DateTime? lastUpdated, Map<String, String> relationshipCache
+});
+
+
+
+
+}
+/// @nodoc
+class __$FriendsStateCopyWithImpl<$Res>
+    implements _$FriendsStateCopyWith<$Res> {
+  __$FriendsStateCopyWithImpl(this._self, this._then);
+
+  final _FriendsState _self;
+  final $Res Function(_FriendsState) _then;
+
+/// Create a copy of FriendsState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? friends = null,Object? pendingRequests = null,Object? sentRequests = null,Object? suggestions = null,Object? mutualFriends = null,Object? isLoading = null,Object? isLoadingSuggestions = null,Object? error = freezed,Object? lastUpdated = freezed,Object? relationshipCache = null,}) {
+  return _then(_FriendsState(
+friends: null == friends ? _self._friends : friends // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,pendingRequests: null == pendingRequests ? _self._pendingRequests : pendingRequests // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,sentRequests: null == sentRequests ? _self._sentRequests : sentRequests // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,suggestions: null == suggestions ? _self._suggestions : suggestions // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,mutualFriends: null == mutualFriends ? _self._mutualFriends : mutualFriends // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingSuggestions: null == isLoadingSuggestions ? _self.isLoadingSuggestions : isLoadingSuggestions // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,lastUpdated: freezed == lastUpdated ? _self.lastUpdated : lastUpdated // ignore: cast_nullable_to_non_nullable
+as DateTime?,relationshipCache: null == relationshipCache ? _self._relationshipCache : relationshipCache // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
+  ));
+}
+
+
 }
 
 /// @nodoc
 mixin _$FriendsEvent {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendsEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FriendsEvent()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $FriendsEventCopyWith<$Res> {
-  factory $FriendsEventCopyWith(
-          FriendsEvent value, $Res Function(FriendsEvent) then) =
-      _$FriendsEventCopyWithImpl<$Res, FriendsEvent>;
+class $FriendsEventCopyWith<$Res>  {
+$FriendsEventCopyWith(FriendsEvent _, $Res Function(FriendsEvent) __);
 }
 
-/// @nodoc
-class _$FriendsEventCopyWithImpl<$Res, $Val extends FriendsEvent>
-    implements $FriendsEventCopyWith<$Res> {
-  _$FriendsEventCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [FriendsEvent].
+extension FriendsEventPatterns on FriendsEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LoadFriendsEvent value)?  load,TResult Function( LoadSuggestionsEvent value)?  loadSuggestions,TResult Function( SendRequestEvent value)?  sendRequest,TResult Function( AcceptRequestEvent value)?  acceptRequest,TResult Function( DeclineRequestEvent value)?  declineRequest,TResult Function( CancelRequestEvent value)?  cancelRequest,TResult Function( RemoveFriendEvent value)?  removeFriend,TResult Function( LoadMutualFriendsEvent value)?  loadMutualFriends,TResult Function( RefreshFriendsEvent value)?  refresh,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case LoadFriendsEvent() when load != null:
+return load(_that);case LoadSuggestionsEvent() when loadSuggestions != null:
+return loadSuggestions(_that);case SendRequestEvent() when sendRequest != null:
+return sendRequest(_that);case AcceptRequestEvent() when acceptRequest != null:
+return acceptRequest(_that);case DeclineRequestEvent() when declineRequest != null:
+return declineRequest(_that);case CancelRequestEvent() when cancelRequest != null:
+return cancelRequest(_that);case RemoveFriendEvent() when removeFriend != null:
+return removeFriend(_that);case LoadMutualFriendsEvent() when loadMutualFriends != null:
+return loadMutualFriends(_that);case RefreshFriendsEvent() when refresh != null:
+return refresh(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LoadFriendsEvent value)  load,required TResult Function( LoadSuggestionsEvent value)  loadSuggestions,required TResult Function( SendRequestEvent value)  sendRequest,required TResult Function( AcceptRequestEvent value)  acceptRequest,required TResult Function( DeclineRequestEvent value)  declineRequest,required TResult Function( CancelRequestEvent value)  cancelRequest,required TResult Function( RemoveFriendEvent value)  removeFriend,required TResult Function( LoadMutualFriendsEvent value)  loadMutualFriends,required TResult Function( RefreshFriendsEvent value)  refresh,}){
+final _that = this;
+switch (_that) {
+case LoadFriendsEvent():
+return load(_that);case LoadSuggestionsEvent():
+return loadSuggestions(_that);case SendRequestEvent():
+return sendRequest(_that);case AcceptRequestEvent():
+return acceptRequest(_that);case DeclineRequestEvent():
+return declineRequest(_that);case CancelRequestEvent():
+return cancelRequest(_that);case RemoveFriendEvent():
+return removeFriend(_that);case LoadMutualFriendsEvent():
+return loadMutualFriends(_that);case RefreshFriendsEvent():
+return refresh(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LoadFriendsEvent value)?  load,TResult? Function( LoadSuggestionsEvent value)?  loadSuggestions,TResult? Function( SendRequestEvent value)?  sendRequest,TResult? Function( AcceptRequestEvent value)?  acceptRequest,TResult? Function( DeclineRequestEvent value)?  declineRequest,TResult? Function( CancelRequestEvent value)?  cancelRequest,TResult? Function( RemoveFriendEvent value)?  removeFriend,TResult? Function( LoadMutualFriendsEvent value)?  loadMutualFriends,TResult? Function( RefreshFriendsEvent value)?  refresh,}){
+final _that = this;
+switch (_that) {
+case LoadFriendsEvent() when load != null:
+return load(_that);case LoadSuggestionsEvent() when loadSuggestions != null:
+return loadSuggestions(_that);case SendRequestEvent() when sendRequest != null:
+return sendRequest(_that);case AcceptRequestEvent() when acceptRequest != null:
+return acceptRequest(_that);case DeclineRequestEvent() when declineRequest != null:
+return declineRequest(_that);case CancelRequestEvent() when cancelRequest != null:
+return cancelRequest(_that);case RemoveFriendEvent() when removeFriend != null:
+return removeFriend(_that);case LoadMutualFriendsEvent() when loadMutualFriends != null:
+return loadMutualFriends(_that);case RefreshFriendsEvent() when refresh != null:
+return refresh(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  load,TResult Function()?  loadSuggestions,TResult Function( String userId)?  sendRequest,TResult Function( String requestId)?  acceptRequest,TResult Function( String requestId)?  declineRequest,TResult Function( String requestId)?  cancelRequest,TResult Function( String friendId)?  removeFriend,TResult Function( String userId)?  loadMutualFriends,TResult Function()?  refresh,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case LoadFriendsEvent() when load != null:
+return load();case LoadSuggestionsEvent() when loadSuggestions != null:
+return loadSuggestions();case SendRequestEvent() when sendRequest != null:
+return sendRequest(_that.userId);case AcceptRequestEvent() when acceptRequest != null:
+return acceptRequest(_that.requestId);case DeclineRequestEvent() when declineRequest != null:
+return declineRequest(_that.requestId);case CancelRequestEvent() when cancelRequest != null:
+return cancelRequest(_that.requestId);case RemoveFriendEvent() when removeFriend != null:
+return removeFriend(_that.friendId);case LoadMutualFriendsEvent() when loadMutualFriends != null:
+return loadMutualFriends(_that.userId);case RefreshFriendsEvent() when refresh != null:
+return refresh();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  load,required TResult Function()  loadSuggestions,required TResult Function( String userId)  sendRequest,required TResult Function( String requestId)  acceptRequest,required TResult Function( String requestId)  declineRequest,required TResult Function( String requestId)  cancelRequest,required TResult Function( String friendId)  removeFriend,required TResult Function( String userId)  loadMutualFriends,required TResult Function()  refresh,}) {final _that = this;
+switch (_that) {
+case LoadFriendsEvent():
+return load();case LoadSuggestionsEvent():
+return loadSuggestions();case SendRequestEvent():
+return sendRequest(_that.userId);case AcceptRequestEvent():
+return acceptRequest(_that.requestId);case DeclineRequestEvent():
+return declineRequest(_that.requestId);case CancelRequestEvent():
+return cancelRequest(_that.requestId);case RemoveFriendEvent():
+return removeFriend(_that.friendId);case LoadMutualFriendsEvent():
+return loadMutualFriends(_that.userId);case RefreshFriendsEvent():
+return refresh();case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  load,TResult? Function()?  loadSuggestions,TResult? Function( String userId)?  sendRequest,TResult? Function( String requestId)?  acceptRequest,TResult? Function( String requestId)?  declineRequest,TResult? Function( String requestId)?  cancelRequest,TResult? Function( String friendId)?  removeFriend,TResult? Function( String userId)?  loadMutualFriends,TResult? Function()?  refresh,}) {final _that = this;
+switch (_that) {
+case LoadFriendsEvent() when load != null:
+return load();case LoadSuggestionsEvent() when loadSuggestions != null:
+return loadSuggestions();case SendRequestEvent() when sendRequest != null:
+return sendRequest(_that.userId);case AcceptRequestEvent() when acceptRequest != null:
+return acceptRequest(_that.requestId);case DeclineRequestEvent() when declineRequest != null:
+return declineRequest(_that.requestId);case CancelRequestEvent() when cancelRequest != null:
+return cancelRequest(_that.requestId);case RemoveFriendEvent() when removeFriend != null:
+return removeFriend(_that.friendId);case LoadMutualFriendsEvent() when loadMutualFriends != null:
+return loadMutualFriends(_that.userId);case RefreshFriendsEvent() when refresh != null:
+return refresh();case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$LoadFriendsEventImplCopyWith<$Res> {
-  factory _$$LoadFriendsEventImplCopyWith(_$LoadFriendsEventImpl value,
-          $Res Function(_$LoadFriendsEventImpl) then) =
-      __$$LoadFriendsEventImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$LoadFriendsEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$LoadFriendsEventImpl>
-    implements _$$LoadFriendsEventImplCopyWith<$Res> {
-  __$$LoadFriendsEventImplCopyWithImpl(_$LoadFriendsEventImpl _value,
-      $Res Function(_$LoadFriendsEventImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$LoadFriendsEventImpl implements LoadFriendsEvent {
-  const _$LoadFriendsEventImpl();
-
-  @override
-  String toString() {
-    return 'FriendsEvent.load()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadFriendsEventImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return load();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return load?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (load != null) {
-      return load();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return load(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return load?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (load != null) {
-      return load(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class LoadFriendsEvent implements FriendsEvent {
-  const factory LoadFriendsEvent() = _$LoadFriendsEventImpl;
-}
-
-/// @nodoc
-abstract class _$$LoadSuggestionsEventImplCopyWith<$Res> {
-  factory _$$LoadSuggestionsEventImplCopyWith(_$LoadSuggestionsEventImpl value,
-          $Res Function(_$LoadSuggestionsEventImpl) then) =
-      __$$LoadSuggestionsEventImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$LoadSuggestionsEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$LoadSuggestionsEventImpl>
-    implements _$$LoadSuggestionsEventImplCopyWith<$Res> {
-  __$$LoadSuggestionsEventImplCopyWithImpl(_$LoadSuggestionsEventImpl _value,
-      $Res Function(_$LoadSuggestionsEventImpl) _then)
-      : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$LoadSuggestionsEventImpl implements LoadSuggestionsEvent {
-  const _$LoadSuggestionsEventImpl();
 
-  @override
-  String toString() {
-    return 'FriendsEvent.loadSuggestions()';
-  }
+class LoadFriendsEvent implements FriendsEvent {
+  const LoadFriendsEvent();
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadSuggestionsEventImpl);
-  }
 
-  @override
-  int get hashCode => runtimeType.hashCode;
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return loadSuggestions();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return loadSuggestions?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (loadSuggestions != null) {
-      return loadSuggestions();
-    }
-    return orElse();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return loadSuggestions(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return loadSuggestions?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (loadSuggestions != null) {
-      return loadSuggestions(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadFriendsEvent);
 }
 
-abstract class LoadSuggestionsEvent implements FriendsEvent {
-  const factory LoadSuggestionsEvent() = _$LoadSuggestionsEventImpl;
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FriendsEvent.load()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class LoadSuggestionsEvent implements FriendsEvent {
+  const LoadSuggestionsEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadSuggestionsEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FriendsEvent.loadSuggestions()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SendRequestEvent implements FriendsEvent {
+  const SendRequestEvent({required this.userId});
+  
+
+ final  String userId;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SendRequestEventCopyWith<SendRequestEvent> get copyWith => _$SendRequestEventCopyWithImpl<SendRequestEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SendRequestEvent&&(identical(other.userId, userId) || other.userId == userId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,userId);
+
+@override
+String toString() {
+  return 'FriendsEvent.sendRequest(userId: $userId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$SendRequestEventImplCopyWith<$Res> {
-  factory _$$SendRequestEventImplCopyWith(_$SendRequestEventImpl value,
-          $Res Function(_$SendRequestEventImpl) then) =
-      __$$SendRequestEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String userId});
+abstract mixin class $SendRequestEventCopyWith<$Res> implements $FriendsEventCopyWith<$Res> {
+  factory $SendRequestEventCopyWith(SendRequestEvent value, $Res Function(SendRequestEvent) _then) = _$SendRequestEventCopyWithImpl;
+@useResult
+$Res call({
+ String userId
+});
+
+
+
+
+}
+/// @nodoc
+class _$SendRequestEventCopyWithImpl<$Res>
+    implements $SendRequestEventCopyWith<$Res> {
+  _$SendRequestEventCopyWithImpl(this._self, this._then);
+
+  final SendRequestEvent _self;
+  final $Res Function(SendRequestEvent) _then;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? userId = null,}) {
+  return _then(SendRequestEvent(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$SendRequestEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$SendRequestEventImpl>
-    implements _$$SendRequestEventImplCopyWith<$Res> {
-  __$$SendRequestEventImplCopyWithImpl(_$SendRequestEventImpl _value,
-      $Res Function(_$SendRequestEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? userId = null,
-  }) {
-    return _then(_$SendRequestEventImpl(
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$SendRequestEventImpl implements SendRequestEvent {
-  const _$SendRequestEventImpl({required this.userId});
 
-  @override
-  final String userId;
+class AcceptRequestEvent implements FriendsEvent {
+  const AcceptRequestEvent({required this.requestId});
+  
 
-  @override
-  String toString() {
-    return 'FriendsEvent.sendRequest(userId: $userId)';
-  }
+ final  String requestId;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SendRequestEventImpl &&
-            (identical(other.userId, userId) || other.userId == userId));
-  }
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AcceptRequestEventCopyWith<AcceptRequestEvent> get copyWith => _$AcceptRequestEventCopyWithImpl<AcceptRequestEvent>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, userId);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SendRequestEventImplCopyWith<_$SendRequestEventImpl> get copyWith =>
-      __$$SendRequestEventImplCopyWithImpl<_$SendRequestEventImpl>(
-          this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return sendRequest(userId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return sendRequest?.call(userId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (sendRequest != null) {
-      return sendRequest(userId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return sendRequest(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return sendRequest?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (sendRequest != null) {
-      return sendRequest(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AcceptRequestEvent&&(identical(other.requestId, requestId) || other.requestId == requestId));
 }
 
-abstract class SendRequestEvent implements FriendsEvent {
-  const factory SendRequestEvent({required final String userId}) =
-      _$SendRequestEventImpl;
 
-  String get userId;
-  @JsonKey(ignore: true)
-  _$$SendRequestEventImplCopyWith<_$SendRequestEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+int get hashCode => Object.hash(runtimeType,requestId);
+
+@override
+String toString() {
+  return 'FriendsEvent.acceptRequest(requestId: $requestId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$AcceptRequestEventImplCopyWith<$Res> {
-  factory _$$AcceptRequestEventImplCopyWith(_$AcceptRequestEventImpl value,
-          $Res Function(_$AcceptRequestEventImpl) then) =
-      __$$AcceptRequestEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String requestId});
+abstract mixin class $AcceptRequestEventCopyWith<$Res> implements $FriendsEventCopyWith<$Res> {
+  factory $AcceptRequestEventCopyWith(AcceptRequestEvent value, $Res Function(AcceptRequestEvent) _then) = _$AcceptRequestEventCopyWithImpl;
+@useResult
+$Res call({
+ String requestId
+});
+
+
+
+
+}
+/// @nodoc
+class _$AcceptRequestEventCopyWithImpl<$Res>
+    implements $AcceptRequestEventCopyWith<$Res> {
+  _$AcceptRequestEventCopyWithImpl(this._self, this._then);
+
+  final AcceptRequestEvent _self;
+  final $Res Function(AcceptRequestEvent) _then;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? requestId = null,}) {
+  return _then(AcceptRequestEvent(
+requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$AcceptRequestEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$AcceptRequestEventImpl>
-    implements _$$AcceptRequestEventImplCopyWith<$Res> {
-  __$$AcceptRequestEventImplCopyWithImpl(_$AcceptRequestEventImpl _value,
-      $Res Function(_$AcceptRequestEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? requestId = null,
-  }) {
-    return _then(_$AcceptRequestEventImpl(
-      requestId: null == requestId
-          ? _value.requestId
-          : requestId // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$AcceptRequestEventImpl implements AcceptRequestEvent {
-  const _$AcceptRequestEventImpl({required this.requestId});
 
-  @override
-  final String requestId;
+class DeclineRequestEvent implements FriendsEvent {
+  const DeclineRequestEvent({required this.requestId});
+  
 
-  @override
-  String toString() {
-    return 'FriendsEvent.acceptRequest(requestId: $requestId)';
-  }
+ final  String requestId;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AcceptRequestEventImpl &&
-            (identical(other.requestId, requestId) ||
-                other.requestId == requestId));
-  }
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DeclineRequestEventCopyWith<DeclineRequestEvent> get copyWith => _$DeclineRequestEventCopyWithImpl<DeclineRequestEvent>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, requestId);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AcceptRequestEventImplCopyWith<_$AcceptRequestEventImpl> get copyWith =>
-      __$$AcceptRequestEventImplCopyWithImpl<_$AcceptRequestEventImpl>(
-          this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return acceptRequest(requestId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return acceptRequest?.call(requestId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (acceptRequest != null) {
-      return acceptRequest(requestId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return acceptRequest(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return acceptRequest?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (acceptRequest != null) {
-      return acceptRequest(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeclineRequestEvent&&(identical(other.requestId, requestId) || other.requestId == requestId));
 }
 
-abstract class AcceptRequestEvent implements FriendsEvent {
-  const factory AcceptRequestEvent({required final String requestId}) =
-      _$AcceptRequestEventImpl;
 
-  String get requestId;
-  @JsonKey(ignore: true)
-  _$$AcceptRequestEventImplCopyWith<_$AcceptRequestEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+int get hashCode => Object.hash(runtimeType,requestId);
+
+@override
+String toString() {
+  return 'FriendsEvent.declineRequest(requestId: $requestId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$DeclineRequestEventImplCopyWith<$Res> {
-  factory _$$DeclineRequestEventImplCopyWith(_$DeclineRequestEventImpl value,
-          $Res Function(_$DeclineRequestEventImpl) then) =
-      __$$DeclineRequestEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String requestId});
+abstract mixin class $DeclineRequestEventCopyWith<$Res> implements $FriendsEventCopyWith<$Res> {
+  factory $DeclineRequestEventCopyWith(DeclineRequestEvent value, $Res Function(DeclineRequestEvent) _then) = _$DeclineRequestEventCopyWithImpl;
+@useResult
+$Res call({
+ String requestId
+});
+
+
+
+
+}
+/// @nodoc
+class _$DeclineRequestEventCopyWithImpl<$Res>
+    implements $DeclineRequestEventCopyWith<$Res> {
+  _$DeclineRequestEventCopyWithImpl(this._self, this._then);
+
+  final DeclineRequestEvent _self;
+  final $Res Function(DeclineRequestEvent) _then;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? requestId = null,}) {
+  return _then(DeclineRequestEvent(
+requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$DeclineRequestEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$DeclineRequestEventImpl>
-    implements _$$DeclineRequestEventImplCopyWith<$Res> {
-  __$$DeclineRequestEventImplCopyWithImpl(_$DeclineRequestEventImpl _value,
-      $Res Function(_$DeclineRequestEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? requestId = null,
-  }) {
-    return _then(_$DeclineRequestEventImpl(
-      requestId: null == requestId
-          ? _value.requestId
-          : requestId // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$DeclineRequestEventImpl implements DeclineRequestEvent {
-  const _$DeclineRequestEventImpl({required this.requestId});
 
-  @override
-  final String requestId;
+class CancelRequestEvent implements FriendsEvent {
+  const CancelRequestEvent({required this.requestId});
+  
 
-  @override
-  String toString() {
-    return 'FriendsEvent.declineRequest(requestId: $requestId)';
-  }
+ final  String requestId;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DeclineRequestEventImpl &&
-            (identical(other.requestId, requestId) ||
-                other.requestId == requestId));
-  }
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CancelRequestEventCopyWith<CancelRequestEvent> get copyWith => _$CancelRequestEventCopyWithImpl<CancelRequestEvent>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, requestId);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DeclineRequestEventImplCopyWith<_$DeclineRequestEventImpl> get copyWith =>
-      __$$DeclineRequestEventImplCopyWithImpl<_$DeclineRequestEventImpl>(
-          this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return declineRequest(requestId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return declineRequest?.call(requestId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (declineRequest != null) {
-      return declineRequest(requestId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return declineRequest(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return declineRequest?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (declineRequest != null) {
-      return declineRequest(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CancelRequestEvent&&(identical(other.requestId, requestId) || other.requestId == requestId));
 }
 
-abstract class DeclineRequestEvent implements FriendsEvent {
-  const factory DeclineRequestEvent({required final String requestId}) =
-      _$DeclineRequestEventImpl;
 
-  String get requestId;
-  @JsonKey(ignore: true)
-  _$$DeclineRequestEventImplCopyWith<_$DeclineRequestEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+int get hashCode => Object.hash(runtimeType,requestId);
+
+@override
+String toString() {
+  return 'FriendsEvent.cancelRequest(requestId: $requestId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$CancelRequestEventImplCopyWith<$Res> {
-  factory _$$CancelRequestEventImplCopyWith(_$CancelRequestEventImpl value,
-          $Res Function(_$CancelRequestEventImpl) then) =
-      __$$CancelRequestEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String requestId});
+abstract mixin class $CancelRequestEventCopyWith<$Res> implements $FriendsEventCopyWith<$Res> {
+  factory $CancelRequestEventCopyWith(CancelRequestEvent value, $Res Function(CancelRequestEvent) _then) = _$CancelRequestEventCopyWithImpl;
+@useResult
+$Res call({
+ String requestId
+});
+
+
+
+
+}
+/// @nodoc
+class _$CancelRequestEventCopyWithImpl<$Res>
+    implements $CancelRequestEventCopyWith<$Res> {
+  _$CancelRequestEventCopyWithImpl(this._self, this._then);
+
+  final CancelRequestEvent _self;
+  final $Res Function(CancelRequestEvent) _then;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? requestId = null,}) {
+  return _then(CancelRequestEvent(
+requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$CancelRequestEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$CancelRequestEventImpl>
-    implements _$$CancelRequestEventImplCopyWith<$Res> {
-  __$$CancelRequestEventImplCopyWithImpl(_$CancelRequestEventImpl _value,
-      $Res Function(_$CancelRequestEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? requestId = null,
-  }) {
-    return _then(_$CancelRequestEventImpl(
-      requestId: null == requestId
-          ? _value.requestId
-          : requestId // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$CancelRequestEventImpl implements CancelRequestEvent {
-  const _$CancelRequestEventImpl({required this.requestId});
 
-  @override
-  final String requestId;
+class RemoveFriendEvent implements FriendsEvent {
+  const RemoveFriendEvent({required this.friendId});
+  
 
-  @override
-  String toString() {
-    return 'FriendsEvent.cancelRequest(requestId: $requestId)';
-  }
+ final  String friendId;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CancelRequestEventImpl &&
-            (identical(other.requestId, requestId) ||
-                other.requestId == requestId));
-  }
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RemoveFriendEventCopyWith<RemoveFriendEvent> get copyWith => _$RemoveFriendEventCopyWithImpl<RemoveFriendEvent>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, requestId);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CancelRequestEventImplCopyWith<_$CancelRequestEventImpl> get copyWith =>
-      __$$CancelRequestEventImplCopyWithImpl<_$CancelRequestEventImpl>(
-          this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return cancelRequest(requestId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return cancelRequest?.call(requestId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (cancelRequest != null) {
-      return cancelRequest(requestId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return cancelRequest(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return cancelRequest?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (cancelRequest != null) {
-      return cancelRequest(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveFriendEvent&&(identical(other.friendId, friendId) || other.friendId == friendId));
 }
 
-abstract class CancelRequestEvent implements FriendsEvent {
-  const factory CancelRequestEvent({required final String requestId}) =
-      _$CancelRequestEventImpl;
 
-  String get requestId;
-  @JsonKey(ignore: true)
-  _$$CancelRequestEventImplCopyWith<_$CancelRequestEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+int get hashCode => Object.hash(runtimeType,friendId);
+
+@override
+String toString() {
+  return 'FriendsEvent.removeFriend(friendId: $friendId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$RemoveFriendEventImplCopyWith<$Res> {
-  factory _$$RemoveFriendEventImplCopyWith(_$RemoveFriendEventImpl value,
-          $Res Function(_$RemoveFriendEventImpl) then) =
-      __$$RemoveFriendEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String friendId});
+abstract mixin class $RemoveFriendEventCopyWith<$Res> implements $FriendsEventCopyWith<$Res> {
+  factory $RemoveFriendEventCopyWith(RemoveFriendEvent value, $Res Function(RemoveFriendEvent) _then) = _$RemoveFriendEventCopyWithImpl;
+@useResult
+$Res call({
+ String friendId
+});
+
+
+
+
+}
+/// @nodoc
+class _$RemoveFriendEventCopyWithImpl<$Res>
+    implements $RemoveFriendEventCopyWith<$Res> {
+  _$RemoveFriendEventCopyWithImpl(this._self, this._then);
+
+  final RemoveFriendEvent _self;
+  final $Res Function(RemoveFriendEvent) _then;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? friendId = null,}) {
+  return _then(RemoveFriendEvent(
+friendId: null == friendId ? _self.friendId : friendId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$RemoveFriendEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$RemoveFriendEventImpl>
-    implements _$$RemoveFriendEventImplCopyWith<$Res> {
-  __$$RemoveFriendEventImplCopyWithImpl(_$RemoveFriendEventImpl _value,
-      $Res Function(_$RemoveFriendEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? friendId = null,
-  }) {
-    return _then(_$RemoveFriendEventImpl(
-      friendId: null == friendId
-          ? _value.friendId
-          : friendId // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$RemoveFriendEventImpl implements RemoveFriendEvent {
-  const _$RemoveFriendEventImpl({required this.friendId});
 
-  @override
-  final String friendId;
+class LoadMutualFriendsEvent implements FriendsEvent {
+  const LoadMutualFriendsEvent({required this.userId});
+  
 
-  @override
-  String toString() {
-    return 'FriendsEvent.removeFriend(friendId: $friendId)';
-  }
+ final  String userId;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RemoveFriendEventImpl &&
-            (identical(other.friendId, friendId) ||
-                other.friendId == friendId));
-  }
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LoadMutualFriendsEventCopyWith<LoadMutualFriendsEvent> get copyWith => _$LoadMutualFriendsEventCopyWithImpl<LoadMutualFriendsEvent>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, friendId);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RemoveFriendEventImplCopyWith<_$RemoveFriendEventImpl> get copyWith =>
-      __$$RemoveFriendEventImplCopyWithImpl<_$RemoveFriendEventImpl>(
-          this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return removeFriend(friendId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return removeFriend?.call(friendId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (removeFriend != null) {
-      return removeFriend(friendId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return removeFriend(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return removeFriend?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (removeFriend != null) {
-      return removeFriend(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadMutualFriendsEvent&&(identical(other.userId, userId) || other.userId == userId));
 }
 
-abstract class RemoveFriendEvent implements FriendsEvent {
-  const factory RemoveFriendEvent({required final String friendId}) =
-      _$RemoveFriendEventImpl;
 
-  String get friendId;
-  @JsonKey(ignore: true)
-  _$$RemoveFriendEventImplCopyWith<_$RemoveFriendEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+int get hashCode => Object.hash(runtimeType,userId);
+
+@override
+String toString() {
+  return 'FriendsEvent.loadMutualFriends(userId: $userId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$LoadMutualFriendsEventImplCopyWith<$Res> {
-  factory _$$LoadMutualFriendsEventImplCopyWith(
-          _$LoadMutualFriendsEventImpl value,
-          $Res Function(_$LoadMutualFriendsEventImpl) then) =
-      __$$LoadMutualFriendsEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String userId});
+abstract mixin class $LoadMutualFriendsEventCopyWith<$Res> implements $FriendsEventCopyWith<$Res> {
+  factory $LoadMutualFriendsEventCopyWith(LoadMutualFriendsEvent value, $Res Function(LoadMutualFriendsEvent) _then) = _$LoadMutualFriendsEventCopyWithImpl;
+@useResult
+$Res call({
+ String userId
+});
+
+
+
+
+}
+/// @nodoc
+class _$LoadMutualFriendsEventCopyWithImpl<$Res>
+    implements $LoadMutualFriendsEventCopyWith<$Res> {
+  _$LoadMutualFriendsEventCopyWithImpl(this._self, this._then);
+
+  final LoadMutualFriendsEvent _self;
+  final $Res Function(LoadMutualFriendsEvent) _then;
+
+/// Create a copy of FriendsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? userId = null,}) {
+  return _then(LoadMutualFriendsEvent(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$LoadMutualFriendsEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$LoadMutualFriendsEventImpl>
-    implements _$$LoadMutualFriendsEventImplCopyWith<$Res> {
-  __$$LoadMutualFriendsEventImplCopyWithImpl(
-      _$LoadMutualFriendsEventImpl _value,
-      $Res Function(_$LoadMutualFriendsEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? userId = null,
-  }) {
-    return _then(_$LoadMutualFriendsEventImpl(
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$LoadMutualFriendsEventImpl implements LoadMutualFriendsEvent {
-  const _$LoadMutualFriendsEventImpl({required this.userId});
 
-  @override
-  final String userId;
+class RefreshFriendsEvent implements FriendsEvent {
+  const RefreshFriendsEvent();
+  
 
-  @override
-  String toString() {
-    return 'FriendsEvent.loadMutualFriends(userId: $userId)';
-  }
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadMutualFriendsEventImpl &&
-            (identical(other.userId, userId) || other.userId == userId));
-  }
 
-  @override
-  int get hashCode => Object.hash(runtimeType, userId);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LoadMutualFriendsEventImplCopyWith<_$LoadMutualFriendsEventImpl>
-      get copyWith => __$$LoadMutualFriendsEventImplCopyWithImpl<
-          _$LoadMutualFriendsEventImpl>(this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return loadMutualFriends(userId);
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return loadMutualFriends?.call(userId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (loadMutualFriends != null) {
-      return loadMutualFriends(userId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return loadMutualFriends(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return loadMutualFriends?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (loadMutualFriends != null) {
-      return loadMutualFriends(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RefreshFriendsEvent);
 }
 
-abstract class LoadMutualFriendsEvent implements FriendsEvent {
-  const factory LoadMutualFriendsEvent({required final String userId}) =
-      _$LoadMutualFriendsEventImpl;
 
-  String get userId;
-  @JsonKey(ignore: true)
-  _$$LoadMutualFriendsEventImplCopyWith<_$LoadMutualFriendsEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FriendsEvent.refresh()';
 }
 
-/// @nodoc
-abstract class _$$RefreshFriendsEventImplCopyWith<$Res> {
-  factory _$$RefreshFriendsEventImplCopyWith(_$RefreshFriendsEventImpl value,
-          $Res Function(_$RefreshFriendsEventImpl) then) =
-      __$$RefreshFriendsEventImplCopyWithImpl<$Res>;
+
 }
 
-/// @nodoc
-class __$$RefreshFriendsEventImplCopyWithImpl<$Res>
-    extends _$FriendsEventCopyWithImpl<$Res, _$RefreshFriendsEventImpl>
-    implements _$$RefreshFriendsEventImplCopyWith<$Res> {
-  __$$RefreshFriendsEventImplCopyWithImpl(_$RefreshFriendsEventImpl _value,
-      $Res Function(_$RefreshFriendsEventImpl) _then)
-      : super(_value, _then);
-}
 
-/// @nodoc
 
-class _$RefreshFriendsEventImpl implements RefreshFriendsEvent {
-  const _$RefreshFriendsEventImpl();
 
-  @override
-  String toString() {
-    return 'FriendsEvent.refresh()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RefreshFriendsEventImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() load,
-    required TResult Function() loadSuggestions,
-    required TResult Function(String userId) sendRequest,
-    required TResult Function(String requestId) acceptRequest,
-    required TResult Function(String requestId) declineRequest,
-    required TResult Function(String requestId) cancelRequest,
-    required TResult Function(String friendId) removeFriend,
-    required TResult Function(String userId) loadMutualFriends,
-    required TResult Function() refresh,
-  }) {
-    return refresh();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? load,
-    TResult? Function()? loadSuggestions,
-    TResult? Function(String userId)? sendRequest,
-    TResult? Function(String requestId)? acceptRequest,
-    TResult? Function(String requestId)? declineRequest,
-    TResult? Function(String requestId)? cancelRequest,
-    TResult? Function(String friendId)? removeFriend,
-    TResult? Function(String userId)? loadMutualFriends,
-    TResult? Function()? refresh,
-  }) {
-    return refresh?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? load,
-    TResult Function()? loadSuggestions,
-    TResult Function(String userId)? sendRequest,
-    TResult Function(String requestId)? acceptRequest,
-    TResult Function(String requestId)? declineRequest,
-    TResult Function(String requestId)? cancelRequest,
-    TResult Function(String friendId)? removeFriend,
-    TResult Function(String userId)? loadMutualFriends,
-    TResult Function()? refresh,
-    required TResult orElse(),
-  }) {
-    if (refresh != null) {
-      return refresh();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LoadFriendsEvent value) load,
-    required TResult Function(LoadSuggestionsEvent value) loadSuggestions,
-    required TResult Function(SendRequestEvent value) sendRequest,
-    required TResult Function(AcceptRequestEvent value) acceptRequest,
-    required TResult Function(DeclineRequestEvent value) declineRequest,
-    required TResult Function(CancelRequestEvent value) cancelRequest,
-    required TResult Function(RemoveFriendEvent value) removeFriend,
-    required TResult Function(LoadMutualFriendsEvent value) loadMutualFriends,
-    required TResult Function(RefreshFriendsEvent value) refresh,
-  }) {
-    return refresh(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LoadFriendsEvent value)? load,
-    TResult? Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult? Function(SendRequestEvent value)? sendRequest,
-    TResult? Function(AcceptRequestEvent value)? acceptRequest,
-    TResult? Function(DeclineRequestEvent value)? declineRequest,
-    TResult? Function(CancelRequestEvent value)? cancelRequest,
-    TResult? Function(RemoveFriendEvent value)? removeFriend,
-    TResult? Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult? Function(RefreshFriendsEvent value)? refresh,
-  }) {
-    return refresh?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LoadFriendsEvent value)? load,
-    TResult Function(LoadSuggestionsEvent value)? loadSuggestions,
-    TResult Function(SendRequestEvent value)? sendRequest,
-    TResult Function(AcceptRequestEvent value)? acceptRequest,
-    TResult Function(DeclineRequestEvent value)? declineRequest,
-    TResult Function(CancelRequestEvent value)? cancelRequest,
-    TResult Function(RemoveFriendEvent value)? removeFriend,
-    TResult Function(LoadMutualFriendsEvent value)? loadMutualFriends,
-    TResult Function(RefreshFriendsEvent value)? refresh,
-    required TResult orElse(),
-  }) {
-    if (refresh != null) {
-      return refresh(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class RefreshFriendsEvent implements FriendsEvent {
-  const factory RefreshFriendsEvent() = _$RefreshFriendsEventImpl;
-}
+// dart format on

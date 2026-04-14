@@ -5,7 +5,7 @@ part 'user_profile_state.freezed.dart';
 part 'user_profile_state.g.dart';
 
 @freezed
-class UserProfileState with _$UserProfileState {
+abstract class UserProfileState with _$UserProfileState {
   const factory UserProfileState({
     @Default(null) ProfileModel? profile,
     @Default(false) bool isLoading,

@@ -6,82 +6,216 @@ part of 'user_profile_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$currentUserProfileHash() =>
-    r'ca1b86bbac7016920db2799de403f5c17f9dbdc8';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [currentUserProfile].
-@ProviderFor(currentUserProfile)
-final currentUserProfileProvider = AutoDisposeProvider<ProfileModel?>.internal(
-  currentUserProfile,
-  name: r'currentUserProfileProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$currentUserProfileHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef CurrentUserProfileRef = AutoDisposeProviderRef<ProfileModel?>;
-String _$isProfileLoadingHash() => r'cab98b1a308c84bbbf48d48cb8065bfe53b01a46';
-
-/// See also [isProfileLoading].
-@ProviderFor(isProfileLoading)
-final isProfileLoadingProvider = AutoDisposeProvider<bool>.internal(
-  isProfileLoading,
-  name: r'isProfileLoadingProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$isProfileLoadingHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef IsProfileLoadingRef = AutoDisposeProviderRef<bool>;
-String _$isProfileUpdatingHash() => r'ad81815987d0d412fb5a4df1bec48d50c43f6312';
-
-/// See also [isProfileUpdating].
-@ProviderFor(isProfileUpdating)
-final isProfileUpdatingProvider = AutoDisposeProvider<bool>.internal(
-  isProfileUpdating,
-  name: r'isProfileUpdatingProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$isProfileUpdatingHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef IsProfileUpdatingRef = AutoDisposeProviderRef<bool>;
-String _$profileErrorHash() => r'fa5f79f750dd551cb7acbc735578ca8564af74e4';
-
-/// See also [profileError].
-@ProviderFor(profileError)
-final profileErrorProvider = AutoDisposeProvider<String?>.internal(
-  profileError,
-  name: r'profileErrorProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$profileErrorHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef ProfileErrorRef = AutoDisposeProviderRef<String?>;
-String _$userProfileNotifierHash() =>
-    r'18fc659dd8a2559aef91b17b70263d2483f16538';
-
-/// See also [UserProfileNotifier].
 @ProviderFor(UserProfileNotifier)
-final userProfileNotifierProvider = AutoDisposeAsyncNotifierProvider<
-    UserProfileNotifier, UserProfileState>.internal(
-  UserProfileNotifier.new,
-  name: r'userProfileNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$userProfileNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final userProfileProvider = UserProfileNotifierProvider._();
 
-typedef _$UserProfileNotifier = AutoDisposeAsyncNotifier<UserProfileState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class UserProfileNotifierProvider
+    extends $AsyncNotifierProvider<UserProfileNotifier, UserProfileState> {
+  UserProfileNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'userProfileProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$userProfileNotifierHash();
+
+  @$internal
+  @override
+  UserProfileNotifier create() => UserProfileNotifier();
+}
+
+String _$userProfileNotifierHash() =>
+    r'4351c98cbdd4b07e6e4eeee6da9e76db167808a3';
+
+abstract class _$UserProfileNotifier extends $AsyncNotifier<UserProfileState> {
+  FutureOr<UserProfileState> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<UserProfileState>, UserProfileState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<UserProfileState>, UserProfileState>,
+              AsyncValue<UserProfileState>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(currentUserProfile)
+final currentUserProfileProvider = CurrentUserProfileProvider._();
+
+final class CurrentUserProfileProvider
+    extends $FunctionalProvider<ProfileModel?, ProfileModel?, ProfileModel?>
+    with $Provider<ProfileModel?> {
+  CurrentUserProfileProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentUserProfileProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentUserProfileHash();
+
+  @$internal
+  @override
+  $ProviderElement<ProfileModel?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ProfileModel? create(Ref ref) {
+    return currentUserProfile(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ProfileModel? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ProfileModel?>(value),
+    );
+  }
+}
+
+String _$currentUserProfileHash() =>
+    r'22f9a078a92bd283993427deb37a263d33a4b8e7';
+
+@ProviderFor(isProfileLoading)
+final isProfileLoadingProvider = IsProfileLoadingProvider._();
+
+final class IsProfileLoadingProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  IsProfileLoadingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'isProfileLoadingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$isProfileLoadingHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return isProfileLoading(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$isProfileLoadingHash() => r'56c3a75cbd2aca050c19fef3814a2dc81ae8f691';
+
+@ProviderFor(isProfileUpdating)
+final isProfileUpdatingProvider = IsProfileUpdatingProvider._();
+
+final class IsProfileUpdatingProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  IsProfileUpdatingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'isProfileUpdatingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$isProfileUpdatingHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return isProfileUpdating(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$isProfileUpdatingHash() => r'3b0bd1629cd827fd2de39274c0b00afc8f753a17';
+
+@ProviderFor(profileError)
+final profileErrorProvider = ProfileErrorProvider._();
+
+final class ProfileErrorProvider
+    extends $FunctionalProvider<String?, String?, String?>
+    with $Provider<String?> {
+  ProfileErrorProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'profileErrorProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$profileErrorHash();
+
+  @$internal
+  @override
+  $ProviderElement<String?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  String? create(Ref ref) {
+    return profileError(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String?>(value),
+    );
+  }
+}
+
+String _$profileErrorHash() => r'd91483649e31baaa538da7d5852b0f9116181f8b';

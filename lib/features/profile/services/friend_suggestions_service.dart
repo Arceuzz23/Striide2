@@ -290,14 +290,17 @@ class FriendSuggestionsService {
 
       try {
         // Check if contacts permission is available (with timeout to prevent hanging)
-        final hasPermission = await FlutterContacts.requestPermission().timeout(
-          const Duration(seconds: 5),
-          onTimeout: () {
-            AppLogger.warning('Contacts permission request timed out');
-            return false;
-          },
-        );
-        
+        final permissionStatus = await FlutterContacts.permissions
+            .request(PermissionType.readWrite)
+            .timeout(
+              const Duration(seconds: 5),
+              onTimeout: () {
+                AppLogger.warning('Contacts permission request timed out');
+                return PermissionStatus.denied;
+              },
+            );
+        final hasPermission = permissionStatus == PermissionStatus.granted;
+
         if (!hasPermission) {
           AppLogger.info(
             'No contacts permission, skipping contact suggestions',
@@ -306,8 +309,8 @@ class FriendSuggestionsService {
         }
 
         // Get contacts with timeout
-        final contacts = await FlutterContacts.getContacts(
-          withProperties: true,
+        final contacts = await FlutterContacts.getAll(
+          properties: {ContactProperty.phone},
         ).timeout(
           const Duration(seconds: 10),
           onTimeout: () {

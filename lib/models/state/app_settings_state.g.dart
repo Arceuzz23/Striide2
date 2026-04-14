@@ -6,10 +6,10 @@ part of 'app_settings_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AppSettingsStateImpl _$$AppSettingsStateImplFromJson(
-        Map<String, dynamic> json) =>
-    _$AppSettingsStateImpl(
-      themeMode: $enumDecodeNullable(_$ThemeModeEnumMap, json['themeMode']) ??
+_AppSettingsState _$AppSettingsStateFromJson(Map<String, dynamic> json) =>
+    _AppSettingsState(
+      themeMode:
+          $enumDecodeNullable(_$ThemeModeEnumMap, json['themeMode']) ??
           ThemeMode.light,
       notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,
       locationServicesEnabled: json['locationServicesEnabled'] as bool? ?? true,
@@ -18,13 +18,13 @@ _$AppSettingsStateImpl _$$AppSettingsStateImplFromJson(
       biometricAuthEnabled: json['biometricAuthEnabled'] as bool? ?? false,
       isLoading: json['isLoading'] as bool? ?? false,
       error: json['error'] as String? ?? null,
-      lastUpdated: json['lastUpdated'] == null
-          ? null
-          : DateTime.parse(json['lastUpdated'] as String),
+      lastUpdated:
+          json['lastUpdated'] == null
+              ? null
+              : DateTime.parse(json['lastUpdated'] as String),
     );
 
-Map<String, dynamic> _$$AppSettingsStateImplToJson(
-        _$AppSettingsStateImpl instance) =>
+Map<String, dynamic> _$AppSettingsStateToJson(_AppSettingsState instance) =>
     <String, dynamic>{
       'themeMode': _$ThemeModeEnumMap[instance.themeMode]!,
       'notificationsEnabled': instance.notificationsEnabled,

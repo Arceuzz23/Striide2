@@ -177,7 +177,13 @@ class _MapScreenState extends State<MapScreen>
     if (state == AppLifecycleState.paused) {
       userPositionStream?.pause();
     } else if (state == AppLifecycleState.resumed) {
-      userPositionStream?.resume();
+      // If there was a location error, re-attempt setup (user may have
+      // just enabled location or granted permissions from Settings).
+      if (_locationError != null) {
+        _setupPositionTracking();
+      } else {
+        userPositionStream?.resume();
+      }
 
       // Refresh reports when app comes back to foreground
       AppLogger.info('App resumed, refreshing reports for new content');
@@ -204,20 +210,10 @@ class _MapScreenState extends State<MapScreen>
           ),
           if (_locationError != null)
             Positioned(
-              top: UIUtils.spacing48,
+              top: UIUtils.spacing32 + UIUtils.homeProfileButtonSize + UIUtils.spacing8,
               left: UIUtils.spacing16,
               right: UIUtils.spacing16,
-              child: Container(
-                padding: EdgeInsets.all(UIUtils.spacing12),
-                decoration: BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.circular(UIUtils.spacing8),
-                ),
-                child: Text(
-                  _locationError!,
-                  style: const TextStyle(color: Colors.white),
-                ),
-              ),
+              child: _buildLocationErrorBanner(_locationError!),
             ),
         ],
       ),
@@ -350,6 +346,128 @@ class _MapScreenState extends State<MapScreen>
     }
   }
 
+  /// Returns a user-friendly message with fix instructions for a location error.
+  _LocationErrorInfo _locationErrorInfo(String rawError) {
+    if (rawError.contains('services are disabled') ||
+        rawError.contains('LOCATION_SERVICES_DISABLED') ||
+        rawError.contains('Location services are disabled')) {
+      return _LocationErrorInfo(
+        message: 'Location is turned off on your device.',
+        hint: 'Go to Settings > Location and turn it on to use the map.',
+        canOpenSettings: true,
+        openLocationSettings: true,
+      );
+    }
+    if (rawError.contains('permanently denied') ||
+        rawError.contains('deniedForever')) {
+      return _LocationErrorInfo(
+        message: 'Striide can\'t access your location.',
+        hint: 'Open Settings > Apps > Striide > Permissions and allow Location.',
+        canOpenSettings: true,
+        openLocationSettings: false,
+      );
+    }
+    if (rawError.contains('permission') || rawError.contains('denied')) {
+      return _LocationErrorInfo(
+        message: 'Location access was denied.',
+        hint: 'Tap "Allow" to let Striide see your location on the map.',
+        canOpenSettings: false,
+        openLocationSettings: false,
+      );
+    }
+    if (rawError.contains('Map not ready') || rawError == 'Map not ready') {
+      return _LocationErrorInfo(
+        message: 'The map is still loading…',
+        hint: 'Please wait a moment and try again.',
+        canOpenSettings: false,
+        openLocationSettings: false,
+      );
+    }
+    // Generic fallback (also handles 'location_stream_error', 'location_generic_error')
+    return _LocationErrorInfo(
+      message: 'Couldn\'t get your location.',
+      hint: 'Make sure Location is enabled in your device settings and try again.',
+      canOpenSettings: true,
+      openLocationSettings: true,
+    );
+  }
+
+  Widget _buildLocationErrorBanner(String rawError) {
+    final info = _locationErrorInfo(rawError);
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: UIUtils.spacing16,
+        vertical: UIUtils.spacing12,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF3B2A4A),
+        borderRadius: BorderRadius.circular(UIUtils.spacing12),
+        border: Border.all(color: const Color(0xFFc084fc), width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.location_off, color: Color(0xFFc084fc), size: 18),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  info.message,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            info.hint,
+            style: const TextStyle(
+              color: Color(0xFFd4b8f0),
+              fontFamily: 'Nunito',
+              fontWeight: FontWeight.w400,
+              fontSize: 12,
+            ),
+          ),
+          if (info.canOpenSettings) ...[
+            const SizedBox(height: 8),
+            GestureDetector(
+              onTap: () async {
+                if (info.openLocationSettings) {
+                  await gl.Geolocator.openLocationSettings();
+                } else {
+                  await gl.Geolocator.openAppSettings();
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFc084fc),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  info.openLocationSettings ? 'Open Location Settings' : 'Open App Settings',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   Future<void> _showLocationPermissionDialog({
     required bool deniedForever,
   }) async {
@@ -358,11 +476,26 @@ class _MapScreenState extends State<MapScreen>
       barrierDismissible: true,
       builder: (context) {
         return AlertDialog(
-          title: Text('Location Permission Required'),
+          backgroundColor: const Color(0xFF3B2A4A),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: const Text(
+            'Location Access Needed',
+            style: TextStyle(
+              color: Colors.white,
+              fontFamily: 'Nunito',
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           content: Text(
             deniedForever
-                ? 'Location permission is permanently denied. Please enable it in the app settings to use location features.'
-                : 'Location permission is required to use this feature. Please grant permission.',
+                ? 'Striide needs your location to show you the map and nearby reports.\n\nYou\'ve blocked location access. To fix this:\n1. Open your phone\'s Settings\n2. Go to Apps > Striide > Permissions\n3. Tap Location and select "Allow"'
+                : 'Striide needs your location to show you the map and nearby reports. Please tap "Allow" when the permission prompt appears.',
+            style: const TextStyle(
+              color: Color(0xFFd4b8f0),
+              fontFamily: 'Nunito',
+            ),
           ),
           actions: [
             if (deniedForever)
@@ -371,7 +504,14 @@ class _MapScreenState extends State<MapScreen>
                   Navigator.of(context).pop();
                   gl.Geolocator.openAppSettings();
                 },
-                child: Text('Open Settings'),
+                child: const Text(
+                  'Open Settings',
+                  style: TextStyle(
+                    color: Color(0xFFc084fc),
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               )
             else
               TextButton(
@@ -380,11 +520,21 @@ class _MapScreenState extends State<MapScreen>
                   await gl.Geolocator.requestPermission();
                   _setupPositionTracking();
                 },
-                child: Text('Grant Permission'),
+                child: const Text(
+                  'Allow Location',
+                  style: TextStyle(
+                    color: Color(0xFFc084fc),
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text('Cancel'),
+              child: const Text(
+                'Not now',
+                style: TextStyle(color: Colors.white54, fontFamily: 'Nunito'),
+              ),
             ),
           ],
         );
@@ -466,13 +616,13 @@ class _MapScreenState extends State<MapScreen>
         },
         onError: (error) {
           setState(() {
-            _locationError = 'Location error: $error';
+            _locationError = 'location_stream_error';
           });
         },
       );
     } catch (error) {
       setState(() {
-        _locationError = 'Setup error: $error';
+        _locationError = 'location_stream_error';
       });
     }
   }
@@ -552,7 +702,7 @@ class _MapScreenState extends State<MapScreen>
         '❌ Map not ready: initialized=$_isMapInitialized, controller=${mapController != null}',
       );
       setState(() {
-        _locationError = 'Map not ready yet';
+        _locationError = 'Map not ready';
       });
       _clearErrorAfterDelay();
       return;
@@ -636,7 +786,7 @@ class _MapScreenState extends State<MapScreen>
     } catch (error) {
       AppLogger.error('❌ Center location error: $error');
       setState(() {
-        _locationError = 'Failed to get location: ${error.toString()}';
+        _locationError = 'location_generic_error';
       });
       _clearErrorAfterDelay();
     }
@@ -1365,6 +1515,20 @@ class _POIBottomSheet extends StatelessWidget {
         return Icons.location_on;
     }
   }
+}
+
+class _LocationErrorInfo {
+  final String message;
+  final String hint;
+  final bool canOpenSettings;
+  final bool openLocationSettings;
+
+  const _LocationErrorInfo({
+    required this.message,
+    required this.hint,
+    required this.canOpenSettings,
+    required this.openLocationSettings,
+  });
 }
 
 // Example destination page

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:striide_flutter/core/constants/painter.dart';
 import 'package:striide_flutter/features/home/screens/map.dart';
 import 'package:striide_flutter/features/home/widgets/centerButton.dart';
@@ -168,8 +169,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 label: 'View',
                 textColor: Colors.white,
                 onPressed: () {
-                  // Navigate to friends screen or show requests
-                  Navigator.pushNamed(context, '/friends');
+                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                  context.push('/friends');
                 },
               ),
             ),
@@ -214,7 +215,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     // Get current user location
     gl.Position? userLocation;
     try {
-      final locationState = ref.read(locationNotifierProvider).valueOrNull;
+      final locationState = ref.read(locationProvider).whenOrNull(data: (v) => v);
       userLocation = locationState?.currentPosition;
 
       // If no cached location, try to get current location quickly
@@ -328,7 +329,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   Future<void> _panToCurrentLocation() async {
     try {
       // Get current location from the location provider
-      final locationState = ref.read(locationNotifierProvider).valueOrNull;
+      final locationState = ref.read(locationProvider).whenOrNull(data: (v) => v);
       gl.Position? userLocation = locationState?.currentPosition;
 
       // If no cached location, try to get current location

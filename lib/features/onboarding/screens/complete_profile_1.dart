@@ -12,14 +12,8 @@ class CompleteProfile1 extends StatefulWidget {
 
 class _CompleteProfile1State extends State<CompleteProfile1> {
   final TextEditingController occupationController = TextEditingController();
+  final TextEditingController genderController = TextEditingController();
   final TextEditingController birthdayController = TextEditingController();
-
-  static const _genderOptions = [
-    'Male',
-    'Female',
-    'Non-binary',
-    'Prefer not to say',
-  ];
 
   late OnboardingData onboardingData;
   bool termsAccepted = false;
@@ -29,11 +23,13 @@ class _CompleteProfile1State extends State<CompleteProfile1> {
     super.initState();
     onboardingData = OnboardingData();
     occupationController.addListener(_updateOccupation);
+    genderController.addListener(_updateGender);
   }
 
   @override
   void dispose() {
     occupationController.dispose();
+    genderController.dispose();
     birthdayController.dispose();
     super.dispose();
   }
@@ -42,6 +38,14 @@ class _CompleteProfile1State extends State<CompleteProfile1> {
     onboardingData = onboardingData.copyWith(
       occupation: occupationController.text,
     );
+  }
+
+  void _updateGender() {
+    setState(() {
+      onboardingData = onboardingData.copyWith(
+        gender: genderController.text,
+      );
+    });
   }
 
   bool get isValid => onboardingData.isStep1Valid && termsAccepted;
@@ -198,12 +202,16 @@ class _CompleteProfile1State extends State<CompleteProfile1> {
 
         UIUtils.verticalSpace24,
 
-        // Gender dropdown
+        // Gender text field
         FadeInWidget(
           duration: const Duration(milliseconds: 700),
           delay: const Duration(milliseconds: 800),
           slideOffset: const Offset(0.0, 0.4),
-          child: _buildGenderDropdown(),
+          child: CustomFormField(
+            label: "Gender",
+            controller: genderController,
+            hintText: "e.g. Male, Female, Non-binary…",
+          ),
         ),
 
         UIUtils.verticalSpace24,
@@ -216,7 +224,7 @@ class _CompleteProfile1State extends State<CompleteProfile1> {
           child: CustomFormField(
             label: "Birthday",
             controller: birthdayController,
-            hintText: "DD/MM",
+            hintText: "DD/MM/YYYY",
             readOnly: true,
             suffixIcon: Icon(
               Icons.calendar_today,
@@ -257,106 +265,6 @@ class _CompleteProfile1State extends State<CompleteProfile1> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildGenderDropdown() {
-    return Container(
-      width: 329 * UIUtils.widthMultiplier,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(UIUtils.spacing12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: UIUtils.spacing8,
-            offset: Offset(0, 2 * UIUtils.heightMultiplier),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 32 * UIUtils.heightMultiplier,
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(
-              horizontal: UIUtils.spacing16,
-              vertical: 6 * UIUtils.heightMultiplier,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(UIUtils.spacing12),
-                topRight: Radius.circular(UIUtils.spacing12),
-              ),
-              color: const Color(0xFF00A886),
-            ),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Gender',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: UIUtils.responsiveFontSize(14),
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Nunito',
-                ),
-              ),
-            ),
-          ),
-          Container(
-            height: 40 * UIUtils.heightMultiplier,
-            padding: EdgeInsets.symmetric(horizontal: UIUtils.spacing16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(UIUtils.spacing12),
-                bottomRight: Radius.circular(UIUtils.spacing12),
-              ),
-              color: Colors.white,
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                value: onboardingData.gender.isEmpty ? null : onboardingData.gender,
-                hint: Text(
-                  'Select gender',
-                  style: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontFamily: 'Nunito',
-                    fontSize: UIUtils.responsiveFontSize(14),
-                  ),
-                ),
-                isExpanded: true,
-                icon: Icon(
-                  Icons.keyboard_arrow_down,
-                  color: const Color(0xFF00A886),
-                  size: UIUtils.iconSizeMedium,
-                ),
-                dropdownColor: Colors.white,
-                onChanged: (value) {
-                  setState(() {
-                    onboardingData = onboardingData.copyWith(gender: value ?? '');
-                  });
-                },
-                items: _genderOptions.map<DropdownMenuItem<String>>((String option) {
-                  return DropdownMenuItem<String>(
-                    value: option,
-                    child: Text(
-                      option,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontFamily: 'Nunito',
-                        fontSize: UIUtils.responsiveFontSize(14),
-                      ),
-                    ),
-                  );
-                }).toList(),
-                padding: EdgeInsets.zero,
-                menuMaxHeight: 200 * UIUtils.heightMultiplier,
-                alignment: Alignment.centerLeft,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

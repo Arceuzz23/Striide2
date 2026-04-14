@@ -4,7 +4,7 @@ part 'friends_state.freezed.dart';
 part 'friends_state.g.dart';
 
 @freezed
-class FriendsState with _$FriendsState {
+abstract class FriendsState with _$FriendsState {
   const factory FriendsState({
     @Default([]) List<Map<String, dynamic>> friends,
     @Default([]) List<Map<String, dynamic>> pendingRequests,

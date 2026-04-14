@@ -295,7 +295,7 @@ class FriendsNotifier extends _$FriendsNotifier {
 
   /// Load friend suggestions
   Future<void> loadSuggestions() async {
-    final currentState = state.valueOrNull ?? const FriendsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
     state = AsyncValue.data(currentState.copyWith(isLoadingSuggestions: true));
 
     try {
@@ -343,7 +343,7 @@ class FriendsNotifier extends _$FriendsNotifier {
 
       AppLogger.success('Mutual friends loaded successfully');
 
-      final currentState = state.valueOrNull ?? const FriendsState();
+      final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
       state = AsyncValue.data(
         currentState.copyWith(mutualFriends: mutualFriends),
       );
@@ -357,7 +357,7 @@ class FriendsNotifier extends _$FriendsNotifier {
   Future<String> getRelationshipStatus(String userId) async {
     try {
       // Check cache first
-      final currentState = state.valueOrNull;
+      final currentState = state.whenOrNull(data: (v) => v);
       final cachedRelation = currentState?.relationshipCache[userId];
       if (cachedRelation != null) {
         return cachedRelation;
@@ -405,7 +405,7 @@ class FriendsNotifier extends _$FriendsNotifier {
     final user = ref.read(currentUserProvider);
     if (user == null) return;
 
-    final currentState = state.valueOrNull ?? const FriendsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
     state = AsyncValue.data(
       currentState.copyWith(isLoading: true, error: null),
     );
@@ -422,13 +422,13 @@ class FriendsNotifier extends _$FriendsNotifier {
 
   /// Helper method to set error
   void _setError(String error) {
-    final currentState = state.valueOrNull ?? const FriendsState();
+    final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
     state = AsyncValue.data(currentState.copyWith(error: error));
   }
 
   /// Clear error state
   void clearError() {
-    final currentState = state.valueOrNull;
+    final currentState = state.whenOrNull(data: (v) => v);
     if (currentState != null) {
       state = AsyncValue.data(currentState.copyWith(error: null));
     }
@@ -437,16 +437,16 @@ class FriendsNotifier extends _$FriendsNotifier {
 
 // Helper providers for easier access
 @riverpod
-List<Map<String, dynamic>> userFriends(UserFriendsRef ref) {
-  final friendsState = ref.watch(friendsNotifierProvider);
+List<Map<String, dynamic>> userFriends(Ref ref) {
+  final friendsState = ref.watch(friendsProvider);
   return friendsState.whenOrNull(data: (state) => state.friends) ?? [];
 }
 
 @riverpod
 Future<List<Map<String, dynamic>>> pendingFriendRequests(
-  PendingFriendRequestsRef ref,
+  Ref ref,
 ) async {
-  // Make this provider independent - don't rely on the failing friendsNotifierProvider
+  // Make this provider independent - don't rely on the failing friendsProvider
   final user = ref.watch(currentUserProvider);
   if (user == null) return [];
 
@@ -466,19 +466,19 @@ Future<List<Map<String, dynamic>>> pendingFriendRequests(
 }
 
 @riverpod
-List<Map<String, dynamic>> sentFriendRequests(SentFriendRequestsRef ref) {
-  final friendsState = ref.watch(friendsNotifierProvider);
+List<Map<String, dynamic>> sentFriendRequests(Ref ref) {
+  final friendsState = ref.watch(friendsProvider);
   return friendsState.whenOrNull(data: (state) => state.sentRequests) ?? [];
 }
 
 @riverpod
-List<Map<String, dynamic>> friendSuggestions(FriendSuggestionsRef ref) {
-  final friendsState = ref.watch(friendsNotifierProvider);
+List<Map<String, dynamic>> friendSuggestions(Ref ref) {
+  final friendsState = ref.watch(friendsProvider);
   return friendsState.whenOrNull(data: (state) => state.suggestions) ?? [];
 }
 
 @riverpod
-bool isFriendsLoading(IsFriendsLoadingRef ref) {
-  final friendsState = ref.watch(friendsNotifierProvider);
+bool isFriendsLoading(Ref ref) {
+  final friendsState = ref.watch(friendsProvider);
   return friendsState.whenOrNull(data: (state) => state.isLoading) ?? false;
 }

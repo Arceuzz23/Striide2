@@ -201,8 +201,8 @@ class _InviteScreenState extends State<InviteScreen> {
       AppLogger.info('Contacts permission granted: $hasPermission');
 
       if (hasPermission) {
-        final contacts = await FlutterContacts.getContacts(
-          withProperties: true,
+        final contacts = await FlutterContacts.getAll(
+          properties: {ContactProperty.phone},
         );
         AppLogger.info('Total device contacts loaded: ${contacts.length}');
 
@@ -234,11 +234,12 @@ class _InviteScreenState extends State<InviteScreen> {
 
         int matchingContacts = 0;
         for (Contact contact in contacts) {
-          if (contact.displayName.isNotEmpty &&
-              contact.displayName.toLowerCase().contains(lowerQuery) &&
+          final displayName = contact.displayName ?? '';
+          if (displayName.isNotEmpty &&
+              displayName.toLowerCase().contains(lowerQuery) &&
               contact.phones.isNotEmpty) {
             matchingContacts++;
-            AppLogger.info('Found matching contact: ${contact.displayName}');
+            AppLogger.info('Found matching contact: $displayName');
 
             // Clean phone number
             String phoneNumber = contact.phones.first.number.replaceAll(
@@ -253,7 +254,7 @@ class _InviteScreenState extends State<InviteScreen> {
 
             contactSearchResults.add(
               ContactInfo(
-                name: contact.displayName,
+                name: displayName,
                 phoneNumber: phoneNumber,
                 username: '',
                 isSignedUp: isSignedUp,
@@ -368,7 +369,10 @@ class _InviteScreenState extends State<InviteScreen> {
     }
   }
 
-  Future<void> _inviteContact(ContactInfo contact) async {
+  Future<void> _inviteContact(int index) async {
+    if (index < 0 || index >= _searchResults.length) return;
+    final contact = _searchResults[index];
+
     // Prevent inviting if already friends or already invited
     if (contact.isFriend || contact.isInvited) {
       AppLogger.info(
@@ -377,8 +381,19 @@ class _InviteScreenState extends State<InviteScreen> {
       return;
     }
 
+    // Optimistic update: immediately show "sent" state so button changes at once
     setState(() {
-      contact.isProcessing = true;
+      _searchResults[index] = ContactInfo(
+        name: contact.name,
+        phoneNumber: contact.phoneNumber,
+        username: contact.username,
+        isSignedUp: contact.isSignedUp,
+        source: contact.source,
+        userId: contact.userId,
+        isInvited: contact.isSignedUp, // mark as sent for signed-up users
+        isProcessing: !contact.isSignedUp, // keep processing only for share flow
+        isFriend: contact.isFriend,
+      );
     });
 
     try {
@@ -400,59 +415,77 @@ class _InviteScreenState extends State<InviteScreen> {
       }
 
       if (success) {
-        setState(() {
-          contact.isInvited = true;
-          contact.isProcessing = false;
-        });
-
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                contact.isSignedUp
-                    ? 'Friend request sent to ${contact.name}!'
-                    : 'App invite shared with ${contact.name}!',
-              ),
-              backgroundColor: const Color(0xFF00A886),
-              behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 2),
-            ),
-          );
+          setState(() {
+            _searchResults[index] = ContactInfo(
+              name: contact.name,
+              phoneNumber: contact.phoneNumber,
+              username: contact.username,
+              isSignedUp: contact.isSignedUp,
+              source: contact.source,
+              userId: contact.userId,
+              isInvited: true,
+              isProcessing: false,
+              isFriend: contact.isFriend,
+            );
+          });
         }
-
         AppLogger.success('Successfully invited ${contact.name}');
       } else {
-        setState(() {
-          contact.isProcessing = false;
-        });
-
+        // Revert optimistic update on failure
         if (mounted) {
+          setState(() {
+            _searchResults[index] = ContactInfo(
+              name: contact.name,
+              phoneNumber: contact.phoneNumber,
+              username: contact.username,
+              isSignedUp: contact.isSignedUp,
+              source: contact.source,
+              userId: contact.userId,
+              isInvited: false,
+              isProcessing: false,
+              isFriend: contact.isFriend,
+            );
+          });
+
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Failed to send request to ${contact.name}'),
+              content: Text('Couldn\'t send request to ${contact.name}. Please try again.'),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 2),
+              duration: const Duration(seconds: 3),
             ),
           );
         }
-
         AppLogger.warning('Failed to invite ${contact.name}');
       }
     } catch (e) {
-      setState(() {
-        contact.isProcessing = false;
-      });
+      // Revert optimistic update on error
+      if (mounted) {
+        setState(() {
+          _searchResults[index] = ContactInfo(
+            name: contact.name,
+            phoneNumber: contact.phoneNumber,
+            username: contact.username,
+            isSignedUp: contact.isSignedUp,
+            source: contact.source,
+            userId: contact.userId,
+            isInvited: false,
+            isProcessing: false,
+            isFriend: contact.isFriend,
+          );
+        });
+      }
 
       AppLogger.error('Error sending invite to ${contact.name}: $e');
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Error sending invite'),
+            content: Text('Something went wrong. Please try again.'),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
-            duration: Duration(seconds: 2),
+            duration: Duration(seconds: 3),
           ),
         );
       }
@@ -633,8 +666,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                       (context, index) =>
                                           const SizedBox(height: 24),
                                   itemBuilder: (context, index) {
-                                    final contact = _searchResults[index];
-                                    return _buildContactItem(contact);
+                                    return _buildContactItem(index);
                                   },
                                 ),
                       ),
@@ -649,7 +681,9 @@ class _InviteScreenState extends State<InviteScreen> {
     );
   }
 
-  Widget _buildContactItem(ContactInfo contact) {
+  Widget _buildContactItem(int index) {
+    final contact = _searchResults[index];
+
     // Enhanced button logic with friend status
     Color buttonColor;
     IconData buttonIcon;
@@ -779,7 +813,7 @@ class _InviteScreenState extends State<InviteScreen> {
           ),
         ),
         GestureDetector(
-          onTap: isClickable ? () => _inviteContact(contact) : null,
+          onTap: isClickable ? () => _inviteContact(index) : null,
           child: Container(
             width: 32,
             height: 32,

@@ -200,8 +200,8 @@ class _InviteOnboardingScreenState extends State<InviteOnboardingScreen> {
       AppLogger.info('Contacts permission granted: $hasPermission');
 
       if (hasPermission) {
-        final contacts = await FlutterContacts.getContacts(
-          withProperties: true,
+        final contacts = await FlutterContacts.getAll(
+          properties: {ContactProperty.phone},
         );
         AppLogger.info('Total device contacts loaded: ${contacts.length}');
 
@@ -233,11 +233,12 @@ class _InviteOnboardingScreenState extends State<InviteOnboardingScreen> {
 
         int matchingContacts = 0;
         for (Contact contact in contacts) {
-          if (contact.displayName.isNotEmpty &&
-              contact.displayName.toLowerCase().contains(lowerQuery) &&
+          final displayName = contact.displayName ?? '';
+          if (displayName.isNotEmpty &&
+              displayName.toLowerCase().contains(lowerQuery) &&
               contact.phones.isNotEmpty) {
             matchingContacts++;
-            AppLogger.info('Found matching contact: ${contact.displayName}');
+            AppLogger.info('Found matching contact: $displayName');
 
             // Clean phone number
             String phoneNumber = contact.phones.first.number.replaceAll(
@@ -252,7 +253,7 @@ class _InviteOnboardingScreenState extends State<InviteOnboardingScreen> {
 
             contactSearchResults.add(
               ContactInfo(
-                name: contact.displayName,
+                name: displayName,
                 phoneNumber: phoneNumber,
                 username: '',
                 isSignedUp: isSignedUp,

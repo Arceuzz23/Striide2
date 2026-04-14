@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,1093 +9,704 @@ part of 'location_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-LocationState _$LocationStateFromJson(Map<String, dynamic> json) {
-  return _LocationState.fromJson(json);
-}
 
 /// @nodoc
 mixin _$LocationState {
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  gl.Position? get currentPosition => throw _privateConstructorUsedError;
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  mp.Position? get mapPosition => throw _privateConstructorUsedError;
-  String? get currentAddress => throw _privateConstructorUsedError;
-  bool get isLoading => throw _privateConstructorUsedError;
-  bool get hasPermission => throw _privateConstructorUsedError;
-  bool get isLocationServiceEnabled => throw _privateConstructorUsedError;
-  String? get error => throw _privateConstructorUsedError;
-  DateTime? get lastUpdated => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $LocationStateCopyWith<LocationState> get copyWith =>
-      throw _privateConstructorUsedError;
+@JsonKey(includeFromJson: false, includeToJson: false) gl.Position? get currentPosition;@JsonKey(includeFromJson: false, includeToJson: false) mp.Position? get mapPosition; String? get currentAddress; bool get isLoading; bool get hasPermission; bool get isLocationServiceEnabled; String? get error; DateTime? get lastUpdated;
+/// Create a copy of LocationState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LocationStateCopyWith<LocationState> get copyWith => _$LocationStateCopyWithImpl<LocationState>(this as LocationState, _$identity);
+
+  /// Serializes this LocationState to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocationState&&(identical(other.currentPosition, currentPosition) || other.currentPosition == currentPosition)&&const DeepCollectionEquality().equals(other.mapPosition, mapPosition)&&(identical(other.currentAddress, currentAddress) || other.currentAddress == currentAddress)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.hasPermission, hasPermission) || other.hasPermission == hasPermission)&&(identical(other.isLocationServiceEnabled, isLocationServiceEnabled) || other.isLocationServiceEnabled == isLocationServiceEnabled)&&(identical(other.error, error) || other.error == error)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,currentPosition,const DeepCollectionEquality().hash(mapPosition),currentAddress,isLoading,hasPermission,isLocationServiceEnabled,error,lastUpdated);
+
+@override
+String toString() {
+  return 'LocationState(currentPosition: $currentPosition, mapPosition: $mapPosition, currentAddress: $currentAddress, isLoading: $isLoading, hasPermission: $hasPermission, isLocationServiceEnabled: $isLocationServiceEnabled, error: $error, lastUpdated: $lastUpdated)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LocationStateCopyWith<$Res> {
-  factory $LocationStateCopyWith(
-          LocationState value, $Res Function(LocationState) then) =
-      _$LocationStateCopyWithImpl<$Res, LocationState>;
-  @useResult
-  $Res call(
-      {@JsonKey(includeFromJson: false, includeToJson: false)
-      gl.Position? currentPosition,
-      @JsonKey(includeFromJson: false, includeToJson: false)
-      mp.Position? mapPosition,
-      String? currentAddress,
-      bool isLoading,
-      bool hasPermission,
-      bool isLocationServiceEnabled,
-      String? error,
-      DateTime? lastUpdated});
-}
+abstract mixin class $LocationStateCopyWith<$Res>  {
+  factory $LocationStateCopyWith(LocationState value, $Res Function(LocationState) _then) = _$LocationStateCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(includeFromJson: false, includeToJson: false) gl.Position? currentPosition,@JsonKey(includeFromJson: false, includeToJson: false) mp.Position? mapPosition, String? currentAddress, bool isLoading, bool hasPermission, bool isLocationServiceEnabled, String? error, DateTime? lastUpdated
+});
 
+
+
+
+}
 /// @nodoc
-class _$LocationStateCopyWithImpl<$Res, $Val extends LocationState>
+class _$LocationStateCopyWithImpl<$Res>
     implements $LocationStateCopyWith<$Res> {
-  _$LocationStateCopyWithImpl(this._value, this._then);
+  _$LocationStateCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LocationState _self;
+  final $Res Function(LocationState) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? currentPosition = freezed,
-    Object? mapPosition = freezed,
-    Object? currentAddress = freezed,
-    Object? isLoading = null,
-    Object? hasPermission = null,
-    Object? isLocationServiceEnabled = null,
-    Object? error = freezed,
-    Object? lastUpdated = freezed,
-  }) {
-    return _then(_value.copyWith(
-      currentPosition: freezed == currentPosition
-          ? _value.currentPosition
-          : currentPosition // ignore: cast_nullable_to_non_nullable
-              as gl.Position?,
-      mapPosition: freezed == mapPosition
-          ? _value.mapPosition
-          : mapPosition // ignore: cast_nullable_to_non_nullable
-              as mp.Position?,
-      currentAddress: freezed == currentAddress
-          ? _value.currentAddress
-          : currentAddress // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      hasPermission: null == hasPermission
-          ? _value.hasPermission
-          : hasPermission // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLocationServiceEnabled: null == isLocationServiceEnabled
-          ? _value.isLocationServiceEnabled
-          : isLocationServiceEnabled // ignore: cast_nullable_to_non_nullable
-              as bool,
-      error: freezed == error
-          ? _value.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastUpdated: freezed == lastUpdated
-          ? _value.lastUpdated
-          : lastUpdated // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
-  }
+/// Create a copy of LocationState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? currentPosition = freezed,Object? mapPosition = freezed,Object? currentAddress = freezed,Object? isLoading = null,Object? hasPermission = null,Object? isLocationServiceEnabled = null,Object? error = freezed,Object? lastUpdated = freezed,}) {
+  return _then(_self.copyWith(
+currentPosition: freezed == currentPosition ? _self.currentPosition : currentPosition // ignore: cast_nullable_to_non_nullable
+as gl.Position?,mapPosition: freezed == mapPosition ? _self.mapPosition : mapPosition // ignore: cast_nullable_to_non_nullable
+as mp.Position?,currentAddress: freezed == currentAddress ? _self.currentAddress : currentAddress // ignore: cast_nullable_to_non_nullable
+as String?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,hasPermission: null == hasPermission ? _self.hasPermission : hasPermission // ignore: cast_nullable_to_non_nullable
+as bool,isLocationServiceEnabled: null == isLocationServiceEnabled ? _self.isLocationServiceEnabled : isLocationServiceEnabled // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,lastUpdated: freezed == lastUpdated ? _self.lastUpdated : lastUpdated // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$LocationStateImplCopyWith<$Res>
-    implements $LocationStateCopyWith<$Res> {
-  factory _$$LocationStateImplCopyWith(
-          _$LocationStateImpl value, $Res Function(_$LocationStateImpl) then) =
-      __$$LocationStateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(includeFromJson: false, includeToJson: false)
-      gl.Position? currentPosition,
-      @JsonKey(includeFromJson: false, includeToJson: false)
-      mp.Position? mapPosition,
-      String? currentAddress,
-      bool isLoading,
-      bool hasPermission,
-      bool isLocationServiceEnabled,
-      String? error,
-      DateTime? lastUpdated});
 }
 
-/// @nodoc
-class __$$LocationStateImplCopyWithImpl<$Res>
-    extends _$LocationStateCopyWithImpl<$Res, _$LocationStateImpl>
-    implements _$$LocationStateImplCopyWith<$Res> {
-  __$$LocationStateImplCopyWithImpl(
-      _$LocationStateImpl _value, $Res Function(_$LocationStateImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? currentPosition = freezed,
-    Object? mapPosition = freezed,
-    Object? currentAddress = freezed,
-    Object? isLoading = null,
-    Object? hasPermission = null,
-    Object? isLocationServiceEnabled = null,
-    Object? error = freezed,
-    Object? lastUpdated = freezed,
-  }) {
-    return _then(_$LocationStateImpl(
-      currentPosition: freezed == currentPosition
-          ? _value.currentPosition
-          : currentPosition // ignore: cast_nullable_to_non_nullable
-              as gl.Position?,
-      mapPosition: freezed == mapPosition
-          ? _value.mapPosition
-          : mapPosition // ignore: cast_nullable_to_non_nullable
-              as mp.Position?,
-      currentAddress: freezed == currentAddress
-          ? _value.currentAddress
-          : currentAddress // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      hasPermission: null == hasPermission
-          ? _value.hasPermission
-          : hasPermission // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLocationServiceEnabled: null == isLocationServiceEnabled
-          ? _value.isLocationServiceEnabled
-          : isLocationServiceEnabled // ignore: cast_nullable_to_non_nullable
-              as bool,
-      error: freezed == error
-          ? _value.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastUpdated: freezed == lastUpdated
-          ? _value.lastUpdated
-          : lastUpdated // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ));
-  }
+/// Adds pattern-matching-related methods to [LocationState].
+extension LocationStatePatterns on LocationState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LocationState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LocationState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LocationState value)  $default,){
+final _that = this;
+switch (_that) {
+case _LocationState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LocationState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LocationState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  gl.Position? currentPosition, @JsonKey(includeFromJson: false, includeToJson: false)  mp.Position? mapPosition,  String? currentAddress,  bool isLoading,  bool hasPermission,  bool isLocationServiceEnabled,  String? error,  DateTime? lastUpdated)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LocationState() when $default != null:
+return $default(_that.currentPosition,_that.mapPosition,_that.currentAddress,_that.isLoading,_that.hasPermission,_that.isLocationServiceEnabled,_that.error,_that.lastUpdated);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  gl.Position? currentPosition, @JsonKey(includeFromJson: false, includeToJson: false)  mp.Position? mapPosition,  String? currentAddress,  bool isLoading,  bool hasPermission,  bool isLocationServiceEnabled,  String? error,  DateTime? lastUpdated)  $default,) {final _that = this;
+switch (_that) {
+case _LocationState():
+return $default(_that.currentPosition,_that.mapPosition,_that.currentAddress,_that.isLoading,_that.hasPermission,_that.isLocationServiceEnabled,_that.error,_that.lastUpdated);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeFromJson: false, includeToJson: false)  gl.Position? currentPosition, @JsonKey(includeFromJson: false, includeToJson: false)  mp.Position? mapPosition,  String? currentAddress,  bool isLoading,  bool hasPermission,  bool isLocationServiceEnabled,  String? error,  DateTime? lastUpdated)?  $default,) {final _that = this;
+switch (_that) {
+case _LocationState() when $default != null:
+return $default(_that.currentPosition,_that.mapPosition,_that.currentAddress,_that.isLoading,_that.hasPermission,_that.isLocationServiceEnabled,_that.error,_that.lastUpdated);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LocationStateImpl implements _LocationState {
-  const _$LocationStateImpl(
-      {@JsonKey(includeFromJson: false, includeToJson: false)
-      this.currentPosition = null,
-      @JsonKey(includeFromJson: false, includeToJson: false)
-      this.mapPosition = null,
-      this.currentAddress = null,
-      this.isLoading = false,
-      this.hasPermission = false,
-      this.isLocationServiceEnabled = false,
-      this.error = null,
-      this.lastUpdated = null});
 
-  factory _$LocationStateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LocationStateImplFromJson(json);
+class _LocationState implements LocationState {
+  const _LocationState({@JsonKey(includeFromJson: false, includeToJson: false) this.currentPosition = null, @JsonKey(includeFromJson: false, includeToJson: false) this.mapPosition = null, this.currentAddress = null, this.isLoading = false, this.hasPermission = false, this.isLocationServiceEnabled = false, this.error = null, this.lastUpdated = null});
+  factory _LocationState.fromJson(Map<String, dynamic> json) => _$LocationStateFromJson(json);
 
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  final gl.Position? currentPosition;
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  final mp.Position? mapPosition;
-  @override
-  @JsonKey()
-  final String? currentAddress;
-  @override
-  @JsonKey()
-  final bool isLoading;
-  @override
-  @JsonKey()
-  final bool hasPermission;
-  @override
-  @JsonKey()
-  final bool isLocationServiceEnabled;
-  @override
-  @JsonKey()
-  final String? error;
-  @override
-  @JsonKey()
-  final DateTime? lastUpdated;
+@override@JsonKey(includeFromJson: false, includeToJson: false) final  gl.Position? currentPosition;
+@override@JsonKey(includeFromJson: false, includeToJson: false) final  mp.Position? mapPosition;
+@override@JsonKey() final  String? currentAddress;
+@override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  bool hasPermission;
+@override@JsonKey() final  bool isLocationServiceEnabled;
+@override@JsonKey() final  String? error;
+@override@JsonKey() final  DateTime? lastUpdated;
 
-  @override
-  String toString() {
-    return 'LocationState(currentPosition: $currentPosition, mapPosition: $mapPosition, currentAddress: $currentAddress, isLoading: $isLoading, hasPermission: $hasPermission, isLocationServiceEnabled: $isLocationServiceEnabled, error: $error, lastUpdated: $lastUpdated)';
-  }
+/// Create a copy of LocationState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocationStateCopyWith<_LocationState> get copyWith => __$LocationStateCopyWithImpl<_LocationState>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LocationStateImpl &&
-            (identical(other.currentPosition, currentPosition) ||
-                other.currentPosition == currentPosition) &&
-            const DeepCollectionEquality()
-                .equals(other.mapPosition, mapPosition) &&
-            (identical(other.currentAddress, currentAddress) ||
-                other.currentAddress == currentAddress) &&
-            (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading) &&
-            (identical(other.hasPermission, hasPermission) ||
-                other.hasPermission == hasPermission) &&
-            (identical(
-                    other.isLocationServiceEnabled, isLocationServiceEnabled) ||
-                other.isLocationServiceEnabled == isLocationServiceEnabled) &&
-            (identical(other.error, error) || other.error == error) &&
-            (identical(other.lastUpdated, lastUpdated) ||
-                other.lastUpdated == lastUpdated));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      currentPosition,
-      const DeepCollectionEquality().hash(mapPosition),
-      currentAddress,
-      isLoading,
-      hasPermission,
-      isLocationServiceEnabled,
-      error,
-      lastUpdated);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LocationStateImplCopyWith<_$LocationStateImpl> get copyWith =>
-      __$$LocationStateImplCopyWithImpl<_$LocationStateImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LocationStateImplToJson(
-      this,
-    );
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$LocationStateToJson(this, );
 }
 
-abstract class _LocationState implements LocationState {
-  const factory _LocationState(
-      {@JsonKey(includeFromJson: false, includeToJson: false)
-      final gl.Position? currentPosition,
-      @JsonKey(includeFromJson: false, includeToJson: false)
-      final mp.Position? mapPosition,
-      final String? currentAddress,
-      final bool isLoading,
-      final bool hasPermission,
-      final bool isLocationServiceEnabled,
-      final String? error,
-      final DateTime? lastUpdated}) = _$LocationStateImpl;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationState&&(identical(other.currentPosition, currentPosition) || other.currentPosition == currentPosition)&&const DeepCollectionEquality().equals(other.mapPosition, mapPosition)&&(identical(other.currentAddress, currentAddress) || other.currentAddress == currentAddress)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.hasPermission, hasPermission) || other.hasPermission == hasPermission)&&(identical(other.isLocationServiceEnabled, isLocationServiceEnabled) || other.isLocationServiceEnabled == isLocationServiceEnabled)&&(identical(other.error, error) || other.error == error)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated));
+}
 
-  factory _LocationState.fromJson(Map<String, dynamic> json) =
-      _$LocationStateImpl.fromJson;
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,currentPosition,const DeepCollectionEquality().hash(mapPosition),currentAddress,isLoading,hasPermission,isLocationServiceEnabled,error,lastUpdated);
 
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  gl.Position? get currentPosition;
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  mp.Position? get mapPosition;
-  @override
-  String? get currentAddress;
-  @override
-  bool get isLoading;
-  @override
-  bool get hasPermission;
-  @override
-  bool get isLocationServiceEnabled;
-  @override
-  String? get error;
-  @override
-  DateTime? get lastUpdated;
-  @override
-  @JsonKey(ignore: true)
-  _$$LocationStateImplCopyWith<_$LocationStateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+String toString() {
+  return 'LocationState(currentPosition: $currentPosition, mapPosition: $mapPosition, currentAddress: $currentAddress, isLoading: $isLoading, hasPermission: $hasPermission, isLocationServiceEnabled: $isLocationServiceEnabled, error: $error, lastUpdated: $lastUpdated)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LocationStateCopyWith<$Res> implements $LocationStateCopyWith<$Res> {
+  factory _$LocationStateCopyWith(_LocationState value, $Res Function(_LocationState) _then) = __$LocationStateCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(includeFromJson: false, includeToJson: false) gl.Position? currentPosition,@JsonKey(includeFromJson: false, includeToJson: false) mp.Position? mapPosition, String? currentAddress, bool isLoading, bool hasPermission, bool isLocationServiceEnabled, String? error, DateTime? lastUpdated
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocationStateCopyWithImpl<$Res>
+    implements _$LocationStateCopyWith<$Res> {
+  __$LocationStateCopyWithImpl(this._self, this._then);
+
+  final _LocationState _self;
+  final $Res Function(_LocationState) _then;
+
+/// Create a copy of LocationState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? currentPosition = freezed,Object? mapPosition = freezed,Object? currentAddress = freezed,Object? isLoading = null,Object? hasPermission = null,Object? isLocationServiceEnabled = null,Object? error = freezed,Object? lastUpdated = freezed,}) {
+  return _then(_LocationState(
+currentPosition: freezed == currentPosition ? _self.currentPosition : currentPosition // ignore: cast_nullable_to_non_nullable
+as gl.Position?,mapPosition: freezed == mapPosition ? _self.mapPosition : mapPosition // ignore: cast_nullable_to_non_nullable
+as mp.Position?,currentAddress: freezed == currentAddress ? _self.currentAddress : currentAddress // ignore: cast_nullable_to_non_nullable
+as String?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,hasPermission: null == hasPermission ? _self.hasPermission : hasPermission // ignore: cast_nullable_to_non_nullable
+as bool,isLocationServiceEnabled: null == isLocationServiceEnabled ? _self.isLocationServiceEnabled : isLocationServiceEnabled // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,lastUpdated: freezed == lastUpdated ? _self.lastUpdated : lastUpdated // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
 }
 
 /// @nodoc
 mixin _$LocationEvent {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() getCurrentLocation,
-    required TResult Function(mp.Position position) updateMapPosition,
-    required TResult Function(double latitude, double longitude) geocodeAddress,
-    required TResult Function() requestPermission,
-    required TResult Function() checkServiceStatus,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? getCurrentLocation,
-    TResult? Function(mp.Position position)? updateMapPosition,
-    TResult? Function(double latitude, double longitude)? geocodeAddress,
-    TResult? Function()? requestPermission,
-    TResult? Function()? checkServiceStatus,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? getCurrentLocation,
-    TResult Function(mp.Position position)? updateMapPosition,
-    TResult Function(double latitude, double longitude)? geocodeAddress,
-    TResult Function()? requestPermission,
-    TResult Function()? checkServiceStatus,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetCurrentLocationEvent value) getCurrentLocation,
-    required TResult Function(UpdateMapPositionEvent value) updateMapPosition,
-    required TResult Function(GeocodeAddressEvent value) geocodeAddress,
-    required TResult Function(RequestPermissionEvent value) requestPermission,
-    required TResult Function(CheckServiceStatusEvent value) checkServiceStatus,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult? Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult? Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult? Function(RequestPermissionEvent value)? requestPermission,
-    TResult? Function(CheckServiceStatusEvent value)? checkServiceStatus,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult Function(RequestPermissionEvent value)? requestPermission,
-    TResult Function(CheckServiceStatusEvent value)? checkServiceStatus,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocationEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'LocationEvent()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LocationEventCopyWith<$Res> {
-  factory $LocationEventCopyWith(
-          LocationEvent value, $Res Function(LocationEvent) then) =
-      _$LocationEventCopyWithImpl<$Res, LocationEvent>;
+class $LocationEventCopyWith<$Res>  {
+$LocationEventCopyWith(LocationEvent _, $Res Function(LocationEvent) __);
 }
 
-/// @nodoc
-class _$LocationEventCopyWithImpl<$Res, $Val extends LocationEvent>
-    implements $LocationEventCopyWith<$Res> {
-  _$LocationEventCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [LocationEvent].
+extension LocationEventPatterns on LocationEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GetCurrentLocationEvent value)?  getCurrentLocation,TResult Function( UpdateMapPositionEvent value)?  updateMapPosition,TResult Function( GeocodeAddressEvent value)?  geocodeAddress,TResult Function( RequestPermissionEvent value)?  requestPermission,TResult Function( CheckServiceStatusEvent value)?  checkServiceStatus,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case GetCurrentLocationEvent() when getCurrentLocation != null:
+return getCurrentLocation(_that);case UpdateMapPositionEvent() when updateMapPosition != null:
+return updateMapPosition(_that);case GeocodeAddressEvent() when geocodeAddress != null:
+return geocodeAddress(_that);case RequestPermissionEvent() when requestPermission != null:
+return requestPermission(_that);case CheckServiceStatusEvent() when checkServiceStatus != null:
+return checkServiceStatus(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GetCurrentLocationEvent value)  getCurrentLocation,required TResult Function( UpdateMapPositionEvent value)  updateMapPosition,required TResult Function( GeocodeAddressEvent value)  geocodeAddress,required TResult Function( RequestPermissionEvent value)  requestPermission,required TResult Function( CheckServiceStatusEvent value)  checkServiceStatus,}){
+final _that = this;
+switch (_that) {
+case GetCurrentLocationEvent():
+return getCurrentLocation(_that);case UpdateMapPositionEvent():
+return updateMapPosition(_that);case GeocodeAddressEvent():
+return geocodeAddress(_that);case RequestPermissionEvent():
+return requestPermission(_that);case CheckServiceStatusEvent():
+return checkServiceStatus(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GetCurrentLocationEvent value)?  getCurrentLocation,TResult? Function( UpdateMapPositionEvent value)?  updateMapPosition,TResult? Function( GeocodeAddressEvent value)?  geocodeAddress,TResult? Function( RequestPermissionEvent value)?  requestPermission,TResult? Function( CheckServiceStatusEvent value)?  checkServiceStatus,}){
+final _that = this;
+switch (_that) {
+case GetCurrentLocationEvent() when getCurrentLocation != null:
+return getCurrentLocation(_that);case UpdateMapPositionEvent() when updateMapPosition != null:
+return updateMapPosition(_that);case GeocodeAddressEvent() when geocodeAddress != null:
+return geocodeAddress(_that);case RequestPermissionEvent() when requestPermission != null:
+return requestPermission(_that);case CheckServiceStatusEvent() when checkServiceStatus != null:
+return checkServiceStatus(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  getCurrentLocation,TResult Function( mp.Position position)?  updateMapPosition,TResult Function( double latitude,  double longitude)?  geocodeAddress,TResult Function()?  requestPermission,TResult Function()?  checkServiceStatus,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case GetCurrentLocationEvent() when getCurrentLocation != null:
+return getCurrentLocation();case UpdateMapPositionEvent() when updateMapPosition != null:
+return updateMapPosition(_that.position);case GeocodeAddressEvent() when geocodeAddress != null:
+return geocodeAddress(_that.latitude,_that.longitude);case RequestPermissionEvent() when requestPermission != null:
+return requestPermission();case CheckServiceStatusEvent() when checkServiceStatus != null:
+return checkServiceStatus();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  getCurrentLocation,required TResult Function( mp.Position position)  updateMapPosition,required TResult Function( double latitude,  double longitude)  geocodeAddress,required TResult Function()  requestPermission,required TResult Function()  checkServiceStatus,}) {final _that = this;
+switch (_that) {
+case GetCurrentLocationEvent():
+return getCurrentLocation();case UpdateMapPositionEvent():
+return updateMapPosition(_that.position);case GeocodeAddressEvent():
+return geocodeAddress(_that.latitude,_that.longitude);case RequestPermissionEvent():
+return requestPermission();case CheckServiceStatusEvent():
+return checkServiceStatus();case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  getCurrentLocation,TResult? Function( mp.Position position)?  updateMapPosition,TResult? Function( double latitude,  double longitude)?  geocodeAddress,TResult? Function()?  requestPermission,TResult? Function()?  checkServiceStatus,}) {final _that = this;
+switch (_that) {
+case GetCurrentLocationEvent() when getCurrentLocation != null:
+return getCurrentLocation();case UpdateMapPositionEvent() when updateMapPosition != null:
+return updateMapPosition(_that.position);case GeocodeAddressEvent() when geocodeAddress != null:
+return geocodeAddress(_that.latitude,_that.longitude);case RequestPermissionEvent() when requestPermission != null:
+return requestPermission();case CheckServiceStatusEvent() when checkServiceStatus != null:
+return checkServiceStatus();case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$GetCurrentLocationEventImplCopyWith<$Res> {
-  factory _$$GetCurrentLocationEventImplCopyWith(
-          _$GetCurrentLocationEventImpl value,
-          $Res Function(_$GetCurrentLocationEventImpl) then) =
-      __$$GetCurrentLocationEventImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$GetCurrentLocationEventImplCopyWithImpl<$Res>
-    extends _$LocationEventCopyWithImpl<$Res, _$GetCurrentLocationEventImpl>
-    implements _$$GetCurrentLocationEventImplCopyWith<$Res> {
-  __$$GetCurrentLocationEventImplCopyWithImpl(
-      _$GetCurrentLocationEventImpl _value,
-      $Res Function(_$GetCurrentLocationEventImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$GetCurrentLocationEventImpl implements GetCurrentLocationEvent {
-  const _$GetCurrentLocationEventImpl();
-
-  @override
-  String toString() {
-    return 'LocationEvent.getCurrentLocation()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetCurrentLocationEventImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() getCurrentLocation,
-    required TResult Function(mp.Position position) updateMapPosition,
-    required TResult Function(double latitude, double longitude) geocodeAddress,
-    required TResult Function() requestPermission,
-    required TResult Function() checkServiceStatus,
-  }) {
-    return getCurrentLocation();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? getCurrentLocation,
-    TResult? Function(mp.Position position)? updateMapPosition,
-    TResult? Function(double latitude, double longitude)? geocodeAddress,
-    TResult? Function()? requestPermission,
-    TResult? Function()? checkServiceStatus,
-  }) {
-    return getCurrentLocation?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? getCurrentLocation,
-    TResult Function(mp.Position position)? updateMapPosition,
-    TResult Function(double latitude, double longitude)? geocodeAddress,
-    TResult Function()? requestPermission,
-    TResult Function()? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (getCurrentLocation != null) {
-      return getCurrentLocation();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetCurrentLocationEvent value) getCurrentLocation,
-    required TResult Function(UpdateMapPositionEvent value) updateMapPosition,
-    required TResult Function(GeocodeAddressEvent value) geocodeAddress,
-    required TResult Function(RequestPermissionEvent value) requestPermission,
-    required TResult Function(CheckServiceStatusEvent value) checkServiceStatus,
-  }) {
-    return getCurrentLocation(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult? Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult? Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult? Function(RequestPermissionEvent value)? requestPermission,
-    TResult? Function(CheckServiceStatusEvent value)? checkServiceStatus,
-  }) {
-    return getCurrentLocation?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult Function(RequestPermissionEvent value)? requestPermission,
-    TResult Function(CheckServiceStatusEvent value)? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (getCurrentLocation != null) {
-      return getCurrentLocation(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class GetCurrentLocationEvent implements LocationEvent {
-  const factory GetCurrentLocationEvent() = _$GetCurrentLocationEventImpl;
-}
-
-/// @nodoc
-abstract class _$$UpdateMapPositionEventImplCopyWith<$Res> {
-  factory _$$UpdateMapPositionEventImplCopyWith(
-          _$UpdateMapPositionEventImpl value,
-          $Res Function(_$UpdateMapPositionEventImpl) then) =
-      __$$UpdateMapPositionEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({mp.Position position});
-}
-
-/// @nodoc
-class __$$UpdateMapPositionEventImplCopyWithImpl<$Res>
-    extends _$LocationEventCopyWithImpl<$Res, _$UpdateMapPositionEventImpl>
-    implements _$$UpdateMapPositionEventImplCopyWith<$Res> {
-  __$$UpdateMapPositionEventImplCopyWithImpl(
-      _$UpdateMapPositionEventImpl _value,
-      $Res Function(_$UpdateMapPositionEventImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? position = null,
-  }) {
-    return _then(_$UpdateMapPositionEventImpl(
-      position: null == position
-          ? _value.position
-          : position // ignore: cast_nullable_to_non_nullable
-              as mp.Position,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$UpdateMapPositionEventImpl implements UpdateMapPositionEvent {
-  const _$UpdateMapPositionEventImpl({required this.position});
 
-  @override
-  final mp.Position position;
+class GetCurrentLocationEvent implements LocationEvent {
+  const GetCurrentLocationEvent();
+  
 
-  @override
-  String toString() {
-    return 'LocationEvent.updateMapPosition(position: $position)';
-  }
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$UpdateMapPositionEventImpl &&
-            const DeepCollectionEquality().equals(other.position, position));
-  }
 
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(position));
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$UpdateMapPositionEventImplCopyWith<_$UpdateMapPositionEventImpl>
-      get copyWith => __$$UpdateMapPositionEventImplCopyWithImpl<
-          _$UpdateMapPositionEventImpl>(this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() getCurrentLocation,
-    required TResult Function(mp.Position position) updateMapPosition,
-    required TResult Function(double latitude, double longitude) geocodeAddress,
-    required TResult Function() requestPermission,
-    required TResult Function() checkServiceStatus,
-  }) {
-    return updateMapPosition(position);
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? getCurrentLocation,
-    TResult? Function(mp.Position position)? updateMapPosition,
-    TResult? Function(double latitude, double longitude)? geocodeAddress,
-    TResult? Function()? requestPermission,
-    TResult? Function()? checkServiceStatus,
-  }) {
-    return updateMapPosition?.call(position);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? getCurrentLocation,
-    TResult Function(mp.Position position)? updateMapPosition,
-    TResult Function(double latitude, double longitude)? geocodeAddress,
-    TResult Function()? requestPermission,
-    TResult Function()? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (updateMapPosition != null) {
-      return updateMapPosition(position);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetCurrentLocationEvent value) getCurrentLocation,
-    required TResult Function(UpdateMapPositionEvent value) updateMapPosition,
-    required TResult Function(GeocodeAddressEvent value) geocodeAddress,
-    required TResult Function(RequestPermissionEvent value) requestPermission,
-    required TResult Function(CheckServiceStatusEvent value) checkServiceStatus,
-  }) {
-    return updateMapPosition(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult? Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult? Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult? Function(RequestPermissionEvent value)? requestPermission,
-    TResult? Function(CheckServiceStatusEvent value)? checkServiceStatus,
-  }) {
-    return updateMapPosition?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult Function(RequestPermissionEvent value)? requestPermission,
-    TResult Function(CheckServiceStatusEvent value)? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (updateMapPosition != null) {
-      return updateMapPosition(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetCurrentLocationEvent);
 }
 
-abstract class UpdateMapPositionEvent implements LocationEvent {
-  const factory UpdateMapPositionEvent({required final mp.Position position}) =
-      _$UpdateMapPositionEventImpl;
 
-  mp.Position get position;
-  @JsonKey(ignore: true)
-  _$$UpdateMapPositionEventImplCopyWith<_$UpdateMapPositionEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'LocationEvent.getCurrentLocation()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class UpdateMapPositionEvent implements LocationEvent {
+  const UpdateMapPositionEvent({required this.position});
+  
+
+ final  mp.Position position;
+
+/// Create a copy of LocationEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateMapPositionEventCopyWith<UpdateMapPositionEvent> get copyWith => _$UpdateMapPositionEventCopyWithImpl<UpdateMapPositionEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateMapPositionEvent&&const DeepCollectionEquality().equals(other.position, position));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(position));
+
+@override
+String toString() {
+  return 'LocationEvent.updateMapPosition(position: $position)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$GeocodeAddressEventImplCopyWith<$Res> {
-  factory _$$GeocodeAddressEventImplCopyWith(_$GeocodeAddressEventImpl value,
-          $Res Function(_$GeocodeAddressEventImpl) then) =
-      __$$GeocodeAddressEventImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({double latitude, double longitude});
+abstract mixin class $UpdateMapPositionEventCopyWith<$Res> implements $LocationEventCopyWith<$Res> {
+  factory $UpdateMapPositionEventCopyWith(UpdateMapPositionEvent value, $Res Function(UpdateMapPositionEvent) _then) = _$UpdateMapPositionEventCopyWithImpl;
+@useResult
+$Res call({
+ mp.Position position
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateMapPositionEventCopyWithImpl<$Res>
+    implements $UpdateMapPositionEventCopyWith<$Res> {
+  _$UpdateMapPositionEventCopyWithImpl(this._self, this._then);
+
+  final UpdateMapPositionEvent _self;
+  final $Res Function(UpdateMapPositionEvent) _then;
+
+/// Create a copy of LocationEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? position = null,}) {
+  return _then(UpdateMapPositionEvent(
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as mp.Position,
+  ));
 }
 
-/// @nodoc
-class __$$GeocodeAddressEventImplCopyWithImpl<$Res>
-    extends _$LocationEventCopyWithImpl<$Res, _$GeocodeAddressEventImpl>
-    implements _$$GeocodeAddressEventImplCopyWith<$Res> {
-  __$$GeocodeAddressEventImplCopyWithImpl(_$GeocodeAddressEventImpl _value,
-      $Res Function(_$GeocodeAddressEventImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? latitude = null,
-    Object? longitude = null,
-  }) {
-    return _then(_$GeocodeAddressEventImpl(
-      latitude: null == latitude
-          ? _value.latitude
-          : latitude // ignore: cast_nullable_to_non_nullable
-              as double,
-      longitude: null == longitude
-          ? _value.longitude
-          : longitude // ignore: cast_nullable_to_non_nullable
-              as double,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$GeocodeAddressEventImpl implements GeocodeAddressEvent {
-  const _$GeocodeAddressEventImpl(
-      {required this.latitude, required this.longitude});
 
-  @override
-  final double latitude;
-  @override
-  final double longitude;
+class GeocodeAddressEvent implements LocationEvent {
+  const GeocodeAddressEvent({required this.latitude, required this.longitude});
+  
 
-  @override
-  String toString() {
-    return 'LocationEvent.geocodeAddress(latitude: $latitude, longitude: $longitude)';
-  }
+ final  double latitude;
+ final  double longitude;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GeocodeAddressEventImpl &&
-            (identical(other.latitude, latitude) ||
-                other.latitude == latitude) &&
-            (identical(other.longitude, longitude) ||
-                other.longitude == longitude));
-  }
+/// Create a copy of LocationEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GeocodeAddressEventCopyWith<GeocodeAddressEvent> get copyWith => _$GeocodeAddressEventCopyWithImpl<GeocodeAddressEvent>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, latitude, longitude);
 
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GeocodeAddressEventImplCopyWith<_$GeocodeAddressEventImpl> get copyWith =>
-      __$$GeocodeAddressEventImplCopyWithImpl<_$GeocodeAddressEventImpl>(
-          this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() getCurrentLocation,
-    required TResult Function(mp.Position position) updateMapPosition,
-    required TResult Function(double latitude, double longitude) geocodeAddress,
-    required TResult Function() requestPermission,
-    required TResult Function() checkServiceStatus,
-  }) {
-    return geocodeAddress(latitude, longitude);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? getCurrentLocation,
-    TResult? Function(mp.Position position)? updateMapPosition,
-    TResult? Function(double latitude, double longitude)? geocodeAddress,
-    TResult? Function()? requestPermission,
-    TResult? Function()? checkServiceStatus,
-  }) {
-    return geocodeAddress?.call(latitude, longitude);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? getCurrentLocation,
-    TResult Function(mp.Position position)? updateMapPosition,
-    TResult Function(double latitude, double longitude)? geocodeAddress,
-    TResult Function()? requestPermission,
-    TResult Function()? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (geocodeAddress != null) {
-      return geocodeAddress(latitude, longitude);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetCurrentLocationEvent value) getCurrentLocation,
-    required TResult Function(UpdateMapPositionEvent value) updateMapPosition,
-    required TResult Function(GeocodeAddressEvent value) geocodeAddress,
-    required TResult Function(RequestPermissionEvent value) requestPermission,
-    required TResult Function(CheckServiceStatusEvent value) checkServiceStatus,
-  }) {
-    return geocodeAddress(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult? Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult? Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult? Function(RequestPermissionEvent value)? requestPermission,
-    TResult? Function(CheckServiceStatusEvent value)? checkServiceStatus,
-  }) {
-    return geocodeAddress?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult Function(RequestPermissionEvent value)? requestPermission,
-    TResult Function(CheckServiceStatusEvent value)? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (geocodeAddress != null) {
-      return geocodeAddress(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GeocodeAddressEvent&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude));
 }
 
-abstract class GeocodeAddressEvent implements LocationEvent {
-  const factory GeocodeAddressEvent(
-      {required final double latitude,
-      required final double longitude}) = _$GeocodeAddressEventImpl;
 
-  double get latitude;
-  double get longitude;
-  @JsonKey(ignore: true)
-  _$$GeocodeAddressEventImplCopyWith<_$GeocodeAddressEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+int get hashCode => Object.hash(runtimeType,latitude,longitude);
+
+@override
+String toString() {
+  return 'LocationEvent.geocodeAddress(latitude: $latitude, longitude: $longitude)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$RequestPermissionEventImplCopyWith<$Res> {
-  factory _$$RequestPermissionEventImplCopyWith(
-          _$RequestPermissionEventImpl value,
-          $Res Function(_$RequestPermissionEventImpl) then) =
-      __$$RequestPermissionEventImplCopyWithImpl<$Res>;
+abstract mixin class $GeocodeAddressEventCopyWith<$Res> implements $LocationEventCopyWith<$Res> {
+  factory $GeocodeAddressEventCopyWith(GeocodeAddressEvent value, $Res Function(GeocodeAddressEvent) _then) = _$GeocodeAddressEventCopyWithImpl;
+@useResult
+$Res call({
+ double latitude, double longitude
+});
+
+
+
+
+}
+/// @nodoc
+class _$GeocodeAddressEventCopyWithImpl<$Res>
+    implements $GeocodeAddressEventCopyWith<$Res> {
+  _$GeocodeAddressEventCopyWithImpl(this._self, this._then);
+
+  final GeocodeAddressEvent _self;
+  final $Res Function(GeocodeAddressEvent) _then;
+
+/// Create a copy of LocationEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? latitude = null,Object? longitude = null,}) {
+  return _then(GeocodeAddressEvent(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
 }
 
-/// @nodoc
-class __$$RequestPermissionEventImplCopyWithImpl<$Res>
-    extends _$LocationEventCopyWithImpl<$Res, _$RequestPermissionEventImpl>
-    implements _$$RequestPermissionEventImplCopyWith<$Res> {
-  __$$RequestPermissionEventImplCopyWithImpl(
-      _$RequestPermissionEventImpl _value,
-      $Res Function(_$RequestPermissionEventImpl) _then)
-      : super(_value, _then);
+
 }
 
 /// @nodoc
 
-class _$RequestPermissionEventImpl implements RequestPermissionEvent {
-  const _$RequestPermissionEventImpl();
 
-  @override
-  String toString() {
-    return 'LocationEvent.requestPermission()';
-  }
+class RequestPermissionEvent implements LocationEvent {
+  const RequestPermissionEvent();
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RequestPermissionEventImpl);
-  }
 
-  @override
-  int get hashCode => runtimeType.hashCode;
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() getCurrentLocation,
-    required TResult Function(mp.Position position) updateMapPosition,
-    required TResult Function(double latitude, double longitude) geocodeAddress,
-    required TResult Function() requestPermission,
-    required TResult Function() checkServiceStatus,
-  }) {
-    return requestPermission();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? getCurrentLocation,
-    TResult? Function(mp.Position position)? updateMapPosition,
-    TResult? Function(double latitude, double longitude)? geocodeAddress,
-    TResult? Function()? requestPermission,
-    TResult? Function()? checkServiceStatus,
-  }) {
-    return requestPermission?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? getCurrentLocation,
-    TResult Function(mp.Position position)? updateMapPosition,
-    TResult Function(double latitude, double longitude)? geocodeAddress,
-    TResult Function()? requestPermission,
-    TResult Function()? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (requestPermission != null) {
-      return requestPermission();
-    }
-    return orElse();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetCurrentLocationEvent value) getCurrentLocation,
-    required TResult Function(UpdateMapPositionEvent value) updateMapPosition,
-    required TResult Function(GeocodeAddressEvent value) geocodeAddress,
-    required TResult Function(RequestPermissionEvent value) requestPermission,
-    required TResult Function(CheckServiceStatusEvent value) checkServiceStatus,
-  }) {
-    return requestPermission(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult? Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult? Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult? Function(RequestPermissionEvent value)? requestPermission,
-    TResult? Function(CheckServiceStatusEvent value)? checkServiceStatus,
-  }) {
-    return requestPermission?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult Function(RequestPermissionEvent value)? requestPermission,
-    TResult Function(CheckServiceStatusEvent value)? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (requestPermission != null) {
-      return requestPermission(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RequestPermissionEvent);
 }
 
-abstract class RequestPermissionEvent implements LocationEvent {
-  const factory RequestPermissionEvent() = _$RequestPermissionEventImpl;
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'LocationEvent.requestPermission()';
 }
 
-/// @nodoc
-abstract class _$$CheckServiceStatusEventImplCopyWith<$Res> {
-  factory _$$CheckServiceStatusEventImplCopyWith(
-          _$CheckServiceStatusEventImpl value,
-          $Res Function(_$CheckServiceStatusEventImpl) then) =
-      __$$CheckServiceStatusEventImplCopyWithImpl<$Res>;
+
 }
 
-/// @nodoc
-class __$$CheckServiceStatusEventImplCopyWithImpl<$Res>
-    extends _$LocationEventCopyWithImpl<$Res, _$CheckServiceStatusEventImpl>
-    implements _$$CheckServiceStatusEventImplCopyWith<$Res> {
-  __$$CheckServiceStatusEventImplCopyWithImpl(
-      _$CheckServiceStatusEventImpl _value,
-      $Res Function(_$CheckServiceStatusEventImpl) _then)
-      : super(_value, _then);
-}
+
+
 
 /// @nodoc
 
-class _$CheckServiceStatusEventImpl implements CheckServiceStatusEvent {
-  const _$CheckServiceStatusEventImpl();
 
-  @override
-  String toString() {
-    return 'LocationEvent.checkServiceStatus()';
-  }
+class CheckServiceStatusEvent implements LocationEvent {
+  const CheckServiceStatusEvent();
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CheckServiceStatusEventImpl);
-  }
 
-  @override
-  int get hashCode => runtimeType.hashCode;
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() getCurrentLocation,
-    required TResult Function(mp.Position position) updateMapPosition,
-    required TResult Function(double latitude, double longitude) geocodeAddress,
-    required TResult Function() requestPermission,
-    required TResult Function() checkServiceStatus,
-  }) {
-    return checkServiceStatus();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? getCurrentLocation,
-    TResult? Function(mp.Position position)? updateMapPosition,
-    TResult? Function(double latitude, double longitude)? geocodeAddress,
-    TResult? Function()? requestPermission,
-    TResult? Function()? checkServiceStatus,
-  }) {
-    return checkServiceStatus?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? getCurrentLocation,
-    TResult Function(mp.Position position)? updateMapPosition,
-    TResult Function(double latitude, double longitude)? geocodeAddress,
-    TResult Function()? requestPermission,
-    TResult Function()? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (checkServiceStatus != null) {
-      return checkServiceStatus();
-    }
-    return orElse();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetCurrentLocationEvent value) getCurrentLocation,
-    required TResult Function(UpdateMapPositionEvent value) updateMapPosition,
-    required TResult Function(GeocodeAddressEvent value) geocodeAddress,
-    required TResult Function(RequestPermissionEvent value) requestPermission,
-    required TResult Function(CheckServiceStatusEvent value) checkServiceStatus,
-  }) {
-    return checkServiceStatus(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult? Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult? Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult? Function(RequestPermissionEvent value)? requestPermission,
-    TResult? Function(CheckServiceStatusEvent value)? checkServiceStatus,
-  }) {
-    return checkServiceStatus?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetCurrentLocationEvent value)? getCurrentLocation,
-    TResult Function(UpdateMapPositionEvent value)? updateMapPosition,
-    TResult Function(GeocodeAddressEvent value)? geocodeAddress,
-    TResult Function(RequestPermissionEvent value)? requestPermission,
-    TResult Function(CheckServiceStatusEvent value)? checkServiceStatus,
-    required TResult orElse(),
-  }) {
-    if (checkServiceStatus != null) {
-      return checkServiceStatus(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckServiceStatusEvent);
 }
 
-abstract class CheckServiceStatusEvent implements LocationEvent {
-  const factory CheckServiceStatusEvent() = _$CheckServiceStatusEventImpl;
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'LocationEvent.checkServiceStatus()';
 }
+
+
+}
+
+
+
+
+// dart format on

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/core.dart';
+import '../../../profile/screens/others_profile_screen.dart';
 
 class VoteListBottomSheet extends StatefulWidget {
   final String reportId;
@@ -77,7 +78,7 @@ class _VoteListBottomSheetState extends State<VoteListBottomSheet>
           final profileResponse =
               await supabase
                   .from('profiles')
-                  .select('user_id, first_name, last_name')
+                  .select('*')
                   .eq('user_id', userId)
                   .maybeSingle();
 
@@ -103,6 +104,7 @@ class _VoteListBottomSheetState extends State<VoteListBottomSheet>
             'created_at': vote['created_at'],
             'display_name': displayName,
             'relationship': relationship,
+            'profile': profileResponse,
           });
         } catch (profileError) {
           AppLogger.warning(
@@ -374,36 +376,59 @@ class _VoteListBottomSheetState extends State<VoteListBottomSheet>
     final voteType = voter['vote_type'];
     final buttonColor =
         voteType == 'agree' ? Colors.transparent : const Color(0xFF4e485b);
-
     final iconData = voteType == 'agree' ? Icons.thumb_up : Icons.thumb_down;
+    final profile = voter['profile'] as Map<String, dynamic>?;
+    final currentUserId = Supabase.instance.client.auth.currentUser?.id;
+    final voterId = voter['user_id'] as String?;
+    final isCurrentUser = voterId != null && voterId == currentUserId;
+
+    void navigateToProfile() {
+      if (isCurrentUser || profile == null) return;
+      Navigator.push(
+        context,
+        AppAnimations.fadeSlideTransition(
+          OthersProfileScreen(friendData: profile),
+          begin: const Offset(0.3, 0.0),
+        ),
+      );
+    }
 
     return Container(
       margin: EdgeInsets.only(bottom: UIUtils.spacing20),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  voter['display_name'] ?? 'Full Name',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: UIUtils.responsiveFontSize(12),
-                    fontFamily: 'Nunito',
-                    fontWeight: FontWeight.w700,
+            child: GestureDetector(
+              onTap: (!isCurrentUser && profile != null) ? navigateToProfile : null,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    voter['display_name'] ?? 'Full Name',
+                    style: TextStyle(
+                      color: (!isCurrentUser && profile != null)
+                          ? const Color(0xFFc9a8ff)
+                          : Colors.white,
+                      fontSize: UIUtils.responsiveFontSize(12),
+                      fontFamily: 'Nunito',
+                      fontWeight: FontWeight.w700,
+                      decoration: (!isCurrentUser && profile != null)
+                          ? TextDecoration.underline
+                          : null,
+                      decorationColor: const Color(0xFFc9a8ff),
+                    ),
                   ),
-                ),
-                UIUtils.verticalSpace4,
-                Text(
-                  voter['relationship'] ?? 'My friend',
-                  style: TextStyle(
-                    color: const Color(0xFF9E9E9E),
-                    fontSize: UIUtils.responsiveFontSize(10),
-                    fontWeight: FontWeight.w400,
+                  UIUtils.verticalSpace4,
+                  Text(
+                    voter['relationship'] ?? 'My friend',
+                    style: TextStyle(
+                      color: const Color(0xFF9E9E9E),
+                      fontSize: UIUtils.responsiveFontSize(10),
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
 

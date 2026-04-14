@@ -6,22 +6,24 @@ part of 'reports_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ReportsStateImpl _$$ReportsStateImplFromJson(Map<String, dynamic> json) =>
-    _$ReportsStateImpl(
-      reports: (json['reports'] as List<dynamic>?)
+_ReportsState _$ReportsStateFromJson(Map<String, dynamic> json) =>
+    _ReportsState(
+      reports:
+          (json['reports'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
       isLoading: json['isLoading'] as bool? ?? false,
       isRefreshing: json['isRefreshing'] as bool? ?? false,
       error: json['error'] as String? ?? null,
-      lastUpdated: json['lastUpdated'] == null
-          ? null
-          : DateTime.parse(json['lastUpdated'] as String),
+      lastUpdated:
+          json['lastUpdated'] == null
+              ? null
+              : DateTime.parse(json['lastUpdated'] as String),
       filters: json['filters'] as Map<String, dynamic>? ?? const {},
     );
 
-Map<String, dynamic> _$$ReportsStateImplToJson(_$ReportsStateImpl instance) =>
+Map<String, dynamic> _$ReportsStateToJson(_ReportsState instance) =>
     <String, dynamic>{
       'reports': instance.reports,
       'isLoading': instance.isLoading,

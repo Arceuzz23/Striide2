@@ -121,14 +121,20 @@ class _StatsWidgetState extends State<StatsWidget> with WidgetsBindingObserver {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               GestureDetector(
-                onTap:
-                    () => Navigator.push(
-                      context,
-                      AppAnimations.slideTransition(
-                        const FriendsScreen(),
-                        begin: const Offset(1.0, 0.0),
-                      ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    AppAnimations.slideTransition(
+                      const FriendsScreen(),
+                      begin: const Offset(1.0, 0.0),
                     ),
+                  ).then((_) {
+                    if (mounted) {
+                      _loadLiveFriendsCount();
+                      _checkForNewFriendRequests();
+                    }
+                  });
+                },
                 child: Row(
                   children: [
                     Text(
