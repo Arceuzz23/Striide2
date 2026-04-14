@@ -85,12 +85,14 @@ class _MapLocationPickerState extends State<MapLocationPicker> {
       return;
     }
 
-    // Launch the search delegate
-    final result = await showSearch<PlaceSuggestion?>(
-      context: context,
-      delegate: PlaceSearchDelegate(
-        userLat: userLocation.latitude,
-        userLng: userLocation.longitude,
+    // Launch the search page
+    final result = await Navigator.of(context).push<PlaceSuggestion?>(
+      MaterialPageRoute(
+        builder: (_) => PlaceSearchPage(
+          userLat: userLocation!.latitude,
+          userLng: userLocation.longitude,
+          history: List.unmodifiable(_searchHistory),
+        ),
       ),
     );
 

@@ -63,6 +63,21 @@ class MyApp extends ConsumerStatefulWidget {
 
 class _MyAppState extends ConsumerState<MyApp> {
   @override
+  void initState() {
+    super.initState();
+    // Run once after the first frame so that the widget tree + router are ready.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      InviteHandler.setContext(context);
+      // Reading the provider here triggers FriendsNotifier.build() which
+      // loads the data automatically. We deliberately do NOT call
+      // refreshFriends() manually — doing so from builder (which fires on
+      // every rebuild) was causing concurrent calls on a disposed ref.
+      ref.read(friendsProvider);
+    });
+  }
+
+  @override
   void dispose() {
     super.dispose();
   }
@@ -80,29 +95,6 @@ class _MyAppState extends ConsumerState<MyApp> {
           themeMode: ThemeMode.light,
           routerConfig: AppRouter.router,
           builder: (context, child) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              InviteHandler.setContext(context);
-
-              // Initialize friends provider to load friend requests
-              try {
-                final friendsNotifier = ref.read(
-                  friendsProvider.notifier,
-                );
-
-                // Trigger initial load of friends data
-                Future.microtask(() async {
-                  try {
-                    await friendsNotifier.refreshFriends();
-                  } catch (e) {
-                    AppLogger.error(
-                      'Failed to load friends data on startup: $e',
-                    );
-                  }
-                });
-              } catch (e) {
-                AppLogger.error('Failed to initialize friends provider: $e');
-              }
-            });
             return child ?? const SizedBox.shrink();
           },
         );

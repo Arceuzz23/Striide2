@@ -1,190 +1,395 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../models/place_suggestion.dart';
 import '../models/search_box_suggestion.dart';
 import '../services/mapbox_geocoding_service.dart';
 
-/// A [SearchDelegate] that implements the Mapbox Search Box API interactive
-/// search pattern:
+/// A full-screen search page for Mapbox Search Box that correctly handles:
+///   - Debounced live suggestions (350 ms) so the spinner only appears once
+///     the user pauses typing, not on every keystroke.
+///   - Inline per-tile loading instead of a blocking dialog overlay, so the
+///     UI stays responsive and the spinner disappears as soon as the screen
+///     closes.
+///   - Proper async/mounted guards so dialogs are never left orphaned.
+///   - Search history shown when the query is empty.
 ///
-///   1. As the user types, [buildSuggestions] calls `/suggest` to get
-///      [SearchBoxSuggestion] objects (no coordinates).
-///   2. When the user taps a result, `/retrieve` is called with the
-///      suggestion's [mapboxId] to get the full [PlaceSuggestion] with
-///      coordinates, then [close] is called with that result.
-///
-/// This matches the session-billing model described in:
-/// https://docs.mapbox.com/api/search/search-box/#session-billing
-class PlaceSearchDelegate extends SearchDelegate<PlaceSuggestion?> {
+/// Usage:
+///   ```dart
+///   final result = await Navigator.push<PlaceSuggestion?>(
+///     context,
+///     MaterialPageRoute(
+///       builder: (_) => PlaceSearchPage(
+///         userLat: lat,
+///         userLng: lng,
+///         history: _searchHistory,
+///       ),
+///     ),
+///   );
+///   ```
+class PlaceSearchPage extends StatefulWidget {
   final double userLat;
   final double userLng;
-
-  /// Optional search history shown when the query is empty.
   final List<PlaceSuggestion> history;
 
-  final MapboxGeocodingService _service;
-
-  PlaceSearchDelegate({
+  const PlaceSearchPage({
+    super.key,
     required this.userLat,
     required this.userLng,
     this.history = const <PlaceSuggestion>[],
-  }) : _service = MapboxGeocodingService() {
-    // Start a fresh billing session whenever the search UI opens.
+  });
+
+  @override
+  State<PlaceSearchPage> createState() => _PlaceSearchPageState();
+}
+
+class _PlaceSearchPageState extends State<PlaceSearchPage> {
+  final TextEditingController _controller = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+  final MapboxGeocodingService _service = MapboxGeocodingService();
+
+  Timer? _debounce;
+  List<SearchBoxSuggestion> _suggestions = [];
+  bool _isSearching = false;
+
+  /// mapboxId of the tile currently being retrieved, or null.
+  String? _loadingId;
+
+  String _lastQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
     _service.refreshSession();
+    _controller.addListener(_onQueryChanged);
+    // Auto-focus so the keyboard appears immediately.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focusNode.requestFocus();
+    });
   }
 
-  // ─── SearchDelegate overrides ─────────────────────────────────────────────
-
   @override
-  String get searchFieldLabel => 'Search places';
+  void dispose() {
+    _debounce?.cancel();
+    _controller.removeListener(_onQueryChanged);
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
 
-  @override
-  TextStyle get searchFieldStyle => const TextStyle(
-        fontSize: 16,
-        fontFamily: 'SF Pro Text',
-        color: Colors.black,
-        fontWeight: FontWeight.w400,
+  // ─── Query / debounce logic ───────────────────────────────────────────────
+
+  void _onQueryChanged() {
+    final q = _controller.text.trim();
+    if (q == _lastQuery) return;
+    _lastQuery = q;
+
+    _debounce?.cancel();
+
+    if (q.length < 2) {
+      setState(() {
+        _suggestions = [];
+        _isSearching = false;
+      });
+      return;
+    }
+
+    setState(() => _isSearching = true);
+
+    _debounce = Timer(const Duration(milliseconds: 350), () async {
+      if (!mounted) return;
+      try {
+        final results = await _service.suggest(
+          query: q,
+          userLat: widget.userLat,
+          userLng: widget.userLng,
+          limit: 10,
+        );
+        // Discard stale responses if query has changed since we fired.
+        if (!mounted || _controller.text.trim() != q) return;
+        setState(() {
+          _suggestions = results;
+          _isSearching = false;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _suggestions = [];
+          _isSearching = false;
+        });
+      }
+    });
+  }
+
+  // ─── Tap handlers ─────────────────────────────────────────────────────────
+
+  Future<void> _onSuggestionTapped(SearchBoxSuggestion suggestion) async {
+    if (_loadingId != null) return; // prevent double-tap while loading
+
+    setState(() => _loadingId = suggestion.mapboxId);
+
+    try {
+      final place = await _service.retrieve(
+        mapboxId: suggestion.mapboxId,
+        userLat: widget.userLat,
+        userLng: widget.userLng,
       );
 
-  @override
-  ThemeData appBarTheme(BuildContext context) {
-    return Theme.of(context).copyWith(
-      appBarTheme: AppBarTheme(
-        backgroundColor: Colors.white,
-        elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.1),
-        surfaceTintColor: Colors.white,
-        iconTheme:
-            const IconThemeData(color: Colors.black87, size: 24),
-      ),
-      inputDecorationTheme: const InputDecorationTheme(
-        border: InputBorder.none,
-        hintStyle: TextStyle(
-          color: Colors.grey,
-          fontSize: 16,
-          fontWeight: FontWeight.w400,
+      if (!mounted) return;
+
+      if (place != null) {
+        Navigator.of(context).pop(place);
+      } else {
+        setState(() => _loadingId = null);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not load place details. Please try again.'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loadingId = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not load place details. Please try again.'),
+          duration: Duration(seconds: 2),
         ),
-        contentPadding:
-            EdgeInsets.symmetric(horizontal: 0, vertical: 8),
-      ),
-    );
+      );
+    }
   }
 
+  void _onHistoryTapped(PlaceSuggestion place) {
+    Navigator.of(context).pop(place);
+  }
+
+  void _clearQuery() {
+    _controller.clear();
+    setState(() {
+      _suggestions = [];
+      _isSearching = false;
+    });
+    _focusNode.requestFocus();
+  }
+
+  // ─── Build ─────────────────────────────────────────────────────────────────
+
   @override
-  List<Widget>? buildActions(BuildContext context) {
-    if (query.isNotEmpty) {
-      return [
-        IconButton(
-          icon: const Icon(Icons.clear, size: 22),
-          onPressed: () {
-            query = '';
-            showSuggestions(context);
-          },
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 1,
+        shadowColor: Colors.black.withOpacity(0.08),
+        surfaceTintColor: Colors.white,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, size: 20, color: Colors.black87),
+          onPressed: () => Navigator.of(context).pop(null),
           padding: const EdgeInsets.all(12),
         ),
-      ];
-    }
-    return [
-      IconButton(
-        icon: const Icon(Icons.close, size: 22),
-        onPressed: () => close(context, null),
-        padding: const EdgeInsets.all(12),
+        title: TextField(
+          controller: _controller,
+          focusNode: _focusNode,
+          style: const TextStyle(
+            fontSize: 16,
+            fontFamily: 'SF Pro Text',
+            color: Colors.black,
+            fontWeight: FontWeight.w400,
+          ),
+          decoration: InputDecoration(
+            hintText: 'Search places',
+            hintStyle: TextStyle(
+              color: Colors.grey,
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+            ),
+            border: OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 0.5),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 0.5),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 0.5),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          ),
+          textInputAction: TextInputAction.search,
+        ),
+        actions: [
+          if (_controller.text.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.clear, size: 22, color: Colors.black87),
+              onPressed: _clearQuery,
+              padding: const EdgeInsets.all(12),
+            )
+          else
+            IconButton(
+              icon: const Icon(Icons.close, size: 22, color: Colors.black87),
+              onPressed: () => Navigator.of(context).pop(null),
+              padding: const EdgeInsets.all(12),
+            ),
+        ],
       ),
-    ];
-  }
-
-  @override
-  Widget? buildLeading(BuildContext context) {
-    return IconButton(
-      icon: const Icon(Icons.arrow_back_ios, size: 20),
-      onPressed: () => close(context, null),
-      padding: const EdgeInsets.all(12),
+      body: _buildBody(),
     );
   }
 
-  /// Called when the user submits the query (keyboard action / enter).
-  /// Triggers /suggest and shows results.
-  @override
-  Widget buildResults(BuildContext context) {
-    if (query.trim().isEmpty) return _buildEmptyState();
+  Widget _buildBody() {
+    final query = _controller.text.trim();
 
-    return FutureBuilder<List<SearchBoxSuggestion>>(
-      future: _service
-          .suggest(
-            query: query,
-            userLat: userLat,
-            userLng: userLng,
-            limit: 10,
-          )
-          .catchError((Object e) {
-        debugPrint('[SearchBox] suggest error: $e');
-        return <SearchBoxSuggestion>[];
-      }),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildLoadingState();
-        }
-        if (snapshot.hasError) return _buildErrorState();
-        final results = snapshot.data ?? [];
-        if (results.isEmpty) return _buildNoResultsState();
-        return _buildSuggestionList(context, results);
-      },
-    );
-  }
-
-  /// Called on every keystroke to provide live autocomplete via /suggest.
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    if (query.trim().isEmpty) {
-      return history.isNotEmpty
-          ? _buildHistoryList(context)
-          : _buildEmptyState();
+    // Show history when query is empty.
+    if (query.isEmpty) {
+      return widget.history.isNotEmpty
+          ? _buildHistoryList()
+          : const SizedBox.shrink();
     }
 
-    if (query.trim().length < 2) return _buildEmptyState();
+    // Don't show anything for very short queries.
+    if (query.length < 2) return const SizedBox.shrink();
 
-    return FutureBuilder<List<SearchBoxSuggestion>>(
-      future: _service
-          .suggest(
-            query: query,
-            userLat: userLat,
-            userLng: userLng,
-            limit: 10,
-          )
-          .catchError((Object e) {
-        debugPrint('[SearchBox] suggest error: $e');
-        return <SearchBoxSuggestion>[];
-      }),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildLoadingState();
-        }
-        if (snapshot.hasError) return _buildErrorState();
-        final results = snapshot.data ?? [];
-        if (results.isEmpty) return _buildNoResultsState();
-        return _buildSuggestionList(context, results);
-      },
-    );
-  }
+    // Loading spinner shown once after the debounce fires.
+    if (_isSearching) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: CircularProgressIndicator(
+            valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1A1A1A)),
+            strokeWidth: 2,
+          ),
+        ),
+      );
+    }
 
-  // ─── List builders ────────────────────────────────────────────────────────
+    if (_suggestions.isEmpty) return _buildNoResults();
 
-  Widget _buildSuggestionList(
-      BuildContext context, List<SearchBoxSuggestion> items) {
     return ListView.builder(
       padding: EdgeInsets.zero,
-      itemCount: items.length,
-      itemBuilder: (ctx, i) => _buildSuggestionTile(ctx, items[i]),
+      itemCount: _suggestions.length,
+      itemBuilder: (ctx, i) => _buildSuggestionTile(_suggestions[i]),
     );
   }
 
-  Widget _buildHistoryList(BuildContext context) {
+  // ─── List tiles ───────────────────────────────────────────────────────────
+
+  Widget _buildSuggestionTile(SearchBoxSuggestion suggestion) {
+    final isLoading = _loadingId == suggestion.mapboxId;
+    // Dim all other tiles while one is loading.
+    final isDisabled = _loadingId != null && !isLoading;
+
+    return InkWell(
+      onTap: isDisabled || isLoading ? null : () => _onSuggestionTapped(suggestion),
+      child: Opacity(
+        opacity: isDisabled ? 0.45 : 1.0,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border(
+              bottom: BorderSide(color: Colors.grey[200]!, width: 0.5),
+            ),
+          ),
+          child: Row(
+            children: [
+              _MakiIconWidget(
+                maki: suggestion.maki,
+                featureType: suggestion.featureType,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      suggestion.displayName,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF1A1A1A),
+                        height: 1.3,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (suggestion.placeFormatted.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        suggestion.placeFormatted,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
+                          height: 1.3,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                    if (suggestion.isPoi &&
+                        suggestion.poiCategory.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        suggestion.poiCategory.first
+                            .replaceAll('_', ' ')
+                            .toLowerCase(),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey[500],
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Right-side: spinner while retrieving, else distance + arrow.
+              if (isLoading)
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    valueColor:
+                        AlwaysStoppedAnimation<Color>(Color(0xFF1A1A1A)),
+                    strokeWidth: 2,
+                  ),
+                )
+              else
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (suggestion.distance != null)
+                      Text(
+                        _formatDistance(suggestion.distance!),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey[500],
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Icon(Icons.north_east, size: 14, color: Colors.grey[400]),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHistoryList() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Text(
             'Recent',
             style: TextStyle(
@@ -198,119 +403,19 @@ class PlaceSearchDelegate extends SearchDelegate<PlaceSuggestion?> {
         Expanded(
           child: ListView.builder(
             padding: EdgeInsets.zero,
-            itemCount: history.length,
-            itemBuilder: (ctx, i) =>
-                _buildHistoryTile(ctx, history[i]),
+            itemCount: widget.history.length,
+            itemBuilder: (ctx, i) => _buildHistoryTile(widget.history[i]),
           ),
         ),
       ],
     );
   }
 
-  // ─── Individual tiles ─────────────────────────────────────────────────────
-
-  /// Suggestion tile from /suggest. Tapping calls /retrieve and closes.
-  Widget _buildSuggestionTile(
-      BuildContext context, SearchBoxSuggestion suggestion) {
+  Widget _buildHistoryTile(PlaceSuggestion place) {
     return InkWell(
-      onTap: () => _onSuggestionTapped(context, suggestion),
+      onTap: () => _onHistoryTapped(place),
       child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(
-            bottom: BorderSide(color: Colors.grey[200]!, width: 0.5),
-          ),
-        ),
-        child: Row(
-          children: [
-            _MakiIconWidget(
-              maki: suggestion.maki,
-              featureType: suggestion.featureType,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    suggestion.displayName,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF1A1A1A),
-                      height: 1.3,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (suggestion.placeFormatted.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      suggestion.placeFormatted,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey[600],
-                        height: 1.3,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                  if (suggestion.isPoi &&
-                      suggestion.poiCategory.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      suggestion.poiCategory.first
-                          .replaceAll('_', ' ')
-                          .toLowerCase(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey[500],
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (suggestion.distance != null)
-                  Text(
-                    _formatDistance(suggestion.distance!),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[500],
-                    ),
-                  ),
-                const SizedBox(height: 4),
-                Icon(
-                  Icons.north_east,
-                  size: 14,
-                  color: Colors.grey[400],
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// History tile (already has coordinates — no retrieve needed).
-  Widget _buildHistoryTile(
-      BuildContext context, PlaceSuggestion place) {
-    return InkWell(
-      onTap: () => close(context, place),
-      child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(color: Colors.grey[200]!, width: 0.5),
@@ -325,11 +430,7 @@ class PlaceSearchDelegate extends SearchDelegate<PlaceSuggestion?> {
                 color: Colors.grey[100],
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                Icons.history,
-                color: Colors.grey[500],
-                size: 20,
-              ),
+              child: Icon(Icons.history, color: Colors.grey[500], size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -351,10 +452,7 @@ class PlaceSearchDelegate extends SearchDelegate<PlaceSuggestion?> {
                     const SizedBox(height: 3),
                     Text(
                       place.subtitle,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey[500],
-                      ),
+                      style: TextStyle(fontSize: 13, color: Colors.grey[500]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -369,66 +467,7 @@ class PlaceSearchDelegate extends SearchDelegate<PlaceSuggestion?> {
     );
   }
 
-  // ─── Tap handler (the /retrieve call) ────────────────────────────────────
-
-  Future<void> _onSuggestionTapped(
-      BuildContext context, SearchBoxSuggestion suggestion) async {
-    // Show a non-dismissible loading overlay while /retrieve runs.
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => const Center(
-        child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1A1A1A)),
-          strokeWidth: 2.5,
-        ),
-      ),
-    );
-
-    try {
-      final place = await _service.retrieve(
-        mapboxId: suggestion.mapboxId,
-        userLat: userLat,
-        userLng: userLng,
-      );
-
-      if (!context.mounted) return;
-      Navigator.of(context).pop(); // dismiss loading
-
-      if (place != null) {
-        close(context, place);
-      }
-    } catch (e) {
-      debugPrint('[SearchBox] retrieve error: $e');
-      if (!context.mounted) return;
-      Navigator.of(context).pop(); // dismiss loading
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not load place details. Please try again.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-    }
-  }
-
-  // ─── State widgets ────────────────────────────────────────────────────────
-
-  Widget _buildLoadingState() {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(32),
-        child: CircularProgressIndicator(
-          valueColor:
-              AlwaysStoppedAnimation<Color>(Color(0xFF1A1A1A)),
-          strokeWidth: 2,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState() => const SizedBox.shrink();
-
-  Widget _buildNoResultsState() {
+  Widget _buildNoResults() {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -448,23 +487,9 @@ class PlaceSearchDelegate extends SearchDelegate<PlaceSuggestion?> {
             const SizedBox(height: 8),
             Text(
               'Try a different search term',
-              style:
-                  TextStyle(fontSize: 14, color: Colors.grey[500]),
+              style: TextStyle(fontSize: 14, color: Colors.grey[500]),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildErrorState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Text(
-          'Search unavailable. Please check your connection.',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 15, color: Colors.grey[600]),
         ),
       ),
     );
@@ -516,148 +541,93 @@ class _MakiIconWidget extends StatelessWidget {
         key.contains('cafe') ||
         key.contains('bakery') ||
         key.contains('fast_food')) {
-      return _IconData(
-        Icons.restaurant,
-        bg: const Color(0xFFFFF3E0),
-        fg: const Color(0xFFE65100),
-      );
+      return _IconData(Icons.restaurant,
+          bg: const Color(0xFFFFF3E0), fg: const Color(0xFFE65100));
     }
-
     if (key.contains('bar') ||
         key.contains('nightlife') ||
         key.contains('winery') ||
         key.contains('brewery')) {
-      return _IconData(
-        Icons.local_bar,
-        bg: const Color(0xFFF3E5F5),
-        fg: const Color(0xFF7B1FA2),
-      );
+      return _IconData(Icons.local_bar,
+          bg: const Color(0xFFF3E5F5), fg: const Color(0xFF7B1FA2));
     }
-
     if (key.contains('hospital') ||
         key.contains('clinic') ||
         key.contains('medical') ||
         key.contains('pharmacy') ||
         key.contains('health')) {
-      return _IconData(
-        Icons.local_hospital,
-        bg: const Color(0xFFFFEBEE),
-        fg: const Color(0xFFC62828),
-      );
+      return _IconData(Icons.local_hospital,
+          bg: const Color(0xFFFFEBEE), fg: const Color(0xFFC62828));
     }
-
     if (key.contains('school') ||
         key.contains('university') ||
         key.contains('college') ||
         key.contains('education')) {
-      return _IconData(
-        Icons.school,
-        bg: const Color(0xFFE3F2FD),
-        fg: const Color(0xFF1565C0),
-      );
+      return _IconData(Icons.school,
+          bg: const Color(0xFFE3F2FD), fg: const Color(0xFF1565C0));
     }
-
     if (key.contains('bank') ||
         key.contains('atm') ||
         key.contains('finance')) {
-      return _IconData(
-        Icons.account_balance,
-        bg: const Color(0xFFE8F5E9),
-        fg: const Color(0xFF2E7D32),
-      );
+      return _IconData(Icons.account_balance,
+          bg: const Color(0xFFE8F5E9), fg: const Color(0xFF2E7D32));
     }
-
     if (key.contains('gas') ||
         key.contains('fuel') ||
         key.contains('charging')) {
-      return _IconData(
-        Icons.local_gas_station,
-        bg: const Color(0xFFE3F2FD),
-        fg: const Color(0xFF1976D2),
-      );
+      return _IconData(Icons.local_gas_station,
+          bg: const Color(0xFFE3F2FD), fg: const Color(0xFF1976D2));
     }
-
     if (key.contains('shop') ||
         key.contains('shopping') ||
         key.contains('store') ||
         key.contains('market') ||
         key.contains('supermarket')) {
-      return _IconData(
-        Icons.shopping_bag_outlined,
-        bg: const Color(0xFFFCE4EC),
-        fg: const Color(0xFFAD1457),
-      );
+      return _IconData(Icons.shopping_bag_outlined,
+          bg: const Color(0xFFFCE4EC), fg: const Color(0xFFAD1457));
     }
-
     if (key.contains('hotel') ||
         key.contains('lodging') ||
         key.contains('motel') ||
         key.contains('hostel')) {
-      return _IconData(
-        Icons.hotel,
-        bg: const Color(0xFFEDE7F6),
-        fg: const Color(0xFF4527A0),
-      );
+      return _IconData(Icons.hotel,
+          bg: const Color(0xFFEDE7F6), fg: const Color(0xFF4527A0));
     }
-
     if (key.contains('park') ||
         key.contains('garden') ||
         key.contains('nature') ||
         key.contains('forest')) {
-      return _IconData(
-        Icons.park,
-        bg: const Color(0xFFE8F5E9),
-        fg: const Color(0xFF388E3C),
-      );
+      return _IconData(Icons.park,
+          bg: const Color(0xFFE8F5E9), fg: const Color(0xFF388E3C));
     }
-
     if (key.contains('bus') ||
         key.contains('train') ||
         key.contains('transit') ||
         key.contains('airport') ||
         key.contains('station')) {
-      return _IconData(
-        Icons.directions_transit,
-        bg: const Color(0xFFE3F2FD),
-        fg: const Color(0xFF0288D1),
-      );
+      return _IconData(Icons.directions_transit,
+          bg: const Color(0xFFE3F2FD), fg: const Color(0xFF0288D1));
     }
-
     if (key.contains('parking')) {
-      return _IconData(
-        Icons.local_parking,
-        bg: const Color(0xFFE3F2FD),
-        fg: const Color(0xFF1565C0),
-      );
+      return _IconData(Icons.local_parking,
+          bg: const Color(0xFFE3F2FD), fg: const Color(0xFF1565C0));
     }
-
     if (featureType == 'address' || featureType == 'street') {
-      return _IconData(
-        Icons.location_on_outlined,
-        bg: const Color(0xFFF5F5F5),
-        fg: const Color(0xFF616161),
-      );
+      return _IconData(Icons.location_on_outlined,
+          bg: const Color(0xFFF5F5F5), fg: const Color(0xFF616161));
     }
-
     if (featureType == 'place' ||
         featureType == 'region' ||
         featureType == 'country' ||
         featureType == 'locality' ||
         featureType == 'neighborhood' ||
         featureType == 'postcode') {
-      return _IconData(
-        Icons.location_city_outlined,
-        bg: const Color(0xFFF5F5F5),
-        fg: const Color(0xFF757575),
-      );
+      return _IconData(Icons.location_city_outlined,
+          bg: const Color(0xFFF5F5F5), fg: const Color(0xFF757575));
     }
 
-    // Default: generic location pin
-    return _IconData(
-      Icons.place_outlined,
-      bg: const Color(0xFFF5F5F5),
-      fg: const Color(0xFF9E9E9E),
-    );
+    return _IconData(Icons.place_outlined,
+        bg: const Color(0xFFF5F5F5), fg: const Color(0xFF9E9E9E));
   }
 }
 

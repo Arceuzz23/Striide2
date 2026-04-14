@@ -296,7 +296,7 @@ class FriendsNotifier extends _$FriendsNotifier {
   /// Load friend suggestions
   Future<void> loadSuggestions() async {
     final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
-    state = AsyncValue.data(currentState.copyWith(isLoadingSuggestions: true));
+    _trySetState(AsyncValue.data(currentState.copyWith(isLoadingSuggestions: true)));
 
     try {
       final user = ref.read(currentUserProvider);
@@ -306,26 +306,25 @@ class FriendsNotifier extends _$FriendsNotifier {
 
       AppLogger.info('Loading friend suggestions');
 
-      // Get suggestions from service
       final suggestions = await FriendsService.getFriendSuggestions();
 
       AppLogger.success('Friend suggestions loaded successfully');
 
-      state = AsyncValue.data(
+      _trySetState(AsyncValue.data(
         currentState.copyWith(
           suggestions: suggestions,
           isLoadingSuggestions: false,
         ),
-      );
+      ));
     } catch (error) {
       AppLogger.error('Load suggestions failed: $error');
 
-      state = AsyncValue.data(
+      _trySetState(AsyncValue.data(
         currentState.copyWith(
           isLoadingSuggestions: false,
           error: error.toString(),
         ),
-      );
+      ));
     }
   }
 
@@ -344,9 +343,9 @@ class FriendsNotifier extends _$FriendsNotifier {
       AppLogger.success('Mutual friends loaded successfully');
 
       final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
-      state = AsyncValue.data(
+      _trySetState(AsyncValue.data(
         currentState.copyWith(mutualFriends: mutualFriends),
-      );
+      ));
     } catch (error) {
       AppLogger.error('Load mutual friends failed: $error');
       _setError(error.toString());
@@ -380,9 +379,9 @@ class FriendsNotifier extends _$FriendsNotifier {
           userId: relation,
         };
 
-        state = AsyncValue.data(
+        _trySetState(AsyncValue.data(
           currentState.copyWith(relationshipCache: updatedCache),
-        );
+        ));
       }
 
       return relation;
@@ -406,24 +405,32 @@ class FriendsNotifier extends _$FriendsNotifier {
     if (user == null) return;
 
     final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
-    state = AsyncValue.data(
-      currentState.copyWith(isLoading: true, error: null),
-    );
+    _trySetState(AsyncValue.data(currentState.copyWith(isLoading: true, error: null)));
 
     try {
       final updatedState = await _loadFriendsData(user.id);
-      state = AsyncValue.data(updatedState);
+      _trySetState(AsyncValue.data(updatedState));
     } catch (error) {
-      state = AsyncValue.data(
+      _trySetState(AsyncValue.data(
         currentState.copyWith(isLoading: false, error: error.toString()),
-      );
+      ));
     }
   }
 
   /// Helper method to set error
   void _setError(String error) {
     final currentState = state.whenOrNull(data: (v) => v) ?? const FriendsState();
-    state = AsyncValue.data(currentState.copyWith(error: error));
+    _trySetState(AsyncValue.data(currentState.copyWith(error: error)));
+  }
+
+  /// Safely set state, ignoring writes on a disposed notifier.
+  void _trySetState(AsyncValue<FriendsState> value) {
+    try {
+      state = value;
+    } on StateError {
+      // Provider was disposed while an async operation was in-flight.
+      // This is expected during hot-restart or auth state changes; ignore.
+    }
   }
 
   /// Clear error state
