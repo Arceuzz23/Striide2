@@ -351,6 +351,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                           LengthLimitingTextInputFormatter(30),
                         ],
+                        hint: 'Only letters, numbers, . and _ allowed',
                       ),
                     ]),
 
@@ -413,6 +414,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     bool required = false,
     int maxLines = 1,
     List<TextInputFormatter>? inputFormatters,
+    String? hint,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -449,6 +451,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
           ),
         ),
+        if (hint != null) ...[
+          const SizedBox(height: 5),
+          Text(
+            hint,
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.4),
+              fontSize: UIUtils.responsiveFontSize(12),
+              fontFamily: 'Nunito',
+            ),
+          ),
+        ],
       ],
     );
   }

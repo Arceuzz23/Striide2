@@ -24,6 +24,8 @@ class _BioPopupState extends State<BioPopup> {
   late List<String> selectedEmojis;
   late TextEditingController bioController;
 
+  static const List<String> _defaultEmojis = ['🏠', '🎓', '💼', '📍', '🛫'];
+
   final List<String> availableEmojis = [
     '🏠',
     '🎓',
@@ -79,8 +81,12 @@ class _BioPopupState extends State<BioPopup> {
   @override
   void initState() {
     super.initState();
+
+    final initialCount =
+        widget.initialCities.isEmpty ? 3 : widget.initialCities.length;
+
     cityControllers = List.generate(
-      3,
+      initialCount,
       (index) => TextEditingController(
         text:
             widget.initialCities.length > index
@@ -88,10 +94,16 @@ class _BioPopupState extends State<BioPopup> {
                 : '',
       ),
     );
-    selectedEmojis = List.from(widget.initialEmojis);
-    bioController = TextEditingController(text: widget.initialBio);
 
-    // Add listeners to auto-save when text changes
+    selectedEmojis = List.generate(
+      initialCount,
+      (index) =>
+          widget.initialEmojis.length > index
+              ? widget.initialEmojis[index]
+              : _defaultEmojis[index % _defaultEmojis.length],
+    );
+
+    bioController = TextEditingController(text: widget.initialBio);
     _addAutoSaveListeners();
   }
 
@@ -105,12 +117,45 @@ class _BioPopupState extends State<BioPopup> {
   void _autoSave() {
     final cities =
         cityControllers.map((controller) => controller.text).toList();
-    widget.onSave(cities, selectedEmojis, bioController.text);
+    widget.onSave(cities, List.from(selectedEmojis), bioController.text);
   }
 
   void _saveAndClose() {
     _autoSave();
     Navigator.of(context).pop();
+  }
+
+  void _addCity() {
+    setState(() {
+      final newController = TextEditingController();
+      newController.addListener(_autoSave);
+      cityControllers.add(newController);
+      selectedEmojis.add(
+        _defaultEmojis[cityControllers.length % _defaultEmojis.length],
+      );
+    });
+    _autoSave();
+  }
+
+  void _deleteCity(int index) {
+    setState(() {
+      cityControllers[index].removeListener(_autoSave);
+      cityControllers[index].dispose();
+      cityControllers.removeAt(index);
+      selectedEmojis.removeAt(index);
+    });
+    _autoSave();
+  }
+
+  void _onReorder(int oldIndex, int newIndex) {
+    setState(() {
+      if (newIndex > oldIndex) newIndex -= 1;
+      final controller = cityControllers.removeAt(oldIndex);
+      cityControllers.insert(newIndex, controller);
+      final emoji = selectedEmojis.removeAt(oldIndex);
+      selectedEmojis.insert(newIndex, emoji);
+    });
+    _autoSave();
   }
 
   @override
@@ -131,10 +176,10 @@ class _BioPopupState extends State<BioPopup> {
       child: Dialog(
         backgroundColor: Colors.transparent,
         child: GestureDetector(
-          onTap: () {}, // Prevents closing when tapping inside the dialog
+          onTap: () {},
           child: Container(
             constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height * 0.4,
+              maxHeight: MediaQuery.of(context).size.height * 0.65,
             ),
             padding: EdgeInsets.all(UIUtils.spacing20),
             decoration: BoxDecoration(
@@ -145,15 +190,14 @@ class _BioPopupState extends State<BioPopup> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Title
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: UIUtils.spacing16),
+                  padding: EdgeInsets.only(bottom: UIUtils.spacing16),
                   child: Text(
                     "Pick the cities that have been a part of your journey for work, home or more!",
                     style: TextStyle(
                       fontFamily: 'Nunito',
                       fontSize: UIUtils.responsiveFontSize(14),
-                      color: Color(0xFFB8B8B8),
+                      color: const Color(0xFFB8B8B8),
                       fontWeight: FontWeight.w400,
                     ),
                     textAlign: TextAlign.center,
@@ -161,14 +205,71 @@ class _BioPopupState extends State<BioPopup> {
                 ),
 
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  child: ReorderableListView.builder(
+                    shrinkWrap: true,
+                    onReorder: _onReorder,
+                    proxyDecorator: (child, index, animation) => Material(
+                      color: Colors.transparent,
+                      child: child,
+                    ),
+                    itemCount: cityControllers.length,
+                    itemBuilder: (context, index) {
+                      return _buildCityField(index, key: ValueKey(index));
+                    },
+                  ),
+                ),
+
+                UIUtils.verticalSpace(8 * UIUtils.heightMultiplier),
+
+                GestureDetector(
+                  onTap: _addCity,
+                  child: Container(
+                    height: 44 * UIUtils.heightMultiplier,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1f1926),
+                      borderRadius: BorderRadius.circular(UIUtils.spacing4),
+                      border: Border.all(
+                        color: const Color(0xFFefb33e).withOpacity(0.5),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // City input fields
-                        ...List.generate(3, (index) => _buildCityField(index)),
-                        UIUtils.verticalSpace(24 * UIUtils.heightMultiplier),
+                        Icon(
+                          Icons.add,
+                          color: const Color(0xFFefb33e),
+                          size: UIUtils.iconSizeMedium,
+                        ),
+                        UIUtils.horizontalSpace(6 * UIUtils.widthMultiplier),
+                        Text(
+                          'Add City',
+                          style: TextStyle(
+                            color: const Color(0xFFefb33e),
+                            fontSize: UIUtils.responsiveFontSize(14),
+                            fontFamily: 'Nunito',
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ],
+                    ),
+                  ),
+                ),
+
+                UIUtils.verticalSpace(8 * UIUtils.heightMultiplier),
+
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: _saveAndClose,
+                    child: Text(
+                      'Done',
+                      style: TextStyle(
+                        color: const Color(0xFFefb33e),
+                        fontSize: UIUtils.responsiveFontSize(14),
+                        fontFamily: 'Nunito',
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
@@ -180,12 +281,22 @@ class _BioPopupState extends State<BioPopup> {
     );
   }
 
-  Widget _buildCityField(int index) {
+  Widget _buildCityField(int index, {required Key key}) {
     return Padding(
-      padding: EdgeInsets.only(bottom: UIUtils.spacing16),
+      key: key,
+      padding: EdgeInsets.only(bottom: UIUtils.spacing8),
       child: Row(
         children: [
-          // City input field
+          // Drag handle
+          Padding(
+            padding: EdgeInsets.only(right: 6 * UIUtils.widthMultiplier),
+            child: Icon(
+              Icons.drag_handle,
+              color: Colors.white.withOpacity(0.3),
+              size: UIUtils.iconSizeMedium,
+            ),
+          ),
+
           Expanded(
             child: Container(
               height: 50 * UIUtils.heightMultiplier,
@@ -198,7 +309,6 @@ class _BioPopupState extends State<BioPopup> {
                 ),
                 decoration: InputDecoration(
                   fillColor: Colors.transparent,
-
                   hint: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -218,20 +328,14 @@ class _BioPopupState extends State<BioPopup> {
                     ],
                   ),
                   filled: true,
-
                   focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.white),
+                    borderSide: const BorderSide(color: Colors.white),
                     borderRadius: BorderRadius.circular(UIUtils.spacing4),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.white),
+                    borderSide: const BorderSide(color: Colors.white),
                     borderRadius: BorderRadius.circular(UIUtils.spacing4),
                   ),
-                  hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
-                    fontSize: UIUtils.responsiveFontSize(16),
-                  ),
-
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: UIUtils.spacing16,
@@ -242,13 +346,13 @@ class _BioPopupState extends State<BioPopup> {
             ),
           ),
 
-          UIUtils.horizontalSpace(12 * UIUtils.widthMultiplier),
+          UIUtils.horizontalSpace(8 * UIUtils.widthMultiplier),
 
           // Emoji selector
           GestureDetector(
             onTap: () => _showEmojiSelector(index),
             child: Container(
-              width: 50 * UIUtils.widthMultiplier,
+              width: 44 * UIUtils.widthMultiplier,
               height: 50 * UIUtils.heightMultiplier,
               decoration: BoxDecoration(
                 color: const Color(0xFF1f1926),
@@ -258,6 +362,31 @@ class _BioPopupState extends State<BioPopup> {
                 child: Text(
                   selectedEmojis[index],
                   style: TextStyle(fontSize: UIUtils.responsiveFontSize(20)),
+                ),
+              ),
+            ),
+          ),
+
+          UIUtils.horizontalSpace(6 * UIUtils.widthMultiplier),
+
+          // Delete button
+          GestureDetector(
+            onTap: cityControllers.length > 1 ? () => _deleteCity(index) : null,
+            child: Container(
+              width: 32 * UIUtils.widthMultiplier,
+              height: 50 * UIUtils.heightMultiplier,
+              decoration: BoxDecoration(
+                color: const Color(0xFF1f1926),
+                borderRadius: BorderRadius.circular(UIUtils.spacing4),
+              ),
+              child: Center(
+                child: Icon(
+                  Icons.close,
+                  color:
+                      cityControllers.length > 1
+                          ? Colors.red.withOpacity(0.7)
+                          : Colors.white.withOpacity(0.15),
+                  size: 18,
                 ),
               ),
             ),
@@ -276,7 +405,7 @@ class _BioPopupState extends State<BioPopup> {
             child: Dialog(
               backgroundColor: Colors.transparent,
               child: GestureDetector(
-                onTap: () {}, // Prevents closing when tapping inside
+                onTap: () {},
                 child: Container(
                   padding: EdgeInsets.all(UIUtils.spacing16),
                   decoration: BoxDecoration(
@@ -314,7 +443,7 @@ class _BioPopupState extends State<BioPopup> {
                                   selectedEmojis[index] =
                                       availableEmojis[emojiIndex];
                                 });
-                                _autoSave(); // Auto-save when emoji is selected
+                                _autoSave();
                                 Navigator.of(context).pop();
                               },
                               child: Container(

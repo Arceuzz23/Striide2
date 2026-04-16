@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:striide_flutter/core/core.dart';
+import 'package:striide_flutter/core/services/friend_request_notification_service.dart';
 import 'package:striide_flutter/features/friends/services/friends_service.dart';
 import 'package:striide_flutter/features/profile/screens/others_profile_screen.dart';
 import 'dart:async';
@@ -310,6 +311,9 @@ class _FriendsScreenState extends State<FriendsScreen>
           _friendRequests.removeWhere((req) => req['inviter_id'] == inviterId);
           _hasRequests = _friendRequests.isNotEmpty;
         });
+
+        // Reset the notification count so a future resend triggers the bar again
+        await FriendRequestNotificationService.markFriendRequestsAsViewed();
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -1066,6 +1070,8 @@ class _FriendCardWithRelationState extends State<FriendCardWithRelation> {
   String _relationshipStatus = 'My friend';
   int _mutualFriendsCount = 0;
   bool _isLoadingRelation = false;
+  bool _requestSent = false;
+  bool _isSendingRequest = false;
 
   @override
   void initState() {
@@ -1110,6 +1116,32 @@ class _FriendCardWithRelationState extends State<FriendCardWithRelation> {
           _isLoadingRelation = false;
         });
       }
+    }
+  }
+
+  Future<void> _sendFriendRequest() async {
+    if (_isSendingRequest || _requestSent) return;
+    setState(() => _isSendingRequest = true);
+    try {
+      final success = await FriendsService.sendFriendRequest(widget.friendId);
+      if (mounted) {
+        setState(() {
+          _requestSent = success;
+          _isSendingRequest = false;
+        });
+        if (success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Friend request sent!'),
+              backgroundColor: Color(0xFF4CAF50),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      AppLogger.error('Error sending friend request: $e');
+      if (mounted) setState(() => _isSendingRequest = false);
     }
   }
 
@@ -1194,7 +1226,7 @@ class _FriendCardWithRelationState extends State<FriendCardWithRelation> {
                     ],
                   ),
                 ),
-                // Show relationship status or unfriend button
+                // Show unfriend button (own circle) or add-friend button (others' circle)
                 if (widget.isViewingOwnFriends)
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -1229,33 +1261,63 @@ class _FriendCardWithRelationState extends State<FriendCardWithRelation> {
                       ),
                     ),
                   )
-                else if (!_isLoadingRelation)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _getRelationColor(_relationshipStatus),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      _relationshipStatus,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: UIUtils.responsiveFontSize(12),
-                        fontWeight: FontWeight.w500,
-                        fontFamily: 'Nunito',
-                      ),
-                    ),
-                  )
-                else
+                else if (_isLoadingRelation)
                   const SizedBox(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
                       valueColor: AlwaysStoppedAnimation<Color>(Colors.orange),
+                    ),
+                  )
+                else if (_relationshipStatus != 'My friend' &&
+                    _relationshipStatus != 'Myself')
+                  GestureDetector(
+                    onTap: _sendFriendRequest,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _requestSent
+                            ? Colors.grey.shade700
+                            : const Color(0xFFE5B73B),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: _isSendingRequest
+                          ? const SizedBox(
+                              width: 14,
+                              height: 14,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
+                              ),
+                            )
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  _requestSent
+                                      ? Icons.check
+                                      : Icons.person_add_outlined,
+                                  color: Colors.black,
+                                  size: 14,
+                                ),
+                                UIUtils.horizontalSpace4,
+                                Text(
+                                  _requestSent ? 'Sent' : 'Add friend',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: UIUtils.responsiveFontSize(12),
+                                    fontFamily: 'Nunito',
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
                     ),
                   ),
               ],
@@ -1283,21 +1345,4 @@ class _FriendCardWithRelationState extends State<FriendCardWithRelation> {
     );
   }
 
-  Color _getRelationColor(String relation) {
-    switch (relation) {
-      case 'Myself':
-        return const Color(0xFFe3ceff);
-      case 'My friend':
-        return const Color(0xFFe3ceff);
-      case 'Loading...':
-        return Colors.grey;
-      case 'Unknown':
-        return Colors.grey;
-      default:
-        if (relation.contains('circle')) {
-          return Colors.orange;
-        }
-        return Colors.grey;
-    }
-  }
 }

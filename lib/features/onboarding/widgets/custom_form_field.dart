@@ -15,6 +15,7 @@ class CustomFormField extends StatelessWidget {
   final TextInputType? keyboardType;
   final bool obscureText;
   final List<TextInputFormatter>? inputFormatters;
+  final String? subHint;
 
   const CustomFormField({
     super.key,
@@ -30,6 +31,7 @@ class CustomFormField extends StatelessWidget {
     this.keyboardType,
     this.obscureText = false,
     this.inputFormatters,
+    this.subHint,
   });
 
   @override
@@ -39,7 +41,11 @@ class CustomFormField extends StatelessWidget {
     final fieldHeight = height ?? (90 * UIUtils.heightMultiplier);
     final fieldWidth = 329 * UIUtils.widthMultiplier;
 
-    return Container(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
       height: fieldHeight,
       width: fieldWidth,
       decoration: BoxDecoration(
@@ -141,6 +147,22 @@ class CustomFormField extends StatelessWidget {
           ),
         ],
       ),
+        ),
+        if (subHint != null) ...[
+          const SizedBox(height: 5),
+          SizedBox(
+            width: fieldWidth,
+            child: Text(
+              subHint!,
+              style: TextStyle(
+                color: Colors.white.withOpacity(0.5),
+                fontSize: UIUtils.responsiveFontSize(12),
+                fontFamily: AppTheme.bodyFontFamily,
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

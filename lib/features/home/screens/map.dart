@@ -51,6 +51,11 @@ class _MapScreenState extends State<MapScreen>
   // Timer for periodic reports refresh
   Timer? _reportsRefreshTimer;
 
+  // Zoom-based marker sizing
+  List<mp.PointAnnotation> _reportAnnotations = [];
+  Timer? _zoomUpdateTimer;
+  double _lastIconSize = 0.8;
+
   @override
   void initState() {
     super.initState();
@@ -80,6 +85,7 @@ class _MapScreenState extends State<MapScreen>
     // Dispose timers
     _tapDebounceTimer?.cancel();
     _reportsRefreshTimer?.cancel();
+    _zoomUpdateTimer?.cancel();
 
     // Dispose animation controllers
     _markerAnimationController.dispose();
@@ -106,6 +112,7 @@ class _MapScreenState extends State<MapScreen>
       if (_reportAnnotationManager != null) {
         await _reportAnnotationManager!.deleteAll();
         _reportIdMap.clear();
+        _reportAnnotations.clear();
       }
 
       AppLogger.info('Loading fresh report data');
@@ -159,6 +166,7 @@ class _MapScreenState extends State<MapScreen>
             _reportAnnotationManager != null) {
           await _reportAnnotationManager!.deleteAll();
           _reportIdMap.clear();
+          _reportAnnotations.clear();
           await _addReportMarkers();
         }
       } else {
@@ -206,6 +214,7 @@ class _MapScreenState extends State<MapScreen>
               onMapCreated: _onMapCreated,
               key: const ValueKey("mapbox_map"),
               onTapListener: _onMapTapped,
+              onCameraChangeListener: _onCameraChanged,
             ),
           ),
           if (_locationError != null)
@@ -274,6 +283,42 @@ class _MapScreenState extends State<MapScreen>
       }
     } catch (e) {
       AppLogger.error('Error configuring map: $e');
+    }
+  }
+
+  // Handle camera change events to scale markers with zoom
+  void _onCameraChanged(mp.CameraChangedEventData event) {
+    _zoomUpdateTimer?.cancel();
+    _zoomUpdateTimer = Timer(const Duration(milliseconds: 200), () async {
+      if (mapController == null || _isDisposed) return;
+      final cameraState = await mapController!.getCameraState();
+      final zoom = cameraState.zoom;
+      final newSize = _calculateIconSize(zoom);
+      if ((newSize - _lastIconSize).abs() > 0.02) {
+        _lastIconSize = newSize;
+        await _updateMarkerSizes(newSize);
+      }
+    });
+  }
+
+  double _calculateIconSize(double zoom) {
+    const minZoom = 5.0;
+    const maxZoom = 16.0;
+    const minSize = 0.15;
+    const maxSize = 0.8;
+    final t = ((zoom - minZoom) / (maxZoom - minZoom)).clamp(0.0, 1.0);
+    return minSize + t * (maxSize - minSize);
+  }
+
+  Future<void> _updateMarkerSizes(double iconSize) async {
+    if (_reportAnnotationManager == null || _reportAnnotations.isEmpty) return;
+    try {
+      for (final annotation in List.of(_reportAnnotations)) {
+        annotation.iconSize = iconSize;
+        await _reportAnnotationManager!.update(annotation);
+      }
+    } catch (e) {
+      AppLogger.error('Error updating marker sizes: $e');
     }
   }
 
@@ -853,6 +898,14 @@ class _MapScreenState extends State<MapScreen>
     try {
       AppLogger.info('📍 Adding ${_reports.length} report markers to map...');
 
+      // Determine initial icon size from current zoom level
+      double initialIconSize = _lastIconSize;
+      try {
+        final cameraState = await mapController!.getCameraState();
+        initialIconSize = _calculateIconSize(cameraState.zoom);
+        _lastIconSize = initialIconSize;
+      } catch (_) {}
+
       // Create custom marker image
       final customMarkerImage = await _createCustomMarkerImage();
 
@@ -902,7 +955,7 @@ class _MapScreenState extends State<MapScreen>
           final pointAnnotationOptions = mp.PointAnnotationOptions(
             geometry: mp.Point(coordinates: mp.Position(lng, lat)),
             image: customMarkerImage,
-            iconSize: 0.8, // Adjust size as needed
+            iconSize: initialIconSize,
             iconAnchor:
                 mp.IconAnchor.BOTTOM, // Anchor at bottom like a location pin
           );
@@ -912,6 +965,7 @@ class _MapScreenState extends State<MapScreen>
             pointAnnotationOptions,
           );
           createdAnnotations.add(annotation);
+          _reportAnnotations.add(annotation);
 
           // Store report ID mapping for tap handling
           _reportIdMap[annotation.id] = report['id'].toString();

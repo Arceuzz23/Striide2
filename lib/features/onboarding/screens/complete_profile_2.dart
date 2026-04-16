@@ -315,6 +315,7 @@ class _CompleteProfile2State extends State<CompleteProfile2> {
               FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z0-9._]*$')),
               LengthLimitingTextInputFormatter(30),
             ],
+            subHint: 'Only letters, numbers, . and _ allowed',
           ),
         ),
       ],

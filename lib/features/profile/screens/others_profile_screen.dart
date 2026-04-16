@@ -595,12 +595,12 @@ class _OthersProfileScreenState extends State<OthersProfileScreen>
         width: double.infinity,
         height: 56,
         decoration: BoxDecoration(
-          color: const Color(0xFFe3ceff),
+          color: const Color(0xFF7C3AED),
           borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFe3ceff).withValues(alpha: 0.3),
-              blurRadius: 12,
+              color: const Color(0xFF7C3AED).withValues(alpha: 0.35),
+              blurRadius: 10,
               offset: const Offset(0, 4),
             ),
           ],

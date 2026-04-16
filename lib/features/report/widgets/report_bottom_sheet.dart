@@ -347,8 +347,38 @@ class _ReportBottomSheetState extends State<ReportBottomSheet>
     await Future.wait([_loadCreatorUsername(), _loadRelationshipStatus()]);
 
     if (mounted) {
+      // Pick which card leads based on who is closer to the current user.
+      _determineDefaultView();
       setState(() {});
     }
+  }
+
+  /// Scores a relationship string by proximity.
+  /// Lower = closer: 0 = self, 1 = direct friend, 2 = friend of a friend, 3 = no relation.
+  static int _relationshipScore(String status) {
+    if (status == 'Myself' || status == 'You') return 0;
+    if (status == 'My friend') return 1;
+    if (status.contains("'s circle") || status.contains('circle')) return 2;
+    return 3; // 'No relation', 'Unknown', etc.
+  }
+
+  /// After all data is available, set `_showCreatorDetails` so the card with
+  /// the closer connection to the current user is shown first.
+  void _determineDefaultView() {
+    final hasAgreedByData = _isVisibleDueToUpvotes && _friendUpvoters.isNotEmpty;
+    if (!hasAgreedByData) {
+      // Only creator card available — nothing to decide.
+      return;
+    }
+
+    final creatorScore = _relationshipScore(_relationshipStatus);
+    final bestUpvoterScore = _friendUpvoters
+        .map((u) => _relationshipScore(u['relationship'] as String? ?? 'Unknown'))
+        .reduce((a, b) => a < b ? a : b);
+
+    // Show "Created by" first only if the creator is strictly closer.
+    // Ties favour "Agreed by" (current default behaviour).
+    _showCreatorDetails = creatorScore < bestUpvoterScore;
   }
 
   Future<void> _loadCreatorUsername() async {
@@ -473,6 +503,11 @@ class _ReportBottomSheetState extends State<ReportBottomSheet>
       final isUpvoteVisible = upvoters.isNotEmpty && !isFriendsWithCreator;
 
       if (mounted) {
+        // Sort upvoters so the closest connection (direct friend) leads.
+        upvoters.sort(
+          (a, b) => _relationshipScore(a['relationship'] as String? ?? 'Unknown')
+              .compareTo(_relationshipScore(b['relationship'] as String? ?? 'Unknown')),
+        );
         setState(() {
           _isVisibleDueToUpvotes = isUpvoteVisible;
           _friendUpvoters = upvoters;
