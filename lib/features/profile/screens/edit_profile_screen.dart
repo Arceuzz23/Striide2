@@ -120,14 +120,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final cities = widget.profile.cities ?? [];
     final emojis = widget.profile.emojis ?? [];
 
-    for (int i = 0; i < 3; i++) {
+    final initialCount = cities.isEmpty ? 3 : cities.length;
+
+    for (int i = 0; i < initialCount; i++) {
       _cityControllers.add(
         TextEditingController(text: i < cities.length ? cities[i] : ''),
       );
     }
 
     _selectedEmojis = List.generate(
-      3,
+      initialCount,
       (index) =>
           index < emojis.length
               ? emojis[index]
@@ -161,6 +163,33 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (lower == 'nonbinary' || lower == 'non binary') return 'Non-binary';
     if (lower.startsWith('prefer')) return 'Prefer not to say';
     return null; // unrecognised → show hint (no crash)
+  }
+
+  void _addCity() {
+    setState(() {
+      _cityControllers.add(TextEditingController());
+      _selectedEmojis.add(
+        _availableEmojis[_cityControllers.length % _availableEmojis.length],
+      );
+    });
+  }
+
+  void _deleteCity(int index) {
+    setState(() {
+      _cityControllers[index].dispose();
+      _cityControllers.removeAt(index);
+      _selectedEmojis.removeAt(index);
+    });
+  }
+
+  void _onReorderCities(int oldIndex, int newIndex) {
+    setState(() {
+      if (newIndex > oldIndex) newIndex -= 1;
+      final controller = _cityControllers.removeAt(oldIndex);
+      _cityControllers.insert(newIndex, controller);
+      final emoji = _selectedEmojis.removeAt(oldIndex);
+      _selectedEmojis.insert(newIndex, emoji);
+    });
   }
 
   Future<void> _saveProfile() async {
@@ -575,143 +604,249 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Locations',
+          'Pick the cities that have been a part of your journey for work, home or more!',
           style: TextStyle(
-            color: Colors.white.withOpacity(0.8),
-            fontSize: UIUtils.responsiveFontSize(14),
+            color: Colors.white.withOpacity(0.6),
+            fontSize: UIUtils.responsiveFontSize(13),
             fontFamily: 'Nunito',
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        UIUtils.verticalSpace12,
+        SizedBox(
+          height: (_cityControllers.length * 62 * UIUtils.heightMultiplier)
+              .clamp(62 * UIUtils.heightMultiplier, 310 * UIUtils.heightMultiplier),
+          child: ReorderableListView.builder(
+            shrinkWrap: true,
+            onReorder: _onReorderCities,
+            proxyDecorator: (child, index, animation) => Material(
+              color: Colors.transparent,
+              child: child,
+            ),
+            itemCount: _cityControllers.length,
+            itemBuilder: (context, index) {
+              return _buildCityRow(index, key: ValueKey(index));
+            },
           ),
         ),
         UIUtils.verticalSpace8,
-        ...List.generate(3, (index) {
-          return Padding(
-            padding: EdgeInsets.only(bottom: UIUtils.spacing12),
+        GestureDetector(
+          onTap: _addCity,
+          child: Container(
+            height: 44 * UIUtils.heightMultiplier,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3F3F4A),
+              borderRadius: BorderRadius.circular(UIUtils.spacing12),
+              border: Border.all(
+                color: const Color(0xFFe3ceff).withOpacity(0.5),
+                width: 1,
+              ),
+            ),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                GestureDetector(
-                  onTap: () => _showEmojiPicker(index),
-                  child: Container(
-                    width: 50 * UIUtils.widthMultiplier,
-                    height: 50 * UIUtils.widthMultiplier,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF3F3F4A),
-                      borderRadius: BorderRadius.circular(UIUtils.spacing12),
-                    ),
-                    child: Center(
-                      child: Text(
-                        _selectedEmojis[index],
-                        style: TextStyle(
-                          fontSize: UIUtils.responsiveFontSize(20),
-                        ),
-                      ),
-                    ),
-                  ),
+                Icon(
+                  Icons.add,
+                  color: const Color(0xFFe3ceff),
+                  size: UIUtils.iconSizeMedium,
                 ),
-                UIUtils.horizontalSpace12,
-                Expanded(
-                  child: TextFormField(
-                    controller: _cityControllers[index],
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: UIUtils.responsiveFontSize(16),
-                      fontFamily: 'Nunito',
-                    ),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: const Color(0xFF3F3F4A),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(UIUtils.spacing12),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: UIUtils.spacing16,
-                        vertical: UIUtils.spacing12,
-                      ),
-                      hintText: 'City ${index + 1}',
-                      hintStyle: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
-                        fontFamily: 'Nunito',
-                      ),
-                    ),
+                UIUtils.horizontalSpace(6 * UIUtils.widthMultiplier),
+                Text(
+                  'Add City',
+                  style: TextStyle(
+                    color: const Color(0xFFe3ceff),
+                    fontSize: UIUtils.responsiveFontSize(14),
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
             ),
-          );
-        }),
+          ),
+        ),
       ],
     );
   }
 
-  void _showEmojiPicker(int index) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF3F3F4A),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(UIUtils.spacing20),
-        ),
-      ),
-      builder: (context) {
-        return Container(
-          height: 300 * UIUtils.heightMultiplier,
-          padding: EdgeInsets.all(UIUtils.spacing20),
-          child: Column(
-            children: [
-              Text(
-                'Select Emoji',
+  Widget _buildCityRow(int index, {required Key key}) {
+    return Padding(
+      key: key,
+      padding: EdgeInsets.only(bottom: UIUtils.spacing8),
+      child: Row(
+        children: [
+          // Drag handle
+          Padding(
+            padding: EdgeInsets.only(right: 6 * UIUtils.widthMultiplier),
+            child: Icon(
+              Icons.drag_handle,
+              color: Colors.white.withOpacity(0.3),
+              size: UIUtils.iconSizeMedium,
+            ),
+          ),
+
+          // City text field
+          Expanded(
+            child: SizedBox(
+              height: 50 * UIUtils.heightMultiplier,
+              child: TextFormField(
+                controller: _cityControllers[index],
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: UIUtils.responsiveFontSize(18),
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Montserrat',
+                  fontSize: UIUtils.responsiveFontSize(16),
+                  fontFamily: 'Nunito',
+                ),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: const Color(0xFF3F3F4A),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(UIUtils.spacing8),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: const BorderSide(color: Colors.white),
+                    borderRadius: BorderRadius.circular(UIUtils.spacing8),
+                  ),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: UIUtils.spacing16,
+                    vertical: UIUtils.spacing12,
+                  ),
+                  hintText: 'City',
+                  hintStyle: TextStyle(
+                    color: Colors.white.withOpacity(0.5),
+                    fontFamily: 'Nunito',
+                  ),
                 ),
               ),
-              UIUtils.verticalSpace16,
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 8,
-                    childAspectRatio: 1,
-                    crossAxisSpacing: UIUtils.spacing8,
-                    mainAxisSpacing: UIUtils.spacing8,
+            ),
+          ),
+
+          UIUtils.horizontalSpace(8 * UIUtils.widthMultiplier),
+
+          // Emoji selector
+          GestureDetector(
+            onTap: () => _showEmojiPicker(index),
+            child: Container(
+              width: 44 * UIUtils.widthMultiplier,
+              height: 50 * UIUtils.heightMultiplier,
+              decoration: BoxDecoration(
+                color: const Color(0xFF3F3F4A),
+                borderRadius: BorderRadius.circular(UIUtils.spacing8),
+              ),
+              child: Center(
+                child: Text(
+                  _selectedEmojis[index],
+                  style: TextStyle(fontSize: UIUtils.responsiveFontSize(20)),
+                ),
+              ),
+            ),
+          ),
+
+          UIUtils.horizontalSpace(6 * UIUtils.widthMultiplier),
+
+          // Delete button
+          GestureDetector(
+            onTap: _cityControllers.length > 1 ? () => _deleteCity(index) : null,
+            child: Container(
+              width: 32 * UIUtils.widthMultiplier,
+              height: 50 * UIUtils.heightMultiplier,
+              decoration: BoxDecoration(
+                color: const Color(0xFF3F3F4A),
+                borderRadius: BorderRadius.circular(UIUtils.spacing8),
+              ),
+              child: Center(
+                child: Icon(
+                  Icons.close,
+                  color: _cityControllers.length > 1
+                      ? Colors.red.withOpacity(0.7)
+                      : Colors.white.withOpacity(0.15),
+                  size: 18,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showEmojiPicker(int index) {
+    showDialog(
+      context: context,
+      builder: (context) => GestureDetector(
+        onTap: () => Navigator.of(context).pop(),
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          child: GestureDetector(
+            onTap: () {},
+            child: Container(
+              padding: EdgeInsets.all(UIUtils.spacing16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF3A3A3A),
+                borderRadius: BorderRadius.circular(UIUtils.spacing16),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Select Emoji',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: UIUtils.responsiveFontSize(18),
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Montserrat',
+                    ),
                   ),
-                  itemCount: _availableEmojis.length,
-                  itemBuilder: (context, emojiIndex) {
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _selectedEmojis[index] = _availableEmojis[emojiIndex];
-                        });
-                        Navigator.pop(context);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color:
-                              _selectedEmojis[index] ==
+                  UIUtils.verticalSpace16,
+                  SizedBox(
+                    height: 200 * UIUtils.heightMultiplier,
+                    width: double.maxFinite,
+                    child: GridView.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 8,
+                            childAspectRatio: 1,
+                            crossAxisSpacing: 8,
+                            mainAxisSpacing: 8,
+                          ),
+                      itemCount: _availableEmojis.length,
+                      itemBuilder: (context, emojiIndex) {
+                        return GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _selectedEmojis[index] =
+                                  _availableEmojis[emojiIndex];
+                            });
+                            Navigator.of(context).pop();
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: _selectedEmojis[index] ==
                                       _availableEmojis[emojiIndex]
                                   ? const Color(0xFFe3ceff).withOpacity(0.3)
                                   : Colors.transparent,
-                          borderRadius: BorderRadius.circular(UIUtils.spacing8),
-                        ),
-                        child: Center(
-                          child: Text(
-                            _availableEmojis[emojiIndex],
-                            style: TextStyle(
-                              fontSize: UIUtils.responsiveFontSize(24),
+                              borderRadius: BorderRadius.circular(
+                                UIUtils.spacing4,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                _availableEmojis[emojiIndex],
+                                style: TextStyle(
+                                  fontSize: UIUtils.responsiveFontSize(20),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

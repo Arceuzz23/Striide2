@@ -18,7 +18,7 @@ class CopyLinkButtonWidget extends StatelessWidget {
         ),
         child: const Center(
           child: Text(
-            'Copy Invite link',
+            'Invite link',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,

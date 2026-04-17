@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -20,9 +19,9 @@ class InviteScreen extends StatefulWidget {
 
 class _InviteScreenState extends State<InviteScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final String _appInviteLink = "https://striide.app/invite/12345";
+  final String _appInviteLink = "https://www.striide.co/invite";
   final String _appInviteMessage =
-      "Join me on Striide! It's a great way to connect and explore. Download the app: https://striide.app/invite/12345";
+      "Join me on Striide! It's a great way to connect and explore. Download the app: https://www.striide.co/invite";
 
   List<ContactInfo> _searchResults = [];
   bool _isSearching = false;
@@ -323,50 +322,25 @@ class _InviteScreenState extends State<InviteScreen> {
     });
   }
 
-  void _copyInviteLink() {
-    Clipboard.setData(ClipboardData(text: _appInviteLink));
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Invite link copied to clipboard!'),
-        backgroundColor: Color(0xFF00A886),
-      ),
-    );
+  Future<void> _openInviteLink() async {
+    final url = Uri.parse(_appInviteLink);
+    await launchUrl(url, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _shareViaWhatsApp() async {
-    final url = Uri.parse(
-      'https://wa.me/?text=${Uri.encodeComponent(_appInviteMessage)}',
-    );
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    }
+    await _openInviteLink();
   }
 
   Future<void> _shareViaTwitter() async {
-    final url = Uri.parse(
-      'https://twitter.com/intent/tweet?text=${Uri.encodeComponent(_appInviteMessage)}',
-    );
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    }
+    await _openInviteLink();
   }
 
   Future<void> _shareViaEmail() async {
-    final url = Uri.parse(
-      'mailto:?subject=Join me on Striide!&body=${Uri.encodeComponent(_appInviteMessage)}',
-    );
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url);
-    }
+    await _openInviteLink();
   }
 
   Future<void> _shareViaFacebook() async {
-    final url = Uri.parse(
-      'https://www.facebook.com/sharer/sharer.php?u=${Uri.encodeComponent(_appInviteLink)}',
-    );
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    }
+    await _openInviteLink();
   }
 
   Future<void> _inviteContact(int index) async {
@@ -619,8 +593,8 @@ class _InviteScreenState extends State<InviteScreen> {
 
                       const SizedBox(height: 40),
 
-                      // Copy invite link button
-                      CopyLinkButtonWidget(onTap: _copyInviteLink),
+                      // Invite link button
+                      CopyLinkButtonWidget(onTap: _openInviteLink),
 
                       const SizedBox(height: 40),
 
